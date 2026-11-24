@@ -1,0 +1,5 @@
+score,benchmark,mean_difference,lower95,upper95,interpretation
+brier,empirical,-0.13581626779713668,-0.4379409731875333,0.0966550202472034,"Negative favours macro logit; development-only, no multiplicity correction"
+brier,hold90,-0.225615517950369,-0.7004599971859692,0.09704936832944651,"Negative favours macro logit; development-only, no multiplicity correction"
+log_loss,empirical,-0.21574221663579574,-0.6490168809541939,0.11315034702530731,"Negative favours macro logit; development-only, no multiplicity correction"
+log_loss,hold90,-0.3928042521630489,-1.2003683766904496,0.20559219345334767,"Negative favours macro logit; development-only, no multiplicity correction"

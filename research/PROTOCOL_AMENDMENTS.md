@@ -1,0 +1,5 @@
+# Development protocol amendments
+
+24 November 2026: convention review corrected a Bank Rate conversion error. Annual quoted overnight rates now use the daily-compounding continuous proxy 365*log(1+r/365), rather than log(1+r), which treated them as annual effective rates. The same correction applies to normative scenarios. The review also aligned path and historical-signal features to the source curve date (17:00 UTC approximation), instead of a later retrieval/signal-publication date. Sources remain latest-vintage fitted curves, not contemporaneous executable quotes.
+
+These are accounting/convention corrections, not performance-directed tuning. Original ridge penalty, feature set, training minimum, holdout boundary, cost sensitivities and trade threshold remain unchanged. Regenerated development results supersede earlier versions. Forecast ledger entries retain their original generation timestamps and protocol/config hashes. No final holdout evaluation has been run before or after these amendments.

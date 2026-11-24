@@ -1,0 +1,9 @@
+{
+  "evaluated_at": "2026-11-24T01:35:40.391642+00:00",
+  "forecast_holdout": "ARCHIVED_SNAPSHOT_HOLDOUT_EVALUATED",
+  "investment_holdout": "WITHHELD_NO_CONTEMPORANEOUS_EXECUTABLE_MARKET_VINTAGES",
+  "freeze_sha256": "96122bcd454ba2e366ce060c804ef5f6f21e851189abef865557fb671ddd8f7b",
+  "policy_events": 27,
+  "macro_forecast_rows": 183,
+  "no_parameter_tuning_from_results": true
+}

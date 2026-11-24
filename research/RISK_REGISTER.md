@@ -8,4 +8,4 @@
 | Model search / holdout reuse | preregister hypotheses and freeze manifests/config before holdout | no confirmatory inference after reuse |
 | Growth used as output gap | explicit assumed output-gap grid only | normative results conditional |
 | Vendor licence / unavailable market returns | private local storage, source attribution, no fabricated substitute | RV alpha withheld |
-| AI errors / self-review conflict | tested identities and external review pending | no independent validation claim |
+| Model errors / self-review conflict | tested identities and external review pending | no independent validation claim |

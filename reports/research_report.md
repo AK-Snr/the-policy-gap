@@ -1,27 +1,40 @@
-# THE POLICY GAP — Development research report
+# The Policy Gap
+Monetary policy, expectations and fixed-income relative value
 
-As-of: 2026-11-24T00:00:00Z. Personal educational research. AI-generated implementation and analysis; no independent human validation. Incomplete Tier 1 research, not an investment recommendation.
+## Research decision
+Development evidence does not establish investable excess returns or statistically superior policy forecasting. Final acceptance remains withheld. Personal research owned and directed by the project owner; contribution record: CONTRIBUTIONS.md. No independent validation is claimed.
 
-## Question and research status
-Can real-time macro information identify differences between conditional normative policy, expected MPC behaviour and OIS pricing that predict fixed-income relative value? The present release establishes a data foundation and development benchmarks. No alpha, causality or statistically confirmed hypothesis is reported. Final holdout remains unexamined by evaluation code.
+## Scope and source coverage
+Cutoff: 2026-11-24T00:00:00Z. The study uses 63,483 archived ONS observations, 421 UKMPD announcement/press-conference records and fitted BoE SONIA OIS curves. Latest eligible curve date: 2026-11-20. The manifest records source URLs, UTC retrieval times and SHA256 hashes. Bank Rate daily observations are cross-checked against the official change history. Source rights are unchanged by this project's code licence.
 
-## Source coverage
-63483 rows across ONS release snapshots; 740 observations eligible at the chosen date. Latest usable BoE OIS curve: 2026-11-20. UKMPD contains 421 eligible announcement/press-conference records; these are separate events, not all MPC meetings. Source payloads and hashes are in data/metadata/manifest.json.
+## Macro forecasting
+Expanding unchanged-value, mean and AR(1) models use information from eligible ONS archived snapshots. Pre-2023 development samples contain 86 CPI and 29 GDP target periods per model. Targets are earliest collected archive estimates, not guaranteed original first releases. GDP is quarter-on-quarter seasonally adjusted growth; CPI is year-on-year inflation. The pandemic and failed forecasts remain in the sample. AR(1) does not beat simple comparators consistently. Current macro forecasts remain point forecasts without calibrated intervals.
 
-## Forecast evidence
-Pre-2023 archival development evaluation predicts the next observation from the most recent eligible source snapshot. Scores use the earliest archived target estimate available in our collection. These are not necessarily the original first releases. CPI is year-on-year percent; GDP is quarter-on-quarter seasonally adjusted percent. Forecasts are one observation ahead, not arbitrary maturity-aligned policy paths. The sample includes the pandemic and is not winsorised. AR(1) and expanding-mean forecasts are compared with unchanged-value forecasts. No statistical superiority is inferred from point error metrics. Sparse quarterly vintages, archive incompleteness and calendar alignment remain limitations. Missing source values are omitted, not imputed.
+## Probabilistic MPC forecasts
+The source event calendar is joined to official daily Bank Rate. Macro-complete decisions: 86. Conditional ridge multinomial logit uses prior rate, inflation gap, GDP growth and inflation momentum. Features come from conservative archived as-of queries. Means/scales are estimated from training rows only; each scored decision follows all training decisions. The current model's source-event coverage ends at the date recorded in mpc_decisions.csv; a current projection is conditional, not a calendar-specific promise.
 
-## Three-path architecture
-Path A is a conditional Taylor sensitivity grid using the latest CPI, assumed neutral real rates and assumed output gaps. Its range is a scenario range, not a statistical confidence interval. It is not an optimal monetary policy calculation. Path B is not yet estimated: no independently validated MPC decision history has been ingested. Path C is fitted SONIA OIS interval forwards computed from continuously compounded annual spot rates. These contain risk premia, SONIA/Bank Rate basis and liquidity effects. No normative, descriptive or market gaps are published until all three paths share horizons and rate conventions. A nonzero gap alone does not support a trade.
+There are 35 development test decisions. Macro-logit Brier is 0.3166, compared with empirical-frequency 0.4959. Log loss is 0.8674, compared with 0.8359. Lower is better. These metrics disagree about superiority. Circular five-event block-bootstrap intervals for score differences span zero. Small samples, sparse cut/hike classes, regime shifts and source revisions preclude an exceptional-performance claim. Reliability bins are diagnostic; no fitted calibration correction has occurred. A separate frozen archived-forecast holdout is reported below.
 
-## Event-study evidence
-UKMPD source factors and yield surprises are joined by GMT announcement timestamp and isMPC flag. Reported correlations are descriptive. Factors share underlying market prices; full-sample construction and information shocks prevent a causal or real-time signal interpretation. LIBOR/SONIA transitions, outliers and event-window identification need further review. No new high-frequency identification is claimed.
+## Frozen archived forecasting holdout
+Across 27 MPC decisions from 2023 onward, macro-logit Brier is 0.4820 versus empirical 0.6178; log loss is 0.8901 versus 1.1059. Lower is better. Point estimates favour the macro model, but paired block-bootstrap intervals span zero. Unchanged-value inflation/growth forecasts remain competitive with AR(1). This is retrospective source-archive evaluation, not a contemporaneously registered live forecast record. Input/code/protocol hashes were frozen before score calculation. No model parameter was changed in response.
 
-## Investment and risk
-There is no backtested portfolio or investment return claim. Regular coupon-date bond pricing, finite-difference DV01, convexity, DV01-neutral sizing and basic cash P&L accounting are software-tested. The pricer excludes gilt ex-dividend calendars, accrued interest and stubs. Tradable instrument histories, financing, bid/ask spreads, carry/roll and timestamp-aligned signals remain required before a defensible curve strategy can be evaluated. Fitted zero curves alone do not establish executable P&L.
+## Comparable policy paths
+Path A is a conditional Taylor-rule sensitivity surface, using explicit neutral-rate and output-gap assumptions; it is not an optimal welfare solution. Path B simulates 4,000 policy scenarios with eight evenly spaced opportunities per year and fixed macro features. Move magnitudes are drawn only from already observed decisions. Path C is the fitted OIS interval forward, not a pure physical expectation of Bank Rate. Model and normative annual quoted rates are mapped to continuous rates using a 365-day compounding proxy. SONIA basis sensitivities are -10/0/+10bp.
 
-## Falsification and release decision
-H0–H5 remain untested. Final acceptance is WITHHELD. The source manifest, conservative as-of controls and tests support engineering reproducibility, not institutional validation. The literature map is preliminary. Probabilistic MPC estimation/calibration, causal transmission, economic regimes, uncertainty intervals, matched policy paths, costed RV tests, portfolio validation and external review remain incomplete.
+Path comparisons use the same quarter-year intervals and source-curve-date information cutoff (17:00 UTC daily-close approximation). This avoids pairing later macro information with older market pricing. Descriptive bands reflect policy draws conditional on fitted parameters and fixed macro; they omit parameter and macro uncertainty. Normative minima/maxima are assumption ranges, not confidence intervals. Gap definitions follow the mandate; none alone is a trading recommendation.
+
+## Transmission research
+Joint target/path/QE conditional local projections are implemented with lagged macro controls and horizon-dependent HAC covariance. Source event factors are aggregated to monthly CPI and quarterly GDP frequency; dependent variables are future changes in those macro rates. These are conditional associations. Information shocks, shared underlying price inputs, full-sample factor construction and latest-vintage outcomes prevent an identified causal interpretation. Causal acceptance is withheld rather than inferred from significant coefficients.
+
+## Costed relative-value development study
+The strategy trades hypothetical 2-year/5-year zero-coupon cashflows priced on genuine fitted OIS curves. These are not observed executable gilt or swap returns. Both legs have £100/bp entry risk with zero net parallel DV01. A 25bp signal threshold is fixed in the registered development protocol. Signals use only archived macro information available at the source curve date; publication and execution are delayed. No later macro release enters a historical signal.
+
+At a 1bp halfspread per leg on entry and exit, the macro-gap strategy has currency P&L -7,039.90 over 55 monthly development observations, with 16 active months. Funding charges assume 50bp annually on gross entry value. Halfspread sensitivities of 0.5/1/2/5bp, an unconditional same-risk curve strategy and cash are retained on the same dates. Exact cash accounting separates carry/roll, curve movement, cash financing, funding and spreads. Entry DV01 neutrality is tested; key-rate, convexity and exit exposure remain. No capital denominator is specified, so percentage returns and Sharpe ratios are not reported.
+
+This study uses latest-vintage fitted market curves and hypothetical instruments. It cannot establish real-time executable alpha. Its cost and financing assumptions require instrument-level validation before an investment conclusion.
+
+## Validation and remaining acceptance gates
+Numerical, chronology, source-integrity, probability, accounting and UI tests are documented in VALIDATION_REPORT.md. Contributions are recorded separately in CONTRIBUTIONS.md. The 2023+ archived macro/MPC forecasting holdout has been evaluated under a frozen protocol; the executable-market investment holdout remains withheld. Remaining gates include authenticated first-release/market vintages, broader macro inputs, calibrated macro uncertainty, identified causal transmission, executable instruments/costs, comprehensive portfolio risk, independent review and final publication QA. A generated report is not a claim that the full master mandate is complete.
 
 ## Reproduction
-Run make test, make research, and make dashboard after make setup and make ingest. make research is cached/offline. make ingest downloads any missing source payloads and verifies cached hashes. No scheduled monitoring is configured. See README.md for the precise environment and commands.
+Run make setup and make ingest once, then make research, make test and make lint. make dashboard launches the local workstation. EXTENSION_PROTOCOL.md records fixed modelling assumptions; PROTOCOL_AMENDMENTS.md records convention corrections. forecast_ledger.jsonl stores timestamped conditional forecasts and protocol/config hashes. No live trading or scheduled monitoring is configured.

@@ -1,18 +1,18 @@
-# Project status — development foundation
+# Research status — 24 November 2026
 
-**Full project incomplete; final acceptance withheld.**
+Full master-mandate acceptance is withheld. Annotation 1 is substantially implemented, not fully closed: policy probabilities, comparable conditional paths, local projections, a costed hypothetical curve study and archived forecast holdout now run. Causal identification and executable-market validation remain unsupported.
 
-| Phase | Actual status / evidence | Remaining gate |
+| Phase | Implemented evidence | Remaining acceptance gate |
 |---|---|---|
-| 0 Charter/feasibility | Charter, hypotheses, risk register, source matrix, architecture, preliminary literature map created | Comprehensive literature, final executable protocol and detailed source-licence review incomplete |
-| 1 Data | 184 checksummed payloads, archived ONS, OIS and UKMPD ingestion; schema/chronology/as-of tests | Complete macro universe, authenticated first-release/market vintage audit and MPC history |
-| 2 Forecasts | Three macro benchmarks, expanding archived development evaluation, current point forecasts | Uncertainty/calibration, formal comparison, challengers, revision sensitivity, final holdout |
-| 3 Policy research | Conditional normative sensitivity | Regimes, transmission identification, behavioural MPC model and calibration |
-| 4 Markets | OIS history, interval forwards, UKMPD descriptive associations | Matched three paths, basis/premia sensitivity, identified surprise research |
-| 5 Investment | Financial primitives tested | Signals, executable RV strategy, benchmarks, costed OOS simulation |
-| 6 Portfolio/risk | Bond DV01, convexity, neutral sizing and cash P&L tested | Full portfolio accounting, scenarios, carry/roll and attribution |
-| 7 Terminal | Ten interactive workspaces; two browser views inspected, all execution-tested | Full analyses/controls, exhaustive accessibility and visual QA |
-| 8 Publication | Generated development PDF, memos, deck, workbook; model cards and foundation guide | Full publication content, formula recalculation and rendered QA |
-| 9 Validation | 15 passing tests, Ruff, cached reproduction, source audit, AI self-review | Independent review and outstanding Tier 1 acceptance gates |
+| Charter/feasibility | Scope, hypotheses, protocol amendments, risks, source matrix and preliminary literature map | Comprehensive literature and licence review |
+| Data | 186 source payloads; archival ONS, OIS, UKMPD, daily Bank Rate; 72 official change matches; chronology tests | Broader macro universe, first-release completeness, contemporaneous market/instrument vintages |
+| Forecasts | Three macro benchmarks; chronological development and frozen archived holdout | Macro uncertainty/calibration, challengers, revision sensitivity |
+| Policy | Ridge MPC probabilities, reliability/score uncertainty, normative scenarios | Richer macro/vote features, macro/parameter uncertainty, regimes and structural robustness |
+| Markets/transmission | Common-interval three paths and basis sensitivities; conditional local projections/HAC | Credibly identified causal transmission and risk-premium decomposition |
+| Investment | Pre-2023 costed 2y/5y hypothetical curve simulation, cash/unconditional benchmarks, delayed execution | Executable instrument prices, authentic real-time market vintages and observed financing/spreads |
+| Risk | Neutral entry DV01, exit exposures, carry/roll/curve/financing/cost attribution, reconciled trade accounting | Comprehensive portfolio/key-rate stress/collateral/liquidity controls |
+| Terminal | Ten functional industrial workspaces; browser basis control and holdout switching verified | Exhaustive accessibility and device-size QA |
+| Publication | Generated PDF, workbook, deck, memos, model cards and ledger | Full flagship-paper/mastery scope, complete rendered publication QA |
+| Validation | 27 tests, Ruff, source checks, frozen forecasting evaluation and numerical reproducibility checks | Independent validation and unresolved full-mandate gates |
 
-Actual commands: venv creation; pip install and freeze; editable project install; `make ingest`, `make research`, `make test`, `make lint`, `make reproduce`; Streamlit server and AppTest; browser overview/yield-curve inspection. Numeric evidence is in outputs/tables and VALIDATION_REPORT.md. Source URLs/hashes in data/metadata/manifest.json. No hypothesis-level or investment result is claimed.
+Evidence: outputs/tables, outputs/holdout_summary.json, VALIDATION_REPORT.md. Reproduction: make ingest, make research, make holdout, make test, make lint, make dashboard. Model selection is not based on desired returns. No institutional affiliation, live trading or proven alpha is claimed.

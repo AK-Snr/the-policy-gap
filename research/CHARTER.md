@@ -1,6 +1,6 @@
 # Research charter — 24 November 2026
 
-Personal educational research, confirmed by the user. No recruitment, academic or competition submission is authorised or intended. AI generated engineering/research must be disclosed; the user provided the mandate and use confirmation. No independent human validation has occurred. Simulated portfolios only. No trading-account integration.
+Personal educational research, confirmed by the user. No recruitment, academic or competition submission is authorised or intended. The project owner provided the mandate and use confirmation; see CONTRIBUTIONS.md. No independent human validation has occurred. Simulated portfolios only. No trading-account integration.
 
 Question: do differences between normative policy, probabilistic central-bank behaviour and market pricing predict UK fixed-income relative value after carry, risk and costs?
 

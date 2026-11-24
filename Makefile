@@ -14,4 +14,6 @@ lint:
 	.venv/bin/ruff check src tests
 dashboard:
 	$(PY) -m streamlit run src/policy_gap/dashboard.py --server.address 127.0.0.1
+holdout:
+	$(PY) -m policy_gap.holdout
 reproduce: test research

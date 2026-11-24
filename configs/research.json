@@ -5,10 +5,19 @@
   "minimum_training_observations": 40,
   "holdout_start": "2023-01-01",
   "inflation_target_pct": 2.0,
-  "real_neutral_scenarios_pct": [0.0, 1.0, 2.0],
-  "output_gap_scenarios_pct": [-2.0, 0.0, 2.0],
+  "real_neutral_scenarios_pct": [
+    0.0,
+    1.0,
+    2.0
+  ],
+  "output_gap_scenarios_pct": [
+    -2.0,
+    0.0,
+    2.0
+  ],
   "inflation_response": 0.5,
   "output_gap_response": 0.5,
   "evaluation_mode": "latest_vintage_diagnostic_only",
-  "execute_investment_backtest": false
+  "execute_investment_backtest": false,
+  "development_simulation": true
 }

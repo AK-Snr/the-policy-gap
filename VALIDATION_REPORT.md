@@ -1,20 +1,29 @@
 # Validation report — 24 November 2026
 
-**Acceptance withheld: incomplete Tier 1. This is an AI self-review, not independent model validation.**
+Full acceptance withheld. This is internal validation, not independent peer review. See CONTRIBUTIONS.md.
 
-Executed verification:
+## Engineering checks
 
-- Numerical and pipeline pytest suite, including all ten Streamlit workspaces: 15 passed.
-- Ruff static checks: passed.
-- Cached end-to-end research command: completed, generating source-derived tables, PDF, workbook and briefing deck. A second run reproduced all ten CSV outputs byte-for-byte; four workbook data sheets reconciled numerically to their CSVs (tolerance 1e-12).
-- Historical archive download: 184 payloads verified, zero outstanding download errors (132 CPI and 47 GDP archived snapshots plus five current/market payloads).
-- Historical source audit: no observation-level update timestamp later than its snapshot's reported release timestamp in the collected CPI/GDP archives. ONS archive-index update dates describe replacement/archival timing and are not used as original release timestamps.
-- Browser inspection: overview and yield-curve view visibly rendered; curve/date control, plot and forwards table present. Automated execution tests cover the ten views. Exhaustive keyboard, screen-reader and responsive visual validation is not complete.
+27 pytest checks pass. Ruff passes. Cached development research and frozen archived forecasting holdout execute successfully. Repeated runs reproduced all 26 CSV outputs byte-for-byte; frozen hashes remained unchanged. Numerical checks cover discount/forward identities, closed-form bonds, DV01/convexity, neutral sizing, probabilities (including absent classes), training-only standardisation, seeded paths, matched-interval rate conversion, cash/carry/financing identities, cost monotonicity and conditional HAC estimation.
 
-Meaningful test coverage: discount/forward identity; par and zero-coupon closed-form bond prices; DV01 sign, neutral sizing and convexity approximation; long/short cash accounting and cost monotonicity; valid and invalid probabilities; OLS extrapolation; snapshot revisions and as-of exclusion; midnight conservative availability; duplicate snapshot rejection; post-release revision rejection; cache tampering; actual source hashes; chronological forecast origins and unseen targets; no 2023+ evaluation; curve uniqueness and cutoff; dashboard execution.
+Data checks cover source hashes, duplicate/schema rejection, conservative publication availability, post-release revision rejection, historical as-of selection, unseen targets and strict training/feature chronology. Official daily Bank Rate agrees with 72 independently parsed BoE rate-change entries. The 186-payload manifest has no outstanding download failures. Original source first-release completeness and contemporaneous market-vintage authenticity have not been independently established.
 
-Development evidence: 86 CPI and 29 GDP target periods per benchmark before 2023. CPI AR(1) MAE ≈0.29245 vs unchanged ≈0.29070 percentage points; GDP AR(1) MAE ≈3.49351 vs unchanged ≈3.07241 and expanding mean ≈1.80874. These are point metrics, not statistical significance tests. Negative AR(1) outcomes retained.
+## Forecast evidence
 
-Not verified: exact source first-release completeness; contemporaneous market vintages; current forecast uncertainty; probabilistic MPC calibration; causal identification; matched three-path gaps; executable instruments/costs; complete backtesting/accounting; portfolio risk decomposition; external replication. Workbook formulas are provided but no spreadsheet calculation engine has recalculated them. Workbook data tables are generated from the same CSV calculations; no independent pricing library comparison has occurred. PDF and slide files have been generated but exhaustive rendered publication QA remains pending.
+Development: 86 CPI / 29 GDP targets per model, and 35 MPC test decisions. CPI AR(1) MAE ≈0.29245 vs unchanged ≈0.29070 percentage points. GDP AR(1) performs worse than simpler comparators through the pandemic; failed outcomes are retained.
 
-Final holdout: NOT EVALUATED. Investment performance: NOT COMPUTED. No hypothesis H0–H5 has been statistically accepted or rejected. No aggregate institutional-quality score awarded at this stage.
+Frozen archived holdout (2023 onward): 46 CPI / 15 GDP targets per model and 27 MPC decisions. MPC Brier: macro 0.48198 vs empirical 0.61779; log loss: macro 0.89012 vs empirical 1.10586. Paired circular-block confidence intervals span zero. CPI MAE: AR(1) 0.36708 vs unchanged 0.35870. GDP MAE: AR(1) 0.32094 vs unchanged 0.28667. No exceptional-performance or statistical-superiority claim is warranted.
+
+The retrospective forecasting protocol and code/config/source-manifest hashes were frozen before calculating holdout scores. Reproduction rejects changed frozen hashes. The market-investment primary holdout is a distinct, withheld evaluation; source fitted curves do not supply authentic executable quote vintages/costs.
+
+## Investment and transmission
+
+55-month latest-vintage curve development simulation, 16 active macro-signal months. Entry parallel DV01 neutrality is within numerical tolerance. Row-by-row P&L reconciles as carry/roll + curve movement + cash financing − funding − spread cost. At 1bp halfspread, macro-gap P&L is approximately −£7,039.90; this is hypothetical cashflow currency P&L, not observed executable returns. All spread sensitivities and cash/unconditional benchmarks remain visible. No Sharpe is supplied without a capital denominator.
+
+Conditional local projections and horizon-specific HAC intervals run. Causal identification remains withheld; the software does not equate correlations/associations with policy effects.
+
+## Interface and publications
+
+All ten workspaces run against actual outputs. Automated sample selection loads the 27-event holdout table. Browser checks verified the industrial layout, a basis change from 0 to +10bp with changed gaps, and archived-holdout switching with the expected numeric scores. Screenshot: outputs/figures/industrial-workstation.jpg. No prominent repetitive contribution banners remain; the accurate record is available in Audit trail.
+
+Workbook model, path, RV and holdout sheets reconcile to CSVs at 1e-12 tolerance. The illustrative formula and its cached price of 100 are tested. A live spreadsheet calculation engine has not recalculated the workbook. The PDF first page has been visually inspected; the briefing deck is generated, but exhaustive publication visual QA and assistive-technology/device coverage remain open.

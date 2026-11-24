@@ -3,5 +3,9 @@ gatherUsageStats = false
 [server]
 address = "127.0.0.1"
 [theme]
-base = "dark"
-primaryColor = "#85b6dc"
+base = "light"
+primaryColor = "#365d7b"
+backgroundColor = "#d4d0c8"
+secondaryBackgroundColor = "#e7e5df"
+textColor = "#202831"
+font = "sans serif"

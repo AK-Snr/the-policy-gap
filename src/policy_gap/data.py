@@ -17,6 +17,8 @@ ONS = {
 BOE = "https://www.bankofengland.co.uk/-/media/boe/files/"
 SOURCES = {
     **{k: v + "/data" for k, v in ONS.items()},
+    "bank_rate": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1997&Dateto=24/Nov/2026&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+    "official_rate_history": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
     "ois": BOE + "statistics/yield-curves/oisddata.zip?la=en",
     "latest_curves": BOE + "statistics/yield-curves/latest-yield-curve-data.zip?la=en",
     "ukmpd": BOE

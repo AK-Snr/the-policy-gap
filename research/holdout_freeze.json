@@ -1,0 +1,15 @@
+{
+  "frozen_at": "2026-11-24T01:32:21.811094+00:00",
+  "hashes": {
+    "configs/research.json": "6c8a09ab22431cfab68fca03e812de8487a17b9851b5b398702d27080ede7a39",
+    "research/EXTENSION_PROTOCOL.md": "a629b8dc43874d12a3846831f0a8a93d6d8fc23a122ace9d75df236f3d475fdb",
+    "research/HOLDOUT_PROTOCOL.md": "d4e579f78777b63eb80a30a9ebf45cecd2727a448b5c1316af82ada1c63bab77",
+    "data/metadata/manifest.json": "6b03e4d2ca4da8862f303d3b1edc956b98bae3853db44e10aa5c348c5564e6c4",
+    "src/policy_gap/behaviour.py": "e2970bb69d64239cf28b0441932144efa5378d9d5dfcf229cf0d05887414eb0b",
+    "src/policy_gap/analytics.py": "04e2faf57cec55ebd07d401f2867e6cb7e807eff17b8264c3e0936dae6f78654",
+    "src/policy_gap/data.py": "409549154af71ab932eccbffe3c808146b00d77ce954d9cdcdce5ccb30a96b53",
+    "src/policy_gap/pipeline.py": "08fe0392c9375130fd2e149fecd9e4659c4b36df9aa140fe253d4ff52c28316c",
+    "src/policy_gap/holdout.py": "0019105a852f63f9d4ee83c18e2bcddcc71ee98880f570bcae21a5aa736e1e51"
+  },
+  "interpretation": "Retrospective source-archive holdout, not contemporaneous market vintage evaluation"
+}

@@ -1,5 +1,12 @@
 [
   {
+    "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1997&Dateto=24/Nov/2026&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+    "path": "data/raw/bank_rate.csv",
+    "sha256": "07d43768bd93d34359a1146bb53051fc044206d39c476b3d26f3005bb04d28d2",
+    "retrieved_at": "2026-11-24T01:13:05.953709+00:00",
+    "bytes": 128733
+  },
+  {
     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
     "path": "data/raw/cpi.json",
     "sha256": "f7fef6130d7c366b8cae1715254c7c3113b2d6a496a2e89cc2313c3c3efc0520",
@@ -19,6 +26,13 @@
     "sha256": "25e77d8c65b1c5739eedf951b2ee3a489d122766ee14d1b7b087a8be51b1a34c",
     "retrieved_at": "2026-11-24T01:10:48.761630+00:00",
     "bytes": 372348
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
+    "path": "data/raw/official_rate_history.html",
+    "sha256": "c352b2fa33c2478be25f02cb77919f16092a8374ce621fff9425564a13a28b9b",
+    "retrieved_at": "2026-11-24T01:24:13.955403+00:00",
+    "bytes": 55720
   },
   {
     "url": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/oisddata.zip?la=en",

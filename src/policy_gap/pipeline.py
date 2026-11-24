@@ -24,7 +24,17 @@ LOG = logging.getLogger(__name__)
 def ingest() -> None:
     records, failures = [], []
     for key, url in SOURCES.items():
-        suffix = ".json" if key in ONS else (".xlsx" if key == "ukmpd" else ".zip")
+        suffix = (
+            ".json"
+            if key in ONS
+            else ".csv"
+            if key == "bank_rate"
+            else ".html"
+            if key == "official_rate_history"
+            else ".xlsx"
+            if key == "ukmpd"
+            else ".zip"
+        )
         records.append(fetch(url, ROOT / "data/raw" / f"{key}{suffix}"))
     jobs = []
     for key in ONS:
@@ -64,7 +74,12 @@ def ingest() -> None:
         json.dumps(
             sorted(
                 [
-                    {**r, "path": str(Path(r["path"]).relative_to(ROOT))}
+                    {
+                        **r,
+                        "path": str(Path(r["path"]).relative_to(ROOT))
+                        if Path(r["path"]).is_absolute()
+                        else r["path"],
+                    }
                     for r in records
                 ],
                 key=lambda x: x["path"],
@@ -318,6 +333,9 @@ def research() -> None:
         "investment_performance": "NOT_COMPUTED",
         "status": "INCOMPLETE_TIER_1",
     }
+    from policy_gap.extensions import execute
+
+    summary.update(execute(ROOT, observations, current, curves, joined, config))
     (ROOT / "outputs/summary.json").write_text(json.dumps(summary, indent=2))
     LOG.info("Research outputs: %s", summary)
     from policy_gap.reporting import publish

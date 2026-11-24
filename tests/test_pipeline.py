@@ -79,7 +79,10 @@ def test_source_chronology_and_holdout_guard():
     ).all()
     summary = json.loads((ROOT / "outputs/summary.json").read_text())
     assert summary["final_holdout"] == "NOT_EVALUATED"
-    assert summary["investment_performance"] == "NOT_COMPUTED"
+    assert summary["investment_performance"] in (
+        "NOT_COMPUTED",
+        "DEVELOPMENT_CURVE_SIMULATION_NOT_EXECUTABLE_RETURNS",
+    )
 
 
 def test_curve_source_convention_and_no_duplicate_grid():

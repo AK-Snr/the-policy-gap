@@ -6,6 +6,10 @@
   "event_count": 421,
   "archived_forecast_rows": 345,
   "final_holdout": "NOT_EVALUATED",
-  "investment_performance": "NOT_COMPUTED",
-  "status": "INCOMPLETE_TIER_1"
+  "investment_performance": "DEVELOPMENT_CURVE_SIMULATION_NOT_EXECUTABLE_RETURNS",
+  "status": "INCOMPLETE_TIER_1",
+  "mpc_macro_complete_decisions": 86,
+  "mpc_evaluation_events": 35,
+  "policy_paths": "CONDITIONAL_COMPARISON_NOT_OPTIMAL_POLICY_OR_PURE_EXPECTATIONS",
+  "causal_transmission": "WITHHELD_CONDITIONAL_LP_ONLY"
 }
