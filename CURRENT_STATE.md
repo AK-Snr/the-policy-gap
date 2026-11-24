@@ -8,7 +8,8 @@
 - Normative assumption surface; OIS forwards; source UKMPD descriptive associations.
 - Tested bond risk, DV01-neutral sizing, basic cash accounting; no investment simulation.
 - Ten-view terminal and development PDF/XLSX/PPTX/memos; disclosures and governance docs.
-- 15 tests and Ruff pass; cached research completed. No holdout or alpha claims.
+- 15 tests and Ruff pass; cached research completed. Ten CSVs reproduced byte-for-byte; four workbook data sheets reconciled. No holdout or alpha claims.
+- Local Git repository checkpointed on main; no remote or external publication.
 
 ## IN PROGRESS
 - Tier 1 foundation, not final research acceptance. Phase table: PROJECT_STATUS.md.

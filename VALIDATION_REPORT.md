@@ -6,7 +6,7 @@ Executed verification:
 
 - Numerical and pipeline pytest suite, including all ten Streamlit workspaces: 15 passed.
 - Ruff static checks: passed.
-- Cached end-to-end research command: completed, generating source-derived tables, PDF, workbook and briefing deck.
+- Cached end-to-end research command: completed, generating source-derived tables, PDF, workbook and briefing deck. A second run reproduced all ten CSV outputs byte-for-byte; four workbook data sheets reconciled numerically to their CSVs (tolerance 1e-12).
 - Historical archive download: 184 payloads verified, zero outstanding download errors (132 CPI and 47 GDP archived snapshots plus five current/market payloads).
 - Historical source audit: no observation-level update timestamp later than its snapshot's reported release timestamp in the collected CPI/GDP archives. ONS archive-index update dates describe replacement/archival timing and are not used as original release timestamps.
 - Browser inspection: overview and yield-curve view visibly rendered; curve/date control, plot and forwards table present. Automated execution tests cover the ten views. Exhaustive keyboard, screen-reader and responsive visual validation is not complete.
