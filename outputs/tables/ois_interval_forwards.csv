@@ -1,0 +1,6 @@
+curve_date,start_year,end_year,forward_pct_cc,interpolation
+2026-11-20,0.08333333333333333,0.25,4.211311911087067,linear zero rate if necessary; no extrapolation
+2026-11-20,0.25,0.5,4.4555102423471284,linear zero rate if necessary; no extrapolation
+2026-11-20,0.5,1.0,4.7227709020733935,linear zero rate if necessary; no extrapolation
+2026-11-20,1.0,2.0,4.798543992553238,linear zero rate if necessary; no extrapolation
+2026-11-20,2.0,3.0,4.639832961494007,linear zero rate if necessary; no extrapolation

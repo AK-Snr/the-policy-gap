@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-11-24T00:00:00Z",
+  "source_snapshot_rows": 63483,
+  "eligible_observations": 740,
+  "ois_date": "2026-11-20",
+  "event_count": 421,
+  "archived_forecast_rows": 345,
+  "final_holdout": "NOT_EVALUATED",
+  "investment_performance": "NOT_COMPUTED",
+  "status": "INCOMPLETE_TIER_1"
+}

@@ -1,0 +1,1290 @@
+[
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
+    "path": "data/raw/cpi.json",
+    "sha256": "f7fef6130d7c366b8cae1715254c7c3113b2d6a496a2e89cc2313c3c3efc0520",
+    "retrieved_at": "2026-11-24T01:10:44.039299+00:00",
+    "bytes": 122922
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/data",
+    "path": "data/raw/gdp.json",
+    "sha256": "2086c4086646fecaf62ae2bf689aa30e7b9030d5c1aed75fa3affaf495457127",
+    "retrieved_at": "2026-11-24T01:10:44.094758+00:00",
+    "bytes": 52007
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip?la=en",
+    "path": "data/raw/latest_curves.zip",
+    "sha256": "25e77d8c65b1c5739eedf951b2ee3a489d122766ee14d1b7b087a8be51b1a34c",
+    "retrieved_at": "2026-11-24T01:10:48.761630+00:00",
+    "bytes": 372348
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/oisddata.zip?la=en",
+    "path": "data/raw/ois.zip",
+    "sha256": "3b1598389b18f6555ab40fc32ac089bafb059580fa6a15a1898ed3727143cfa4",
+    "retrieved_at": "2026-11-24T01:10:48.340424+00:00",
+    "bytes": 11847086
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2023/measuring-monetary-policy-in-the-uk-the-ukmpesd.xlsx?la=en",
+    "path": "data/raw/ukmpd.xlsx",
+    "sha256": "e05353caf126dd3c599ff66aa85d5fae2883ad2d40bfcfa6af3233adc694ec0e",
+    "retrieved_at": "2026-11-24T01:10:48.978060+00:00",
+    "bytes": 150549
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v1/data?format=json",
+    "path": "data/vintages/cpi/v1.json",
+    "sha256": "88f63b25966a79318c284d29f1a4530fbfde5080f2f0a9223c1b3cb276e9c884",
+    "retrieved_at": "2026-11-24T01:10:49.148942+00:00",
+    "bytes": 72508
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v10/data?format=json",
+    "path": "data/vintages/cpi/v10.json",
+    "sha256": "b456e8a1e1e04afecf69d49546f019108c711fafd1508400e83255609ed75c30",
+    "retrieved_at": "2026-11-24T01:10:49.536671+00:00",
+    "bytes": 76292
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v100/data?format=json",
+    "path": "data/vintages/cpi/v100.json",
+    "sha256": "3169d6e6fd84087806ab76f5b9445bb9381d4eb0cb298e3f14dda14e1a958159",
+    "retrieved_at": "2026-11-24T01:10:53.888857+00:00",
+    "bytes": 110501
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v101/data?format=json",
+    "path": "data/vintages/cpi/v101.json",
+    "sha256": "b68363cd807fb17b02d380302219ed3533b5c559cf88246ebca2a2e82bcdb695",
+    "retrieved_at": "2026-11-24T01:10:53.887176+00:00",
+    "bytes": 110835
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v102/data?format=json",
+    "path": "data/vintages/cpi/v102.json",
+    "sha256": "e4cf277336ecf1826c426eea85ad1f0ee4a375a0c45b1bcf2fd8cc716991c88b",
+    "retrieved_at": "2026-11-24T01:10:54.097417+00:00",
+    "bytes": 111302
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v103/data?format=json",
+    "path": "data/vintages/cpi/v103.json",
+    "sha256": "d968ab8f560730462f99140d80d8252b04c28e6f9f954250eac56b310966af74",
+    "retrieved_at": "2026-11-24T01:10:54.115003+00:00",
+    "bytes": 111618
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v104/data?format=json",
+    "path": "data/vintages/cpi/v104.json",
+    "sha256": "e3a33edba6b1ed6261fb76d4c55d3d465cbd37083deeb3be08e3b15a23e3959a",
+    "retrieved_at": "2026-11-24T01:10:54.123866+00:00",
+    "bytes": 111931
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v105/data?format=json",
+    "path": "data/vintages/cpi/v105.json",
+    "sha256": "31012925624eb9172be3d09e4b14891c88b75b083d6beba9c56ccaaa1c7bdaad",
+    "retrieved_at": "2026-11-24T01:10:54.365472+00:00",
+    "bytes": 112401
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v106/data?format=json",
+    "path": "data/vintages/cpi/v106.json",
+    "sha256": "2dfe1b9b310de134c18fe77c7700e134e241afd7f52a3bf20fc0932df0587a01",
+    "retrieved_at": "2026-11-24T01:10:54.365464+00:00",
+    "bytes": 112718
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v107/data?format=json",
+    "path": "data/vintages/cpi/v107.json",
+    "sha256": "3990c213f69a8e4e57e2b92a874e7b27f4d56914f92affc62dc287756c21a516",
+    "retrieved_at": "2026-11-24T01:10:54.365294+00:00",
+    "bytes": 113032
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v108/data?format=json",
+    "path": "data/vintages/cpi/v108.json",
+    "sha256": "ecf305a1d06a1f9a77515358e363b8a1e7c38ec585eee1114bd42eaa01f6a461",
+    "retrieved_at": "2026-11-24T01:10:54.538902+00:00",
+    "bytes": 113506
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v109/data?format=json",
+    "path": "data/vintages/cpi/v109.json",
+    "sha256": "f49d6f91c0aac88fcb6b75b84816977e2f8b4fcb114aab82eec156e7e35b2918",
+    "retrieved_at": "2026-11-24T01:10:54.538958+00:00",
+    "bytes": 113823
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v11/data?format=json",
+    "path": "data/vintages/cpi/v11.json",
+    "sha256": "e420c4a7e2134926ab7b77d90066a3ec35c52c5963ff7c8d514d428efb3d0d98",
+    "retrieved_at": "2026-11-24T01:10:49.513245+00:00",
+    "bytes": 76604
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v110/data?format=json",
+    "path": "data/vintages/cpi/v110.json",
+    "sha256": "bca47794f1d8917af7dff56425c864c5b7b2db9329db199bb3a5fe5070bae92d",
+    "retrieved_at": "2026-11-24T01:10:54.525862+00:00",
+    "bytes": 114140
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v111/data?format=json",
+    "path": "data/vintages/cpi/v111.json",
+    "sha256": "b808e4e8cd2fdf46eb5824c10405fc296a46fcd1686927bf2cd7291aa6d7103b",
+    "retrieved_at": "2026-11-24T01:10:54.740369+00:00",
+    "bytes": 114759
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v112/data?format=json",
+    "path": "data/vintages/cpi/v112.json",
+    "sha256": "72f53233a0a489bfc72bd70eb9b84a656aa1ad4e39a8780d83fcd76be20d4b55",
+    "retrieved_at": "2026-11-24T01:10:54.736261+00:00",
+    "bytes": 115073
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v113/data?format=json",
+    "path": "data/vintages/cpi/v113.json",
+    "sha256": "390315a3eaa9baee02ee7454651b9d715ddd46e51dc05b6b413699e156b3ecb0",
+    "retrieved_at": "2026-11-24T01:10:54.807770+00:00",
+    "bytes": 115391
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v114/data?format=json",
+    "path": "data/vintages/cpi/v114.json",
+    "sha256": "25a131f988334625406941ad965ce8d0cc61bd21d2ced7a8e4ad1c570e1f2445",
+    "retrieved_at": "2026-11-24T01:10:54.786668+00:00",
+    "bytes": 115858
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v115/data?format=json",
+    "path": "data/vintages/cpi/v115.json",
+    "sha256": "c056b4c6091d5770f1b521d037e6d202b8a5b21a6cc4e0044eacab7595c4033d",
+    "retrieved_at": "2026-11-24T01:12:37.283229+00:00",
+    "bytes": 116174
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v116/data?format=json",
+    "path": "data/vintages/cpi/v116.json",
+    "sha256": "b48f4edfae1e94cbb8699764f30fcd9d9e0e24bbb90c69f45c9c6a04465d705d",
+    "retrieved_at": "2026-11-24T01:10:54.921715+00:00",
+    "bytes": 116487
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v117/data?format=json",
+    "path": "data/vintages/cpi/v117.json",
+    "sha256": "6d5ceeb89e68a39669415145149a2c06b1e34c8fc86c882d9b0bbf648a751b6a",
+    "retrieved_at": "2026-11-24T01:10:55.147590+00:00",
+    "bytes": 116957
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v118/data?format=json",
+    "path": "data/vintages/cpi/v118.json",
+    "sha256": "2613758e0ec59c4bc717c27eb4d4bfaa4e983babaad86141a888ee8e7f215a49",
+    "retrieved_at": "2026-11-24T01:10:54.934441+00:00",
+    "bytes": 117274
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v119/data?format=json",
+    "path": "data/vintages/cpi/v119.json",
+    "sha256": "c1449cba1a185141eb9812b3f98f80116f9fafe7be7ac5c0443e935628ec6240",
+    "retrieved_at": "2026-11-24T01:10:55.084400+00:00",
+    "bytes": 117588
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v12/data?format=json",
+    "path": "data/vintages/cpi/v12.json",
+    "sha256": "d4bbe342bd60cca561475e1987008978d6664213170fa60cee61d0f4c1259685",
+    "retrieved_at": "2026-11-24T01:10:49.554594+00:00",
+    "bytes": 77074
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v120/data?format=json",
+    "path": "data/vintages/cpi/v120.json",
+    "sha256": "15b3a67eb15dd1576fda770c2ebd4b7ebc06fb17d2c326cb818d558dea359447",
+    "retrieved_at": "2026-11-24T01:10:55.077390+00:00",
+    "bytes": 118062
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v121/data?format=json",
+    "path": "data/vintages/cpi/v121.json",
+    "sha256": "5c67444e770aa55e5799a370edd2a04e82e152fa6d09d0f35e3f47561eaf7413",
+    "retrieved_at": "2026-11-24T01:10:55.287223+00:00",
+    "bytes": 118379
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v122/data?format=json",
+    "path": "data/vintages/cpi/v122.json",
+    "sha256": "9977eb374cf126ce8a9da698a11d9b3d9a4691ea60b25ec803babd147d59afce",
+    "retrieved_at": "2026-11-24T01:10:55.288315+00:00",
+    "bytes": 118697
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v123/data?format=json",
+    "path": "data/vintages/cpi/v123.json",
+    "sha256": "6165524f6cfd57ecde806807926dbc6b8aecd651a783f1eef505649f82a84958",
+    "retrieved_at": "2026-11-24T01:10:55.347077+00:00",
+    "bytes": 119316
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v124/data?format=json",
+    "path": "data/vintages/cpi/v124.json",
+    "sha256": "40ac9200ec033077cbe54d965f74035b12a76ee19400b22ed5e6b830313fc86e",
+    "retrieved_at": "2026-11-24T01:10:55.427651+00:00",
+    "bytes": 119630
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v125/data?format=json",
+    "path": "data/vintages/cpi/v125.json",
+    "sha256": "134c19ae653d8e1e853133f413994279f577ba083c53764439e291980392fc90",
+    "retrieved_at": "2026-11-24T01:10:55.427668+00:00",
+    "bytes": 119948
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v126/data?format=json",
+    "path": "data/vintages/cpi/v126.json",
+    "sha256": "0222c4ad1b8164372b04804d9a66c3143cd96e99e78963f0e1f50b2d871a22c3",
+    "retrieved_at": "2026-11-24T01:10:55.467808+00:00",
+    "bytes": 120415
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v127/data?format=json",
+    "path": "data/vintages/cpi/v127.json",
+    "sha256": "ac29fc68e6da5ab8e1c716ba4cdb4a8aedf6e7f17c5bfd82ce1791df2fa6b0d8",
+    "retrieved_at": "2026-11-24T01:10:55.605767+00:00",
+    "bytes": 120731
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v128/data?format=json",
+    "path": "data/vintages/cpi/v128.json",
+    "sha256": "76f9991c22cb9a78e8f2bd4447a0902c09668421f7847ed25846ce9bb432e434",
+    "retrieved_at": "2026-11-24T01:10:55.552108+00:00",
+    "bytes": 121044
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v129/data?format=json",
+    "path": "data/vintages/cpi/v129.json",
+    "sha256": "6f28d448768e4030db45ce08f8cc118c862e6312424fd6b8fa092c570e90f418",
+    "retrieved_at": "2026-11-24T01:10:55.609048+00:00",
+    "bytes": 121514
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v13/data?format=json",
+    "path": "data/vintages/cpi/v13.json",
+    "sha256": "3652ae24d82668d290df02fb5bcb9ceaae58673d1cec2de411b7cf2371575c6c",
+    "retrieved_at": "2026-11-24T01:10:49.690711+00:00",
+    "bytes": 77389
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v130/data?format=json",
+    "path": "data/vintages/cpi/v130.json",
+    "sha256": "a60f82ebe7163bffbc78354eb2d89154c4daa1a2021680aa451ad9e92154321a",
+    "retrieved_at": "2026-11-24T01:10:55.787901+00:00",
+    "bytes": 121831
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v131/data?format=json",
+    "path": "data/vintages/cpi/v131.json",
+    "sha256": "650b3cc722df7d6ef0defc19ab5217822575d6dc89a99db73df7db0c39780a1d",
+    "retrieved_at": "2026-11-24T01:10:55.800753+00:00",
+    "bytes": 122145
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v132/data?format=json",
+    "path": "data/vintages/cpi/v132.json",
+    "sha256": "61941f85761d6e3668370f26ddc9a987c5e9b696e02fb586488d53eab40b583b",
+    "retrieved_at": "2026-11-24T01:10:55.811496+00:00",
+    "bytes": 122619
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v14/data?format=json",
+    "path": "data/vintages/cpi/v14.json",
+    "sha256": "ddbd6f32985db9403dee3333e41748a1c5163879ac53e367f22bc94783d761c3",
+    "retrieved_at": "2026-11-24T01:10:49.680315+00:00",
+    "bytes": 77706
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v15/data?format=json",
+    "path": "data/vintages/cpi/v15.json",
+    "sha256": "be3c54f548d881ffe4109a67f707b9d10f2e30cd6d8f1da6170a86d562e3bc12",
+    "retrieved_at": "2026-11-24T01:10:49.683627+00:00",
+    "bytes": 78321
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v16/data?format=json",
+    "path": "data/vintages/cpi/v16.json",
+    "sha256": "a0ce28ad11eef6df72b87729effadfab5d047f158043605ba905a40f2c6c3fb4",
+    "retrieved_at": "2026-11-24T01:10:49.697536+00:00",
+    "bytes": 78633
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v17/data?format=json",
+    "path": "data/vintages/cpi/v17.json",
+    "sha256": "93b775dcbb5ea6dfcaf53e0b0c8b437d65667a982f6b16e943ac556cb4095ed9",
+    "retrieved_at": "2026-11-24T01:10:49.786981+00:00",
+    "bytes": 78949
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v18/data?format=json",
+    "path": "data/vintages/cpi/v18.json",
+    "sha256": "4da0974b7c76a05c4645096bbd42ed4103921ee13f32bcc30f93938506a55453",
+    "retrieved_at": "2026-11-24T01:10:49.839023+00:00",
+    "bytes": 79416
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v19/data?format=json",
+    "path": "data/vintages/cpi/v19.json",
+    "sha256": "56460f26ad8d6f0dd4a4b945d8024df86c02aa1563eac4b72c0c9ecd831e2e07",
+    "retrieved_at": "2026-11-24T01:10:49.826023+00:00",
+    "bytes": 79727
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v2/data?format=json",
+    "path": "data/vintages/cpi/v2.json",
+    "sha256": "39fdecce380cbc2a7ed8d462e7aaa4963932db647d41cc133103291ee42f6593",
+    "retrieved_at": "2026-11-24T01:10:49.152728+00:00",
+    "bytes": 72996
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v20/data?format=json",
+    "path": "data/vintages/cpi/v20.json",
+    "sha256": "032a55286bc37ce081a6ac41fb80dcce072f3cb9f01b1035963abf74fbbaef7e",
+    "retrieved_at": "2026-11-24T01:10:49.829029+00:00",
+    "bytes": 80042
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v21/data?format=json",
+    "path": "data/vintages/cpi/v21.json",
+    "sha256": "faab1449058cceb6e777a8484eebfd425b679b51ba27917cc107003069dae7d2",
+    "retrieved_at": "2026-11-24T01:10:50.027631+00:00",
+    "bytes": 80507
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v22/data?format=json",
+    "path": "data/vintages/cpi/v22.json",
+    "sha256": "76dd4d48bf36ca3ebc4e53a133889926e9a6a6c152ef85149c8181205d4d5bc1",
+    "retrieved_at": "2026-11-24T01:10:50.065074+00:00",
+    "bytes": 80822
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v23/data?format=json",
+    "path": "data/vintages/cpi/v23.json",
+    "sha256": "e1d0350e1be00242c6757a2294ddc9bbe6a16b7724885a318daa31b20c4b6189",
+    "retrieved_at": "2026-11-24T01:10:50.056344+00:00",
+    "bytes": 81136
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v24/data?format=json",
+    "path": "data/vintages/cpi/v24.json",
+    "sha256": "8c76dae759a9e618ebb410b1efffae5a4f0d299d48f6d8e7914e5fc6eb09eb2b",
+    "retrieved_at": "2026-11-24T01:10:50.035808+00:00",
+    "bytes": 81606
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v25/data?format=json",
+    "path": "data/vintages/cpi/v25.json",
+    "sha256": "003a3cc95077fd9a00a59a03160917d63b127c89d86ad3b0f0ec869a39101289",
+    "retrieved_at": "2026-11-24T01:10:50.133822+00:00",
+    "bytes": 81921
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v26/data?format=json",
+    "path": "data/vintages/cpi/v26.json",
+    "sha256": "32be150690f58c4ef83baf6f6310467a1bcc7ba5cfa87a5cafb7845c72c4a8cf",
+    "retrieved_at": "2026-11-24T01:10:50.155433+00:00",
+    "bytes": 82244
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v27/data?format=json",
+    "path": "data/vintages/cpi/v27.json",
+    "sha256": "65ca81e687451fb0bd09ffc2cdf637c63262493178708dbe9c1aa10dd25aff32",
+    "retrieved_at": "2026-11-24T01:10:50.186205+00:00",
+    "bytes": 82859
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v28/data?format=json",
+    "path": "data/vintages/cpi/v28.json",
+    "sha256": "a4561d055806814fc4687558da56145c0d17ee9e380944f9ae943541f8e63db9",
+    "retrieved_at": "2026-11-24T01:10:50.191946+00:00",
+    "bytes": 83171
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v29/data?format=json",
+    "path": "data/vintages/cpi/v29.json",
+    "sha256": "41a9cdce7547df58c46ea5a2df5fbc12d759270859144f801291200c9c7b4751",
+    "retrieved_at": "2026-11-24T01:10:50.259219+00:00",
+    "bytes": 83487
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v3/data?format=json",
+    "path": "data/vintages/cpi/v3.json",
+    "sha256": "56809a05b60bedae66c037e582a19f98dfcae7be7949aeaa01ae05af2e866398",
+    "retrieved_at": "2026-11-24T01:10:49.137413+00:00",
+    "bytes": 73610
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v30/data?format=json",
+    "path": "data/vintages/cpi/v30.json",
+    "sha256": "037178cb061b3ac83bf0db790e9431741957b7d33e38bd71e7fecc3f9dfd4967",
+    "retrieved_at": "2026-11-24T01:10:50.298636+00:00",
+    "bytes": 83948
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v31/data?format=json",
+    "path": "data/vintages/cpi/v31.json",
+    "sha256": "d17c3039cdf014d479b4a8b6adcc2cb76f93ee1001a14991063040b83966f547",
+    "retrieved_at": "2026-11-24T01:10:50.330500+00:00",
+    "bytes": 84264
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v32/data?format=json",
+    "path": "data/vintages/cpi/v32.json",
+    "sha256": "b1e6d6c0ecbd1045014b3a82d894bbb59b5007ee9100052de61a5350a1c01729",
+    "retrieved_at": "2026-11-24T01:10:50.330485+00:00",
+    "bytes": 84575
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v33/data?format=json",
+    "path": "data/vintages/cpi/v33.json",
+    "sha256": "cf06ff6618f571d0a20667f4469487548901577c1a831238a467660831b47fcf",
+    "retrieved_at": "2026-11-24T01:10:50.397963+00:00",
+    "bytes": 85043
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v34/data?format=json",
+    "path": "data/vintages/cpi/v34.json",
+    "sha256": "3c2a28edd50255ddf220903698cce04b89e6d3934f4e122dc5c1f6017787267d",
+    "retrieved_at": "2026-11-24T01:10:50.448940+00:00",
+    "bytes": 85356
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v35/data?format=json",
+    "path": "data/vintages/cpi/v35.json",
+    "sha256": "80d7d773346af9d88a1311c7ddbfcc91f5a121640565bf93014a7cead5300482",
+    "retrieved_at": "2026-11-24T01:10:50.547144+00:00",
+    "bytes": 85670
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v36/data?format=json",
+    "path": "data/vintages/cpi/v36.json",
+    "sha256": "26fa12e118ed4d0609c35796dfb293f5f94534b9eb10edd2b05a02c682082913",
+    "retrieved_at": "2026-11-24T01:10:50.547192+00:00",
+    "bytes": 86137
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v37/data?format=json",
+    "path": "data/vintages/cpi/v37.json",
+    "sha256": "332659a05752fcc2cc6340f35cee95ae432e298536e9bcc46a291e0a6a3ed40c",
+    "retrieved_at": "2026-11-24T01:10:50.698403+00:00",
+    "bytes": 86452
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v38/data?format=json",
+    "path": "data/vintages/cpi/v38.json",
+    "sha256": "df52058340fb0402ffde6c2018977017d720ecd880e63296f2d8a997d8851978",
+    "retrieved_at": "2026-11-24T01:10:50.704001+00:00",
+    "bytes": 86773
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v39/data?format=json",
+    "path": "data/vintages/cpi/v39.json",
+    "sha256": "ae6a662c05fe9ca4d791ade8eec0cd1fdb41d0486447b01cd19642bacc4f2779",
+    "retrieved_at": "2026-11-24T01:10:50.698506+00:00",
+    "bytes": 87384
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v4/data?format=json",
+    "path": "data/vintages/cpi/v4.json",
+    "sha256": "ee90426eb5b8ac1e6579fa6b32f7f446e5d99659ea6b29a04b6d2d9fc4aa1ede",
+    "retrieved_at": "2026-11-24T01:10:49.137469+00:00",
+    "bytes": 73923
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v40/data?format=json",
+    "path": "data/vintages/cpi/v40.json",
+    "sha256": "5cbce5c3186beb9c5cad01d43fadc55446e5022c1cf21be3283f443e96e8c992",
+    "retrieved_at": "2026-11-24T01:10:50.710821+00:00",
+    "bytes": 87696
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v41/data?format=json",
+    "path": "data/vintages/cpi/v41.json",
+    "sha256": "e3fc1e602aa1e80cac3a5606f89a0bb59bd247d3004175de818ba4a9ed683e8c",
+    "retrieved_at": "2026-11-24T01:10:50.862103+00:00",
+    "bytes": 88158
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v42/data?format=json",
+    "path": "data/vintages/cpi/v42.json",
+    "sha256": "138453aefaf28df9e8e21f8b7ee97ad6aaa3f4e4ead78310b08644a5b10cc664",
+    "retrieved_at": "2026-11-24T01:10:50.858566+00:00",
+    "bytes": 88623
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v43/data?format=json",
+    "path": "data/vintages/cpi/v43.json",
+    "sha256": "f2d8523d4f732283f819ac0eabd5a163d56d1eca9fc3e88dc9355960bd0e00fa",
+    "retrieved_at": "2026-11-24T01:10:50.858582+00:00",
+    "bytes": 88932
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v44/data?format=json",
+    "path": "data/vintages/cpi/v44.json",
+    "sha256": "aacb657c6ffe277e8042e37d3ef00a1b6fadbe089fb3780954bae5bd271a033b",
+    "retrieved_at": "2026-11-24T01:10:50.862121+00:00",
+    "bytes": 89248
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v45/data?format=json",
+    "path": "data/vintages/cpi/v45.json",
+    "sha256": "d1c53107abff2c44975b22300e676644fa957c0c73ed6720f625505a5d59482c",
+    "retrieved_at": "2026-11-24T01:10:51.092271+00:00",
+    "bytes": 89716
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v46/data?format=json",
+    "path": "data/vintages/cpi/v46.json",
+    "sha256": "a1268407720f437166b8a652f105ad0b818ddc9fa63e9f78c01017bb193cee49",
+    "retrieved_at": "2026-11-24T01:10:51.069378+00:00",
+    "bytes": 90026
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v47/data?format=json",
+    "path": "data/vintages/cpi/v47.json",
+    "sha256": "ca5d9d62eebe3d7e6c6e765ac8c51324080cc396f0d157caa0bb866abdc6ed34",
+    "retrieved_at": "2026-11-24T01:10:51.066457+00:00",
+    "bytes": 90343
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v48/data?format=json",
+    "path": "data/vintages/cpi/v48.json",
+    "sha256": "ff5fbcd5e46ffd776c8dc401d1324d58dcf297f74565d3e1dbcd85d4bf26799c",
+    "retrieved_at": "2026-11-24T01:10:51.105005+00:00",
+    "bytes": 90810
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v49/data?format=json",
+    "path": "data/vintages/cpi/v49.json",
+    "sha256": "3307a6aa56536a9b697b1bf482188cad824648363772bec975caf292e139a30b",
+    "retrieved_at": "2026-11-24T01:10:51.230012+00:00",
+    "bytes": 91125
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v5/data?format=json",
+    "path": "data/vintages/cpi/v5.json",
+    "sha256": "265b8ca800817d88873419e52706e5ce09f378c929681d0e56ce4bf47efdfa88",
+    "retrieved_at": "2026-11-24T01:10:49.296693+00:00",
+    "bytes": 74237
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v50/data?format=json",
+    "path": "data/vintages/cpi/v50.json",
+    "sha256": "ba2c76e7d029381529f9282212751edcb46c41d070ee7cc8d29d6bdb3a1a48dd",
+    "retrieved_at": "2026-11-24T01:10:51.229997+00:00",
+    "bytes": 91445
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v51/data?format=json",
+    "path": "data/vintages/cpi/v51.json",
+    "sha256": "6812eccc7555c6376fdfa978d61158784f820b6e16f345135da9d3ef99a413e5",
+    "retrieved_at": "2026-11-24T01:10:51.234810+00:00",
+    "bytes": 92062
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v52/data?format=json",
+    "path": "data/vintages/cpi/v52.json",
+    "sha256": "4afe936abcd694bcddb3a27f1f26e90abc6373fea4f4424ff0001c621b8db65a",
+    "retrieved_at": "2026-11-24T01:10:51.260459+00:00",
+    "bytes": 92369
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v53/data?format=json",
+    "path": "data/vintages/cpi/v53.json",
+    "sha256": "7f47c0ad7e4abd43a98982829a03e7ffd2058534f96db074dc4f9a9237265286",
+    "retrieved_at": "2026-11-24T01:10:51.391266+00:00",
+    "bytes": 92685
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v54/data?format=json",
+    "path": "data/vintages/cpi/v54.json",
+    "sha256": "b015ee7837276ae98c1767e79f01d510af4e127a47a77e61f8a95d257c323c16",
+    "retrieved_at": "2026-11-24T01:10:51.405268+00:00",
+    "bytes": 93155
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v55/data?format=json",
+    "path": "data/vintages/cpi/v55.json",
+    "sha256": "3a5f95d172206daa605a77dbb985b0114e3196a26ab83260bd207e03c8e6ba74",
+    "retrieved_at": "2026-11-24T01:10:51.401167+00:00",
+    "bytes": 93464
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v56/data?format=json",
+    "path": "data/vintages/cpi/v56.json",
+    "sha256": "b01a9bd583449c93e6f6c17eca678c696d3faaa8e90fd4ce55ee5033908bb670",
+    "retrieved_at": "2026-11-24T01:10:51.408016+00:00",
+    "bytes": 93780
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v57/data?format=json",
+    "path": "data/vintages/cpi/v57.json",
+    "sha256": "64fad77bfd53830c3820b4eb75a27e5791d0b202923ddb3533eecaa930217fef",
+    "retrieved_at": "2026-11-24T01:10:51.612259+00:00",
+    "bytes": 94248
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v58/data?format=json",
+    "path": "data/vintages/cpi/v58.json",
+    "sha256": "b7a52c47d38d43d7bf5074d5da57185f5d3a4af4744e76b076bb0b56db8f3215",
+    "retrieved_at": "2026-11-24T01:10:51.607758+00:00",
+    "bytes": 94558
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v59/data?format=json",
+    "path": "data/vintages/cpi/v59.json",
+    "sha256": "23916ad2f5648b81168014368762ae2939ce83acc10caf5d58aed89aa580b5b9",
+    "retrieved_at": "2026-11-24T01:10:51.643564+00:00",
+    "bytes": 94875
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v6/data?format=json",
+    "path": "data/vintages/cpi/v6.json",
+    "sha256": "6e1b7da3b181b6f55ebad28f9114cb29fe44fd8b41092e7d2e1fce895715f17d",
+    "retrieved_at": "2026-11-24T01:10:49.295749+00:00",
+    "bytes": 74702
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v60/data?format=json",
+    "path": "data/vintages/cpi/v60.json",
+    "sha256": "890b1a9fe10390ced49916610b065450e93ce19529fd010913338d5eb4f3b88a",
+    "retrieved_at": "2026-11-24T01:10:51.622798+00:00",
+    "bytes": 95341
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v61/data?format=json",
+    "path": "data/vintages/cpi/v61.json",
+    "sha256": "ee37f5a7ccb4d052924f9419623e094629d332d6a770e9775a2a0ad3a7652545",
+    "retrieved_at": "2026-11-24T01:10:51.800521+00:00",
+    "bytes": 95656
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v62/data?format=json",
+    "path": "data/vintages/cpi/v62.json",
+    "sha256": "0724c9b2b74a9b49a0f2e8df321303e0e1846d1e857b00a15cc733ca20a0c5c5",
+    "retrieved_at": "2026-11-24T01:10:51.809662+00:00",
+    "bytes": 95976
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v63/data?format=json",
+    "path": "data/vintages/cpi/v63.json",
+    "sha256": "56b76be28f6fdc064989a14320a9e4c72169ae9528bbc4931f4e716293c5e214",
+    "retrieved_at": "2026-11-24T01:10:51.809940+00:00",
+    "bytes": 96588
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v64/data?format=json",
+    "path": "data/vintages/cpi/v64.json",
+    "sha256": "874a4edd4433204c4d59794e25706953d4749a5076afb3f3469cb9d7bc93b79b",
+    "retrieved_at": "2026-11-24T01:10:51.804362+00:00",
+    "bytes": 96900
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v65/data?format=json",
+    "path": "data/vintages/cpi/v65.json",
+    "sha256": "6bc5279e985d63aee74b932170d627de34d604558c37b6779e1e0af7480cd89f",
+    "retrieved_at": "2026-11-24T01:10:51.979251+00:00",
+    "bytes": 97222
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v66/data?format=json",
+    "path": "data/vintages/cpi/v66.json",
+    "sha256": "896549f8bca8701212a18bd8038d840cc3c93ff041101d64c6c66c43e4dee094",
+    "retrieved_at": "2026-11-24T01:10:52.005708+00:00",
+    "bytes": 97687
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v67/data?format=json",
+    "path": "data/vintages/cpi/v67.json",
+    "sha256": "61fc70517134b87632b847dd0aeb8b6397c265fa7ea1df99894df8d137b0aaf8",
+    "retrieved_at": "2026-11-24T01:10:51.997891+00:00",
+    "bytes": 97996
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v68/data?format=json",
+    "path": "data/vintages/cpi/v68.json",
+    "sha256": "8dc08a14c4ba993287b31ca7965719762424e9d0d2fd2cfc855c929fe0b9b121",
+    "retrieved_at": "2026-11-24T01:10:51.965512+00:00",
+    "bytes": 98312
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v69/data?format=json",
+    "path": "data/vintages/cpi/v69.json",
+    "sha256": "b6190797b00abfd9ad31dbef65fd60856a339d21318b6c132a5d9fcee01cbb42",
+    "retrieved_at": "2026-11-24T01:10:52.135604+00:00",
+    "bytes": 98780
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v7/data?format=json",
+    "path": "data/vintages/cpi/v7.json",
+    "sha256": "5e0316d5fc3a2593b86089f811fd1039c3616a7376e081c314f19181333dff3a",
+    "retrieved_at": "2026-11-24T01:10:49.298466+00:00",
+    "bytes": 75013
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v70/data?format=json",
+    "path": "data/vintages/cpi/v70.json",
+    "sha256": "eaa639289beb0b8f0af98c28622816be997fc7c9e2a02edd9758b384f76f5791",
+    "retrieved_at": "2026-11-24T01:10:52.163434+00:00",
+    "bytes": 99087
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v71/data?format=json",
+    "path": "data/vintages/cpi/v71.json",
+    "sha256": "dc1dcf89132c2b1286945928d9590b07c8bcba4964f42bf4e0eba0206363fb96",
+    "retrieved_at": "2026-11-24T01:10:52.158002+00:00",
+    "bytes": 99396
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v72/data?format=json",
+    "path": "data/vintages/cpi/v72.json",
+    "sha256": "3a984f0abc93baa0450cc9d1feafff3a85f0766752aa0cfb48ad2232a3e652f7",
+    "retrieved_at": "2026-11-24T01:10:52.187871+00:00",
+    "bytes": 99868
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v73/data?format=json",
+    "path": "data/vintages/cpi/v73.json",
+    "sha256": "2914fee3355aeac2e9cbb2a67555375c1bfe888414f6fba825f37978f2d15281",
+    "retrieved_at": "2026-11-24T01:10:52.314176+00:00",
+    "bytes": 100183
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v74/data?format=json",
+    "path": "data/vintages/cpi/v74.json",
+    "sha256": "615d7bb1e634797359d2bd84972b0b4b743d3d93cde913e6cdc527939b92c931",
+    "retrieved_at": "2026-11-24T01:10:52.314192+00:00",
+    "bytes": 100501
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v75/data?format=json",
+    "path": "data/vintages/cpi/v75.json",
+    "sha256": "871d1f0435233d3f66a4ebade0fdcbcb4862bd224b5aa84c2d9b53f1b9a43405",
+    "retrieved_at": "2026-11-24T01:10:52.333830+00:00",
+    "bytes": 101115
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v76/data?format=json",
+    "path": "data/vintages/cpi/v76.json",
+    "sha256": "2ac41bc66ceff56a7dad773d963515e23e807479ad2c6e64a41d84a60f0d5d74",
+    "retrieved_at": "2026-11-24T01:10:52.339522+00:00",
+    "bytes": 101427
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v77/data?format=json",
+    "path": "data/vintages/cpi/v77.json",
+    "sha256": "a9e16919ec174fff3939ce956cd459f53e4235f1fcf0680dd954d502da1b4cf8",
+    "retrieved_at": "2026-11-24T01:10:52.706025+00:00",
+    "bytes": 101746
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v78/data?format=json",
+    "path": "data/vintages/cpi/v78.json",
+    "sha256": "99518e9ae3bc72aa72be5ec3f576e9aede3b2685fbc0ccecf8299373c1dd5ccf",
+    "retrieved_at": "2026-11-24T01:10:52.497194+00:00",
+    "bytes": 102211
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v79/data?format=json",
+    "path": "data/vintages/cpi/v79.json",
+    "sha256": "e4c6ddf3480d08b6a4e0b43ab18b8bfccbb5d3935f2981d1049c3708cede9052",
+    "retrieved_at": "2026-11-24T01:10:52.509322+00:00",
+    "bytes": 102522
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v8/data?format=json",
+    "path": "data/vintages/cpi/v8.json",
+    "sha256": "8310076414b86b0b5874e0d8e7801a75d917d850832b7217a5d073629d93c441",
+    "retrieved_at": "2026-11-24T01:10:49.296703+00:00",
+    "bytes": 75513
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v80/data?format=json",
+    "path": "data/vintages/cpi/v80.json",
+    "sha256": "1dd2940b4b7e1db1ba2f1e01f59c2f9ce43deaa143e1391907e460e6255dadd3",
+    "retrieved_at": "2026-11-24T01:10:52.497252+00:00",
+    "bytes": 102836
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v81/data?format=json",
+    "path": "data/vintages/cpi/v81.json",
+    "sha256": "2223b1a231841b5496ba2976b01bdc72eda83c6045fbc65b5324620fca48420e",
+    "retrieved_at": "2026-11-24T01:10:52.668631+00:00",
+    "bytes": 103300
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v82/data?format=json",
+    "path": "data/vintages/cpi/v82.json",
+    "sha256": "03ffac77ed612ec5ff20781ce6954727d977b64f7461298d11024e879c7d1ba8",
+    "retrieved_at": "2026-11-24T01:10:52.708742+00:00",
+    "bytes": 103612
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v83/data?format=json",
+    "path": "data/vintages/cpi/v83.json",
+    "sha256": "181f730bf6c6d75e703952e50a84130d292c585abe19523e2feacea36ed1f8e7",
+    "retrieved_at": "2026-11-24T01:10:52.688335+00:00",
+    "bytes": 103928
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v84/data?format=json",
+    "path": "data/vintages/cpi/v84.json",
+    "sha256": "aad1a8fc352a9699c08c42fc062683446aed2643767107d4d03be56dbb3d40d1",
+    "retrieved_at": "2026-11-24T01:10:52.780600+00:00",
+    "bytes": 104398
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v85/data?format=json",
+    "path": "data/vintages/cpi/v85.json",
+    "sha256": "436d9a0c9c7e79e534d73819b34ac08929b47f736c62a9c7793113556d685df1",
+    "retrieved_at": "2026-11-24T01:10:52.855618+00:00",
+    "bytes": 104714
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v86/data?format=json",
+    "path": "data/vintages/cpi/v86.json",
+    "sha256": "01e8b54d346521afae640b3083e56ca5cd09e38f81b2ac8052b3002f534c6aaa",
+    "retrieved_at": "2026-11-24T01:10:52.879958+00:00",
+    "bytes": 105035
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v87/data?format=json",
+    "path": "data/vintages/cpi/v87.json",
+    "sha256": "ff8051864e8bfcea8746e96c1338f85ab359ee5c100d18f3147131b667f33ac8",
+    "retrieved_at": "2026-11-24T01:10:52.847079+00:00",
+    "bytes": 105651
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v88/data?format=json",
+    "path": "data/vintages/cpi/v88.json",
+    "sha256": "30f281c27dde81a5b9b3bc5f530cea13dd87b6c19d9dac2deaad63f3e3a311d7",
+    "retrieved_at": "2026-11-24T01:10:53.053289+00:00",
+    "bytes": 105964
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v89/data?format=json",
+    "path": "data/vintages/cpi/v89.json",
+    "sha256": "ef71ef7f7dc5a5657a13011ac94297539ea8c753780023d6537a4cd35f2e6058",
+    "retrieved_at": "2026-11-24T01:10:53.285621+00:00",
+    "bytes": 106284
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v9/data?format=json",
+    "path": "data/vintages/cpi/v9.json",
+    "sha256": "fca56a646921342f6d0eb8d37ecf868040613ef5d7611ad767c38981fcfb0d1c",
+    "retrieved_at": "2026-11-24T01:10:49.522005+00:00",
+    "bytes": 75978
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v90/data?format=json",
+    "path": "data/vintages/cpi/v90.json",
+    "sha256": "d9546050c86a33a40fa925e9072588bab46c049db20e8983a7b1b709656313ec",
+    "retrieved_at": "2026-11-24T01:10:53.046379+00:00",
+    "bytes": 106751
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v91/data?format=json",
+    "path": "data/vintages/cpi/v91.json",
+    "sha256": "fcf13b3fb82dae81fde42d2454de40dbba9476a2f251d265b1eaeab19feb5804",
+    "retrieved_at": "2026-11-24T01:10:53.071845+00:00",
+    "bytes": 107063
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v92/data?format=json",
+    "path": "data/vintages/cpi/v92.json",
+    "sha256": "10b8fb5006c7be61cd6da41f74487e866ff92ebc1e04aa78d6b13499399c8f4a",
+    "retrieved_at": "2026-11-24T01:10:53.383884+00:00",
+    "bytes": 107375
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v93/data?format=json",
+    "path": "data/vintages/cpi/v93.json",
+    "sha256": "51ff0b31bb91d42c4867611195849df0c47064c2be0ef5cad4dc40f9dae55624",
+    "retrieved_at": "2026-11-24T01:10:53.399430+00:00",
+    "bytes": 107843
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v94/data?format=json",
+    "path": "data/vintages/cpi/v94.json",
+    "sha256": "b008ee12e05142542b67a97897bc5466015b927476962a2b5147d76af40480a5",
+    "retrieved_at": "2026-11-24T01:10:53.380004+00:00",
+    "bytes": 108157
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v95/data?format=json",
+    "path": "data/vintages/cpi/v95.json",
+    "sha256": "f4d9dd50dba463d010506bf20e6a9d0ba9301eaf8a9dcad028caaa2484db7a3e",
+    "retrieved_at": "2026-11-24T01:10:54.446300+00:00",
+    "bytes": 108470
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v96/data?format=json",
+    "path": "data/vintages/cpi/v96.json",
+    "sha256": "af05f160b342850f81f713bcade1688e054c9c970326c53e7c5a6c499f7a3814",
+    "retrieved_at": "2026-11-24T01:10:53.601136+00:00",
+    "bytes": 108941
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v97/data?format=json",
+    "path": "data/vintages/cpi/v97.json",
+    "sha256": "6cfdfd6abaebc52ec44e90a6a5cb14ef1151e77fd1d8efb66a87a0f03e672b50",
+    "retrieved_at": "2026-11-24T01:10:53.594208+00:00",
+    "bytes": 109256
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v98/data?format=json",
+    "path": "data/vintages/cpi/v98.json",
+    "sha256": "967aaa672d4dda30df4689e47cd7b7baae6b642f947824f9cefab9c167177290",
+    "retrieved_at": "2026-11-24T01:10:53.690831+00:00",
+    "bytes": 109572
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/previous/v99/data?format=json",
+    "path": "data/vintages/cpi/v99.json",
+    "sha256": "5ea92d9c229d123fb4c3707b5d2c360e4a3a191c94b3167fe7c0348fd168740e",
+    "retrieved_at": "2026-11-24T01:10:53.870889+00:00",
+    "bytes": 110188
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v1/data?format=json",
+    "path": "data/vintages/gdp/v1.json",
+    "sha256": "b23d90521bdf9731cae66cdf2713ce723026a09de676b5b2410dcc8188a89fea",
+    "retrieved_at": "2026-11-24T01:12:38.348153+00:00",
+    "bytes": 37573
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v10/data?format=json",
+    "path": "data/vintages/gdp/v10.json",
+    "sha256": "89a2b1ba34fa72cc533c96def211cf3479959519fa0ebf77941037a3b0808806",
+    "retrieved_at": "2026-11-24T01:12:48.296575+00:00",
+    "bytes": 40717
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v11/data?format=json",
+    "path": "data/vintages/gdp/v11.json",
+    "sha256": "43ae3499d1e33cfcb6e44f0a14648d77c8d12ff14266e212f5e42e4dabd27bbb",
+    "retrieved_at": "2026-11-24T01:12:49.365034+00:00",
+    "bytes": 41019
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v12/data?format=json",
+    "path": "data/vintages/gdp/v12.json",
+    "sha256": "672adf64d582ccdc18f70ca25a54e862b230085099ecd09c6fd4e5dc460bdd7a",
+    "retrieved_at": "2026-11-24T01:12:50.440813+00:00",
+    "bytes": 41320
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v13/data?format=json",
+    "path": "data/vintages/gdp/v13.json",
+    "sha256": "5f73f0e1230cee347f396980ebed1d5155f21aa388969728bc187bf0abc46546",
+    "retrieved_at": "2026-11-24T01:12:51.512456+00:00",
+    "bytes": 41638
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v14/data?format=json",
+    "path": "data/vintages/gdp/v14.json",
+    "sha256": "317230e0d93120c3219841d0f1ea7784f883322105ad5af3e38ac52d2d21f474",
+    "retrieved_at": "2026-11-24T01:12:52.608701+00:00",
+    "bytes": 41942
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v15/data?format=json",
+    "path": "data/vintages/gdp/v15.json",
+    "sha256": "66321ed93b0e5b94c52465d0b2240d0be1afce0798b8881929c9fc098a6cfc9f",
+    "retrieved_at": "2026-11-24T01:12:53.816383+00:00",
+    "bytes": 42244
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v15/data?format=json",
+    "path": "data/vintages/gdp/v15.json",
+    "sha256": "66321ed93b0e5b94c52465d0b2240d0be1afce0798b8881929c9fc098a6cfc9f",
+    "retrieved_at": "2026-11-24T01:12:53.816383+00:00",
+    "bytes": 42244
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v16/data?format=json",
+    "path": "data/vintages/gdp/v16.json",
+    "sha256": "18e9ad883a373977c4ce171dbc450f9f128e8d0e9eac45eb415e1f658b0a68ed",
+    "retrieved_at": "2026-11-24T01:12:54.934004+00:00",
+    "bytes": 42544
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v17/data?format=json",
+    "path": "data/vintages/gdp/v17.json",
+    "sha256": "fc7c771518d0e7897b29d4ace2a6181d5c4bff75605a0fa3ad75b3a638101a10",
+    "retrieved_at": "2026-11-24T01:12:56.010199+00:00",
+    "bytes": 42852
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v18/data?format=json",
+    "path": "data/vintages/gdp/v18.json",
+    "sha256": "14ab4aceee852065e038fc3cb9097ec4ce67ec0e485cfc805991d69323a7359d",
+    "retrieved_at": "2026-11-24T01:12:57.075263+00:00",
+    "bytes": 43164
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v19/data?format=json",
+    "path": "data/vintages/gdp/v19.json",
+    "sha256": "2ccce2a9adecd85c5bdea7bf163bfaf507a93ea00b2d2d3a83256dcfe9f374fc",
+    "retrieved_at": "2026-11-24T01:12:58.144301+00:00",
+    "bytes": 43463
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v2/data?format=json",
+    "path": "data/vintages/gdp/v2.json",
+    "sha256": "999be5b6a22edb1a847ebfb781b6251f4250863e633aba6d02f86dc0d0ba6f5b",
+    "retrieved_at": "2026-11-24T01:12:39.415122+00:00",
+    "bytes": 38042
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v20/data?format=json",
+    "path": "data/vintages/gdp/v20.json",
+    "sha256": "ba2899673c0abaaf36ac740b69e01e89bcc2edaa69d6331e3793a95f21a8719f",
+    "retrieved_at": "2026-11-24T01:12:59.251779+00:00",
+    "bytes": 43765
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v21/data?format=json",
+    "path": "data/vintages/gdp/v21.json",
+    "sha256": "cf23d0f7661cebb82e1ca0edd59bf442d4a3e977a29decc4830c4b465fc0a931",
+    "retrieved_at": "2026-11-24T01:13:00.330359+00:00",
+    "bytes": 44071
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v22/data?format=json",
+    "path": "data/vintages/gdp/v22.json",
+    "sha256": "81011ecd56849ada07973d3687c982adf0ec274617fa662560e414101e061bbd",
+    "retrieved_at": "2026-11-24T01:13:01.394712+00:00",
+    "bytes": 44384
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v23/data?format=json",
+    "path": "data/vintages/gdp/v23.json",
+    "sha256": "f935189fdefcd877b7c025f475a50e57f004a9d339280954fe172ebba21afb2a",
+    "retrieved_at": "2026-11-24T01:13:02.463368+00:00",
+    "bytes": 44681
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v24/data?format=json",
+    "path": "data/vintages/gdp/v24.json",
+    "sha256": "4e5df3cde72c09456f7de111c15e3e75de6ae9f30d2df684ca0eeee97b3be15d",
+    "retrieved_at": "2026-11-24T01:13:03.560846+00:00",
+    "bytes": 44987
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v25/data?format=json",
+    "path": "data/vintages/gdp/v25.json",
+    "sha256": "f6fb57013fc6ec6541ba1df7631c46c84ae2ae47523d5bd2884333a7609a1d49",
+    "retrieved_at": "2026-11-24T01:13:04.629927+00:00",
+    "bytes": 45282
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v26/data?format=json",
+    "path": "data/vintages/gdp/v26.json",
+    "sha256": "77aaee2b234d004d5ca90e33c0f0e57d08fb52262d9ccf82b3a0cb203ad5cbd6",
+    "retrieved_at": "2026-11-24T01:13:05.712568+00:00",
+    "bytes": 45602
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v27/data?format=json",
+    "path": "data/vintages/gdp/v27.json",
+    "sha256": "6a1c9bde182d03c522d739a972784a07687992a53b88bbc249cee09152931d69",
+    "retrieved_at": "2026-11-24T01:13:06.923920+00:00",
+    "bytes": 45904
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v28/data?format=json",
+    "path": "data/vintages/gdp/v28.json",
+    "sha256": "794413cfb9ffac2e6b78574a2a959a45494734b44111b4159dbf78f413d47dca",
+    "retrieved_at": "2026-11-24T01:13:08.032146+00:00",
+    "bytes": 46206
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v29/data?format=json",
+    "path": "data/vintages/gdp/v29.json",
+    "sha256": "f6acd656aac344a8f8bcdfe0310492877667bd3cbcb0130dafda2495bf8c0ee6",
+    "retrieved_at": "2026-11-24T01:13:09.115916+00:00",
+    "bytes": 46510
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v3/data?format=json",
+    "path": "data/vintages/gdp/v3.json",
+    "sha256": "9f987376c52c8f1ed7f383d9af81f5bba391e1be6dcd60e24c2806d5321a5782",
+    "retrieved_at": "2026-11-24T01:12:40.510409+00:00",
+    "bytes": 38345
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v30/data?format=json",
+    "path": "data/vintages/gdp/v30.json",
+    "sha256": "db77bee8b527fe305b013161e7dd89c3a4ac26c2092ce68d623116dffb32d4f0",
+    "retrieved_at": "2026-11-24T01:13:10.189620+00:00",
+    "bytes": 46823
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v31/data?format=json",
+    "path": "data/vintages/gdp/v31.json",
+    "sha256": "8207bbdd7345e920474b2b568eb29c241e5ec64cf2ad598d75ea9e90ea2d900b",
+    "retrieved_at": "2026-11-24T01:13:11.427634+00:00",
+    "bytes": 47126
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v32/data?format=json",
+    "path": "data/vintages/gdp/v32.json",
+    "sha256": "f4fcb0dfa20e34dea420e1dd08740da2dfbe3a71aaa6ad896b6ef9f5db0589be",
+    "retrieved_at": "2026-11-24T01:13:12.493877+00:00",
+    "bytes": 47427
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v33/data?format=json",
+    "path": "data/vintages/gdp/v33.json",
+    "sha256": "9441fc56e6a46431c5d784bbae906f205e4680f2b525c64613de077f28b0c3fc",
+    "retrieved_at": "2026-11-24T01:13:13.562664+00:00",
+    "bytes": 47731
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v34/data?format=json",
+    "path": "data/vintages/gdp/v34.json",
+    "sha256": "5a19bdc5f7f501a6f86048bdfa5634496929c687e25e0b1df84058409f36faae",
+    "retrieved_at": "2026-11-24T01:13:14.634485+00:00",
+    "bytes": 48041
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v35/data?format=json",
+    "path": "data/vintages/gdp/v35.json",
+    "sha256": "723cadd0abd127585f3bd877be36fff9b7070efe15dc7cc45112734fafc0806a",
+    "retrieved_at": "2026-11-24T01:13:16.565170+00:00",
+    "bytes": 48345
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v36/data?format=json",
+    "path": "data/vintages/gdp/v36.json",
+    "sha256": "5c5bf633f96462c4864242bb8f4fddffd966cc06b200da059b07583cfd58c31d",
+    "retrieved_at": "2026-11-24T01:13:17.936509+00:00",
+    "bytes": 48650
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v37/data?format=json",
+    "path": "data/vintages/gdp/v37.json",
+    "sha256": "0b4f5ac5820a2ae79cb659a55aefa0d9ebf0486588b00de28e01881111284ca9",
+    "retrieved_at": "2026-11-24T01:13:19.314524+00:00",
+    "bytes": 48967
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v38/data?format=json",
+    "path": "data/vintages/gdp/v38.json",
+    "sha256": "50f2dc3eb0ab3f54034a8b420c0965e1e525ad3670100bc3e293ad06a41043ec",
+    "retrieved_at": "2026-11-24T01:13:20.590519+00:00",
+    "bytes": 49277
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v39/data?format=json",
+    "path": "data/vintages/gdp/v39.json",
+    "sha256": "484cd7f5351a06168ff7cd04b0439cc83c120cd560d1b7d4f1b91d03d6e0a710",
+    "retrieved_at": "2026-11-24T01:13:21.720983+00:00",
+    "bytes": 49580
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v4/data?format=json",
+    "path": "data/vintages/gdp/v4.json",
+    "sha256": "c8716a1a2aec351123513ccd66c0b03f5a158b43369b6a21f0318da4181f4b4a",
+    "retrieved_at": "2026-11-24T01:12:41.756183+00:00",
+    "bytes": 38892
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v40/data?format=json",
+    "path": "data/vintages/gdp/v40.json",
+    "sha256": "ccba1ed8da1cbf192a1cab6e4e54b9705676eae982f6a68626c32df9d0625565",
+    "retrieved_at": "2026-11-24T01:13:23.243832+00:00",
+    "bytes": 49882
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v41/data?format=json",
+    "path": "data/vintages/gdp/v41.json",
+    "sha256": "c627b2d77bfe0db1e77ebf131bbfd22dc865cfe52a3cc1218d397c6026c8a677",
+    "retrieved_at": "2026-11-24T01:13:24.326059+00:00",
+    "bytes": 50186
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v42/data?format=json",
+    "path": "data/vintages/gdp/v42.json",
+    "sha256": "5322010abc77f048141443b1764737705d7cc0e59dc64a2bd30c2746f036a662",
+    "retrieved_at": "2026-11-24T01:13:25.407529+00:00",
+    "bytes": 50496
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v43/data?format=json",
+    "path": "data/vintages/gdp/v43.json",
+    "sha256": "ecf02fa59780cfb899bd9dc25e6f512cc384246c94760fb8ed6c83f21ea6940e",
+    "retrieved_at": "2026-11-24T01:13:26.475882+00:00",
+    "bytes": 50800
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v44/data?format=json",
+    "path": "data/vintages/gdp/v44.json",
+    "sha256": "87aa8fa9c28252b32d4e12776e8890b5ae409221cf03b3c6a7f71a225cf823fe",
+    "retrieved_at": "2026-11-24T01:13:27.541351+00:00",
+    "bytes": 51102
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v45/data?format=json",
+    "path": "data/vintages/gdp/v45.json",
+    "sha256": "53de4912f6fa00c53f57159a9f693dc1cd95d9869ba733e5a6d02c201144ee12",
+    "retrieved_at": "2026-11-24T01:13:28.642937+00:00",
+    "bytes": 51406
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v46/data?format=json",
+    "path": "data/vintages/gdp/v46.json",
+    "sha256": "3f7b7c6ca9d172393e1b14b2adb3c63cb4661e6f64f5bd13a2d5b7131770b759",
+    "retrieved_at": "2026-11-24T01:13:29.739069+00:00",
+    "bytes": 51716
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v5/data?format=json",
+    "path": "data/vintages/gdp/v5.json",
+    "sha256": "a90eebd756a6dd22e42c1491322c3a6f386d5b6f827f54b199191803d19b2503",
+    "retrieved_at": "2026-11-24T01:12:42.898226+00:00",
+    "bytes": 39687
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v6/data?format=json",
+    "path": "data/vintages/gdp/v6.json",
+    "sha256": "3f00fb13b7141ea7ece26f124a98cf5573410f14aeaf6109cdb6d857c51bb9a5",
+    "retrieved_at": "2026-11-24T01:12:43.966748+00:00",
+    "bytes": 39985
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v7/data?format=json",
+    "path": "data/vintages/gdp/v7.json",
+    "sha256": "bf6442c29936643086c57bd7a72f318820fc5a34919cf9066447d0475078da9b",
+    "retrieved_at": "2026-11-24T01:12:45.026625+00:00",
+    "bytes": 40264
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v8/data?format=json",
+    "path": "data/vintages/gdp/v8.json",
+    "sha256": "947f607312801771011c497ab7ff10f665f0edaa5cbf50c75acd32d9936307d4",
+    "retrieved_at": "2026-11-24T01:12:46.090648+00:00",
+    "bytes": 40568
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/previous/v9/data?format=json",
+    "path": "data/vintages/gdp/v9.json",
+    "sha256": "d9667fc88fbc41109fc6f5535eb4c0375cecbf0cf923e3108c6398cbdaac4f1b",
+    "retrieved_at": "2026-11-24T01:12:47.227616+00:00",
+    "bytes": 40876
+  }
+]
