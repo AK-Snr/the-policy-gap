@@ -1,0 +1,13 @@
+strategy,halfspread_bp,months,net_pnl_currency,cumulative_excess_return_fixed_capital,max_drawdown_currency,max_gross_leverage,max_abs_entry_net_dv01,sharpe_monthly_excess_annualised,return_basis
+cash,0.5,30,0.0,0.0,0.0,0.0,0.0,,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+cash,1.0,30,0.0,0.0,0.0,0.0,0.0,,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+cash,2.0,30,0.0,0.0,0.0,0.0,0.0,,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+cash,5.0,30,0.0,0.0,0.0,0.0,0.0,,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+long_short_curve,0.5,30,-21215.872792462116,-0.021215872792462117,22680.397275414598,0.8150106280545661,1.185242081453353,-2.648613355117685,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+long_short_curve,1.0,30,-27118.65224603402,-0.02711865224603402,28387.350363255176,0.8150106280545661,1.185242081453353,-3.3836113306386766,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+long_short_curve,2.0,30,-38924.21115317784,-0.038924211153177846,39801.256538936344,0.8150106280545661,1.185242081453353,-4.851108197414212,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+long_short_curve,5.0,30,-74340.88787460927,-0.07434088787460927,74340.88787460927,0.8150106280545661,1.185242081453353,-9.233580706679339,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+short_long_curve,0.5,30,-7331.728658701901,-0.0073317286587019,8300.080636067161,0.8150106280545661,1.185242081453353,-0.902738263550527,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+short_long_curve,1.0,30,-13234.508112273805,-0.013234508112273806,13234.508112273807,0.8150106280545661,1.185242081453353,-1.6304620010380813,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+short_long_curve,2.0,30,-25040.06701941762,-0.02504006701941762,25040.067019417613,0.8150106280545661,1.185242081453353,-3.088393226155541,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"
+short_long_curve,5.0,30,-60456.74374084905,-0.06045674374084905,60456.74374084905,0.8150106280545661,1.185242081453353,-7.482034747903842,"Monthly excess P&L / fixed £1m capital, not compounded NAV return"

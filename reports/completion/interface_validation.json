@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-11-26T12:52:03.179617+00:00",
+  "url": "http://127.0.0.1:8501/",
+  "scope": "Internal browser QA and automated Streamlit tests; not exhaustive assistive/cross-browser testing",
+  "checks": [
+    "Ten workspaces run in AppTest",
+    "Archived holdout selector preserves27 decisions in automated tests",
+    "Browser basis0 to10 changed first interval gap from-141.1429 to-131.1440bp",
+    "Browser financial-stress scenario changed conditional first policy rate from4.0446 to2.0765",
+    "Six-target macro workspace and horizon3 selection rendered",
+    "Uncertainty boundary lines/markers fixed with regression test",
+    "Collapsed sidebar sizing fixed; tablet768 and mobile390 layouts inspected",
+    "Mobile viewport390 has page scrollWidth390; no document horizontal overflow",
+    "Default viewport restored and local terminal marked deliverable"
+  ],
+  "screenshots": [
+    "dashboard-desktop.jpg",
+    "dashboard-tablet.jpg",
+    "dashboard-mobile.jpg",
+    "dashboard-final.jpg"
+  ],
+  "reviewed_source_sha256": {
+    "src/policy_gap/dashboard.py": "15b31b8969fefc8f699dee964d195d17ef51c8d679c46466a3646fa3f8ffb003",
+    "src/policy_gap/dashboard_completion.py": "ad033e05256bda7367c4d7246898a9c25beea9966f51dd9cf085cfead06d182c"
+  }
+}

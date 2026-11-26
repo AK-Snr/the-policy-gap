@@ -1,58 +1,55 @@
 # The Policy Gap
 
-Personal UK monetary-policy and fixed-income research. The project owner directs the research; contribution details are recorded once in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). **Full master-mandate acceptance remains withheld.**
+Personal UK monetary-policy and fixed-income research. The project owner directs the work; the accurate contribution record is maintained once in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-## Implemented
+The expanded study contains **545 checksummed public-source payloads, nine macro series and 90 macro-complete MPC decisions**. It distinguishes illustrative appropriate policy, conditional committee behaviour and SONIA OIS pricing. Its investment conclusion is **no trade supported by the tested evidence**.
 
-- 186 checksummed public-source payloads: current/archived ONS CPI and GDP, BoE OIS curves, UKMPD, daily Bank Rate and official change history.
-- Conservative historical as-of selection; 63,483 snapshot observations. Daily Bank Rate agrees with 72 official rate-change entries.
-- Unchanged, expanding-mean and AR(1) macro forecasts; chronological development and frozen 2023-onward archived forecasting holdout.
-- Ridge multinomial MPC probabilities with training-only standardisation, empirical/hold benchmarks, reliability bins and paired block-bootstrap uncertainty.
-- Normative rule sensitivity, conditional stochastic policy paths and OIS interval forwards on common horizons/rate conventions/information dates; basis sensitivities and explicit gap definitions.
-- Conditional local projections with HAC intervals. These are associations; causal identification is withheld.
-- Costed 2y/5y DV01-neutral hypothetical-cashflow simulations on genuine fitted curves, with delayed execution, carry/roll, financing, funding, spread sensitivities and cash/unconditional benchmarks.
-- Regular coupon-date bond pricing, DV01, convexity, sizing and accounting.
-- A compact 2000s industrial workstation: slate-blue title bar, light-grey panels, square controls, Tahoma/Arial, restrained charts. Ten functional workspaces.
-- Generated PDF, workbook, briefing deck, memos, model cards, validation record and timestamped forecast ledger.
+The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
-## Results
+## Research
 
-The archived MPC holdout has 27 decisions: macro-logit Brier 0.4820 versus empirical 0.6178; log loss 0.8901 versus 1.1059. Both point metrics improve, but paired uncertainty intervals span zero. This is encouraging, not proof of exceptional performance. Simple unchanged-value inflation/growth forecasts remain competitive with AR(1).
+- Six macro targets, eleven fixed benchmark/challenger models, current-period and calendar-horizon forecasts, training-only features/scaling, seasonal MASE, paired HAC comparisons and prequential bands. Later v2 comparisons remain secondary.
+- Archived core/services inflation, unemployment and earnings; 743 recognised GDP vintage months with ambiguous columns quarantined. An indexed readonly-query SQLite database reconciles with Python as-of selection.
+- Committee probabilities, empirical/blend/regime/timely-GDP ablations, reliability/Wilson intervals and paired bootstrap. Current selections use pre-2023 development loss only.
+- Confirmed MPC dates, 6,000 policy/parameter paths, matched OIS intervals and basis/premium sensitivities.
+- Taylor/smoothed/forward alternatives and 216 calibrated policy-loss cases. These are assumption-conditional scenarios, not estimated welfare-optimal policy.
+- Four timestamped official communication pages with dictionary counts/review excerpts, not a validated historical sentiment model.
+- Sign-restricted monetary/information shocks, 21 rotations, structural local projections, Bank Rate IV, HAC, Anderson–Rubin sets and placebos. Primary IV is weak; effects are not pinned down precisely.
+- Independent DMO/QuantLib gilt checks: 99.56% of 1,375 sampled seasoned dirty prices within £0.01/£100; accrual agreement100%. Stub/source discrepancies remain audited.
+- Thirty-month named-instrument reference-price benchmarks: 2s5s, 2s10s, butterfly and front-end duration, both directions/all costs, coupon rights, lagged sizing, funding/borrow, fixed-capital returns and full-revaluation risk.
 
-The registered curve simulation loses about £7,040 at a 1bp halfspread across 55 development months (16 active months), with £100/bp risk on each leg and a 50bp annual gross-notional funding charge. All cost sensitivities and failed results remain visible. These are hypothetical currency P&L amounts on fitted source curves, not observed executable bond returns or proven alpha. No capital denominator or Sharpe claim is supplied.
-
-## Reproduce
-
-Tested on macOS arm64 / Python 3.14.7, using the pinned environment:
-
-```sh
-make setup       # create environment and install exact tested packages
-make ingest      # cache sources; serial archive requests, stop on HTTP 429
-make research    # cached offline development analytics and publications
-make holdout     # reproduce frozen archived macro/MPC forecast evaluation
-make test
-make lint
-make dashboard   # http://127.0.0.1:8501 ; Ctrl-C stops the server
-```
-
-The existing holdout files and freeze are versioned. `make holdout` rejects changes to its frozen code/config/protocol/source-manifest hashes. A changed experiment must be registered separately; do not overwrite unfavourable results. `make reproduce` runs tests and development research; use `make holdout` explicitly to reproduce the archived holdout. On a source-clean checkout, run ingestion first; network/source availability is required only for missing raw files. Cached files are immutable and are not silently refreshed.
-
-## Research boundaries
-
-Source-published ONS archives are historical snapshots retrieved today, not locally captured contemporaneous data. Earliest archived estimates may differ from first releases. Date-only releases are conservatively delayed; intraday macro availability is not claimed. Fitted OIS curves are latest-vintage, revisable and lack executable bid/ask histories. The forecast holdout is retrospective archived-source evaluation; the primary executable-market investment holdout remains withheld.
-
-Path comparisons use a 17:00 UTC source-date information approximation. Annual quoted overnight rates use a daily-compounding continuous proxy; this is not a full SONIA calendar replication. Descriptive paths hold macro features fixed and assume eight evenly spaced opportunities per year. Their simulation bands omit parameter and macro uncertainty. Normative gaps and neutral rates are assumed scenarios, not an estimated welfare optimum. See `research/EXTENSION_PROTOCOL.md` and `PROTOCOL_AMENDMENTS.md`.
-
-Remaining full-mandate gates: broader macro inputs, authenticated first-release and market-vintage review, calibrated macro uncertainty, credible causal transmission identification, actual executable instruments/costs, comprehensive portfolio scenarios/attribution, independent review and final publication QA. No live trading or scheduled monitoring is configured.
+The development-selected expanded policy challenger has secondary Brier 0.4936/log loss 0.9210 over 31 common decisions, versus simpler base 0.4696/0.8680 and empirical 0.5888/1.0502. More inputs do not consistently improve later performance. Every tested named-gilt direction is negative at the stated1bp halfspread and other assumed costs. All candidates/adverse results remain.
 
 ## Deliverables
 
-- `reports/research_report.pdf`, `.md`: methods, development/holdout evidence and limitations.
-- `reports/research_workbook.xlsx`: reconciled calculation tables and a formula-based worked example.
-- `reports/research_briefing.pptx`, `executive_memo.md`, `monetary_policy_memo.md`.
-- `outputs/tables/`: all numeric evidence; `outputs/holdout_summary.json`: archived holdout status; `outputs/summary.json`: development/market status.
-- `data/metadata/manifest.json`: source URL, hash, size and UTC retrieval timestamp; raw data remain private/local and Git-ignored.
-- `research/holdout_freeze.json`, `HOLDOUT_PROTOCOL.md`, `forecast_ledger.jsonl`: experiment and forecast records.
-- `CURRENT_STATE.md`, `PROJECT_STATUS.md`, `VALIDATION_REPORT.md`, `KNOWN_LIMITATIONS.md`.
+The current package is under `reports/completion/`: research paper and learning guide (PDF/Markdown); executive and policy memoranda (PDF/Markdown);15-slide chart presentation (PPTX/PDF); formula workbook; technical documentation; model cards;30-item acceptance matrix; internal red-team review and machine-readable validation evidence.
 
-MIT applies to code only. Source publications and ONS/BoE/underlying-vendor data retain their original rights. No data redistribution or institutional affiliation is implied.
+Expanded calculations are in `outputs/completion/tables/`; scope/results in `study_summary.json`. Source hashes are in `data/metadata/manifest.json` and `data/metadata/completion/manifest.json`. Raw/processed data remain local and Git-ignored. `research/completion/forecast_ledger.jsonl` records actual generation times and source/config/code fingerprints.
+
+Original v1 outputs, reports and frozen hashes remain. Its27-decision archived2023+ forecast holdout is unchanged. The 31-decision new matched comparison is a different sample, not a rewritten or fresh confirmatory holdout.
+
+## Reproduce
+
+Tested on macOS arm64/Python 3.14.7 with pinned dependencies:
+
+```sh
+make setup          # once: environment and dependencies
+make ingest         # original source cache
+make extra-data     # additional primary sources
+make research       # original development study
+make holdout        # frozen archived forecasting evaluation
+make study          # expanded calculations/database
+make publish        # reports/deck/workbook/documentation
+make verify-release # tests/lint, hashes, repeated tables, reconciliations
+make dashboard      # localhost:8501; Ctrl-C stops the server
+```
+
+`make reproduce` runs the calculation/publication/release sequence. Missing raw sources require network access; cached computation is offline. Publication needs LibreOffice (`POLICY_GAP_SOFFICE`, PATH or bundled desktop runtime); release checks use `pdfinfo`. Browser/publication review records describe actual observations. Changed data/code require renewed review.
+
+## Evidence limits
+
+Software/research release is distinct from unrestricted institutional execution approval. Retrieved archives are not locally captured contemporaneous records; earliest collected targets need not be first releases. Month-labelled GDP vintages use conservative availability. OIS/DMO sources are fitted/revised reference data, with assumed spread/financing/borrow, not executable quotes or fills. Limited samples, weak IV, fixed future macro assumptions and multiple comparisons prevent exceptional-skill or precise causal claims.
+
+The acceptance matrix identifies scoped/unsupported elements: complete historical communications, granular credit/fiscal/energy panels, estimated term premia, executable quote/borrow/collateral/capacity evidence and independent human validation. More database capacity cannot supply those facts. No live account, external publication or monitoring is configured.
+
+MIT applies to code only. Source publications retain their original rights; availability is not a blanket redistribution licence.

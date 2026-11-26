@@ -1,0 +1,10 @@
+series,snapshot_rows,observation_periods,vintages,first_period,last_period
+core,31461,454,88,1989-01,2026-10
+cpi,51603,454,133,1989-01,2026-10
+cpi_index,466,466,1,1988-01,2026-10
+gdp,11880,286,45,1955Q2,2026Q3
+gdp_level,287,287,1,1955Q1,2026Q3
+regular_pay,20549,307,85,2001-03,2026-09
+services,34149,454,88,1989-01,2026-10
+total_pay,307,307,1,2001-03,2026-09
+unemployment,49884,667,83,1971-02,2026-08

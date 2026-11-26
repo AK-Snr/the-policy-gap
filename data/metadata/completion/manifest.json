@@ -1,0 +1,3221 @@
+[
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/data",
+    "path": "data/raw/completion/core.json",
+    "sha256": "2ec6db73251bd2b579283cb03de43d4a540732609e15f33bdcebc839f0550326",
+    "retrieved_at": "2026-11-24T01:45:35.117784+00:00",
+    "bytes": 122854,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23/data",
+    "path": "data/raw/completion/cpi_index.json",
+    "sha256": "b94a93c0ace504a2f355e116a2887df04476bcf4cf355dc66d1706b34544c0b4",
+    "retrieved_at": "2026-11-24T01:45:35.191369+00:00",
+    "bytes": 126632,
+    "series": "cpi_index",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.dmo.gov.uk/media/z2wp0lap/2014-gilt-reference-prices.xls",
+    "path": "data/raw/completion/dmo2014.xls",
+    "sha256": "a9e081b5c33decb22347f3d5c5f080bfe0fe85e793c9a967f94dcb7897994685",
+    "retrieved_at": "2026-11-24T15:41:36.947897+00:00",
+    "bytes": 9246208,
+    "kind": "dmo_prices"
+  },
+  {
+    "url": "https://www.dmo.gov.uk/media/3dmb2bao/2015-gilt-reference-prices.xls",
+    "path": "data/raw/completion/dmo2015.xls",
+    "sha256": "1653e2566577bbfe5ad3ad1ec58536729f75be7daefc350d74f8a3c0671c2069",
+    "retrieved_at": "2026-11-24T01:43:30.015956+00:00",
+    "bytes": 8944128,
+    "kind": "dmo_prices"
+  },
+  {
+    "url": "https://www.dmo.gov.uk/media/gehhtwrk/2016-gilt-reference-prices.xls",
+    "path": "data/raw/completion/dmo2016.xls",
+    "sha256": "6e00b4dd3be2b45440b82e42db286c3402ea7526dbd5a16d0bcdae51ef5a6127",
+    "retrieved_at": "2026-11-24T01:44:28.192227+00:00",
+    "bytes": 8709120,
+    "kind": "dmo_prices"
+  },
+  {
+    "url": "https://www.dmo.gov.uk/media/sn5fj3aw/2017-gilt-reference-prices.xls",
+    "path": "data/raw/completion/dmo2017.xls",
+    "sha256": "22c9c1077fb2d21a617943b3444486ecae4055c81a8c3f98a75f81976e310555",
+    "retrieved_at": "2026-11-24T01:43:31.908982+00:00",
+    "bytes": 4820480,
+    "kind": "dmo_prices"
+  },
+  {
+    "url": "https://www.dmo.gov.uk/data/gilt-market/historical-prices-and-yields/",
+    "path": "data/raw/completion/dmo_index.html",
+    "sha256": "12fdd7a1a40c9f8422116bc50e3d247355c5a976ed8d785ad6f220d6e4295453",
+    "retrieved_at": "2026-11-24T01:44:26.237671+00:00",
+    "bytes": 35881,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/abmi/pn2/data",
+    "path": "data/raw/completion/gdp_level.json",
+    "sha256": "e6644cfbad115ce36bd2de0bf5c01b0ebfe275b908d980a116b18f87db62503f",
+    "retrieved_at": "2026-11-24T01:45:35.251759+00:00",
+    "bytes": 65106,
+    "series": "gdp_level",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/realtimedatabaseforukgdpabmi/quarter3julytosept2026firstestimate/gdpinchainedvolumemeasuresrealtimedatabaseabmi.xlsx",
+    "path": "data/raw/completion/gdp_realtime.xlsx",
+    "sha256": "fe44d453517ef9bb9936925bcf4e6b48b7bfd2aee90dff33b4f113ca36337bc7",
+    "retrieved_at": "2026-11-24T01:44:28.565331+00:00",
+    "bytes": 621649,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/realtimedatabaseforukgdpabmi",
+    "path": "data/raw/completion/gdp_realtime_index.html",
+    "sha256": "ff401e4be237276a46244b713cb53616108c5fd7932c136f6e0a58899ba00b44",
+    "retrieved_at": "2026-11-24T01:44:28.318051+00:00",
+    "bytes": 180284,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/july-2026",
+    "path": "data/raw/completion/mpc_2026_july.html",
+    "sha256": "e955bb5eafc150b0b54e7ecfc1613ac27f13aa30fe50513df8b7db02f9831563",
+    "retrieved_at": "2026-11-24T15:53:42.709690+00:00",
+    "bytes": 101741,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/june-2026",
+    "path": "data/raw/completion/mpc_2026_june.html",
+    "sha256": "a64326a9c500c925fab590f994b1c5d2fe60f1208db9255760e634edb641d786",
+    "retrieved_at": "2026-11-24T15:53:42.562331+00:00",
+    "bytes": 112319,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+    "path": "data/raw/completion/mpc_2026_november.html",
+    "sha256": "1c37e1e0fcb78acac636546ab79069af3e703a16e35ae579da63b1b3532226f4",
+    "retrieved_at": "2026-11-24T15:53:42.930276+00:00",
+    "bytes": 104856,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
+    "path": "data/raw/completion/mpc_2026_september.html",
+    "sha256": "e0ca44e1c7de40c9a53b4ed7ccc4a7fd7f9b3ec723353af070a39397b9699859",
+    "retrieved_at": "2026-11-24T15:53:42.833843+00:00",
+    "bytes": 124265,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+    "path": "data/raw/completion/mpc_calendar.html",
+    "sha256": "6e4bb49ebf796db3af8c05920087d1b3078ab4e93305bcdec6fc9ac8fa9d7856",
+    "retrieved_at": "2026-11-24T15:53:42.404774+00:00",
+    "bytes": 79189,
+    "kind": "reference"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/data",
+    "path": "data/raw/completion/services.json",
+    "sha256": "7388ce2c2d6a880a4ef6d16ff61f99603bd4e339defcb5d7c49cceb173a50281",
+    "retrieved_at": "2026-11-24T01:45:34.990847+00:00",
+    "bytes": 122887,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/data",
+    "path": "data/raw/completion/unemployment.json",
+    "sha256": "17dc5bae919c94f0cf44232766a9baecfef00db5ab9f58d1b4c52b62e14053ee",
+    "retrieved_at": "2026-11-24T01:45:35.366766+00:00",
+    "bytes": 175091,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/data",
+    "path": "data/raw/completion/wages_regular.json",
+    "sha256": "6799e9b594dd3bad101cfd5ce24b6ed8a7e73e8c5655a6bc5ed2ec862165819c",
+    "retrieved_at": "2026-11-24T01:49:05.667155+00:00",
+    "bytes": 74020,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms/data",
+    "path": "data/raw/completion/wages_total.json",
+    "sha256": "aded484a44b1fc3186076ec4c5901ae35ab9f06b0cfa938a4ca51c1fa0fee87d",
+    "retrieved_at": "2026-11-24T01:49:05.743822+00:00",
+    "bytes": 74671,
+    "series": "total_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v1/data?format=json",
+    "path": "data/vintages/completion/core/v1.json",
+    "sha256": "a799677040db01e157af9f5d3f1015a71659f8101de32a85d1223ba1e07f2c6a",
+    "retrieved_at": "2026-11-24T01:50:45.399192+00:00",
+    "bytes": 51037,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v101/data?format=json",
+    "path": "data/vintages/completion/core/v101.json",
+    "sha256": "aee3ea0f9f653423a4c7f68cae9768f4a36ad1032f0afaf6ebd67b61366f968d",
+    "retrieved_at": "2026-11-24T01:52:06.964094+00:00",
+    "bytes": 110767,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v102/data?format=json",
+    "path": "data/vintages/completion/core/v102.json",
+    "sha256": "49d42171174355866e125a4636b77d976453c07cb1343641a601ce6f64b09ab2",
+    "retrieved_at": "2026-11-24T01:52:08.133900+00:00",
+    "bytes": 111234,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v104/data?format=json",
+    "path": "data/vintages/completion/core/v104.json",
+    "sha256": "1640f15f7cbfc0ade774dc4d4f988b100c3eb000ce8ca3abf3d3f72f5db26f75",
+    "retrieved_at": "2026-11-24T01:52:09.253381+00:00",
+    "bytes": 111863,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v105/data?format=json",
+    "path": "data/vintages/completion/core/v105.json",
+    "sha256": "e1ec36399b9206221a84388de70127d270a84b8473561fc83b8a1cd5fb184f9a",
+    "retrieved_at": "2026-11-24T01:52:10.413098+00:00",
+    "bytes": 112333,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v107/data?format=json",
+    "path": "data/vintages/completion/core/v107.json",
+    "sha256": "68d00fdfb454b8e4750dad5cb8a70d20c8157f9524a39b186d926be53896fc7f",
+    "retrieved_at": "2026-11-24T01:52:11.579951+00:00",
+    "bytes": 112964,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v108/data?format=json",
+    "path": "data/vintages/completion/core/v108.json",
+    "sha256": "58aff8c3cf104597aacd7c109ee620c13027a342dd1a7afa0e95a09838bf5c24",
+    "retrieved_at": "2026-11-24T01:52:12.770701+00:00",
+    "bytes": 113438,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v11/data?format=json",
+    "path": "data/vintages/completion/core/v11.json",
+    "sha256": "00c5c2b0c8ba7fabb7f93e9a9d3ceafdbf5b293ccb7a804980c5ca686618c7a7",
+    "retrieved_at": "2026-11-24T01:50:54.418745+00:00",
+    "bytes": 55079,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v110/data?format=json",
+    "path": "data/vintages/completion/core/v110.json",
+    "sha256": "f03f9a2032c741b132e6fd020a834c47205eaa4845dca3397140a77502bbdb6f",
+    "retrieved_at": "2026-11-24T01:52:14.151839+00:00",
+    "bytes": 114072,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v111/data?format=json",
+    "path": "data/vintages/completion/core/v111.json",
+    "sha256": "7948d47b8c81c8e47f2b2d0304623443076dbaee29beac14176b773990125ac7",
+    "retrieved_at": "2026-11-24T01:52:15.363751+00:00",
+    "bytes": 114691,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v112/data?format=json",
+    "path": "data/vintages/completion/core/v112.json",
+    "sha256": "6a9be41dfafd3f65a9ba1d6cb8ee0685df0b13c9fe1be0ef9f5594f1df5a2cb0",
+    "retrieved_at": "2026-11-24T01:52:16.528486+00:00",
+    "bytes": 115005,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v114/data?format=json",
+    "path": "data/vintages/completion/core/v114.json",
+    "sha256": "c1a6afd08d5913defd99502d00f823afd19b9b14d91eb799f01ff168d84363f3",
+    "retrieved_at": "2026-11-24T01:52:17.706501+00:00",
+    "bytes": 115790,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v116/data?format=json",
+    "path": "data/vintages/completion/core/v116.json",
+    "sha256": "159df1e20602950a1d55259af848fefe5655cefe1bf1b105e5009d0e0e9fc69c",
+    "retrieved_at": "2026-11-24T01:52:18.990373+00:00",
+    "bytes": 116419,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v117/data?format=json",
+    "path": "data/vintages/completion/core/v117.json",
+    "sha256": "520e1f22792504e8d67ce195e817e2a8ff955b2a67b4d106771a2a7574318eae",
+    "retrieved_at": "2026-11-24T01:52:20.166035+00:00",
+    "bytes": 116889,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v119/data?format=json",
+    "path": "data/vintages/completion/core/v119.json",
+    "sha256": "d1bbf6eca4d3cf525bd900e5057e0748b9846380f5adbaf7e288195cdeeaed6c",
+    "retrieved_at": "2026-11-24T01:52:21.481228+00:00",
+    "bytes": 117520,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v12/data?format=json",
+    "path": "data/vintages/completion/core/v12.json",
+    "sha256": "507ac1f866fceefdcd81e644b7981b7eeed9b8a80237dcacc243be9a658dbdc4",
+    "retrieved_at": "2026-11-24T01:50:56.554188+00:00",
+    "bytes": 55549,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v120/data?format=json",
+    "path": "data/vintages/completion/core/v120.json",
+    "sha256": "84f66cfa94d66ada7f2b1fc4e31c94b7521908d679fc64703a1f08a53330eeca",
+    "retrieved_at": "2026-11-24T01:52:23.264404+00:00",
+    "bytes": 117994,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v122/data?format=json",
+    "path": "data/vintages/completion/core/v122.json",
+    "sha256": "3a96dd8ca21ccfb735ba3d5859b9dafb6b46e60e6e959679e633c32d85863df3",
+    "retrieved_at": "2026-11-24T01:52:24.482578+00:00",
+    "bytes": 118629,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v123/data?format=json",
+    "path": "data/vintages/completion/core/v123.json",
+    "sha256": "c75e4e7950a71b4e13b9848127e2c0edd456c7b6195b2351cdf674c347129a75",
+    "retrieved_at": "2026-11-24T01:52:25.740765+00:00",
+    "bytes": 119248,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v124/data?format=json",
+    "path": "data/vintages/completion/core/v124.json",
+    "sha256": "dfc2588419513a30e0b68a0888d06ccb771fedb2be53910f157d60a176edf5b4",
+    "retrieved_at": "2026-11-24T01:52:27.957595+00:00",
+    "bytes": 119562,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v126/data?format=json",
+    "path": "data/vintages/completion/core/v126.json",
+    "sha256": "7094af5af26c88570d09ad7c74124d8134f8b4b620c2294d21b891916927e620",
+    "retrieved_at": "2026-11-24T01:52:29.142783+00:00",
+    "bytes": 120347,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v128/data?format=json",
+    "path": "data/vintages/completion/core/v128.json",
+    "sha256": "d57a91af73515672636562adef1da38b07c7c6c73f33ac95297e0c6a96c755bf",
+    "retrieved_at": "2026-11-24T15:55:41.302478+00:00",
+    "bytes": 120976,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v129/data?format=json",
+    "path": "data/vintages/completion/core/v129.json",
+    "sha256": "0c9877691d2e43a34bae357cea3e2ad0df6d11fe24d0078b65851f8502f2b3fc",
+    "retrieved_at": "2026-11-24T15:55:42.405573+00:00",
+    "bytes": 121446,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v131/data?format=json",
+    "path": "data/vintages/completion/core/v131.json",
+    "sha256": "e3f7d48d38fbde36bbb985e799abc04ef94581a877f16be24411dfe4ed3879b6",
+    "retrieved_at": "2026-11-24T15:55:43.540703+00:00",
+    "bytes": 122077,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v132/data?format=json",
+    "path": "data/vintages/completion/core/v132.json",
+    "sha256": "a6b91a3f7794f89af0304e478817c8908d881b10341a025f6c6c956016c2def0",
+    "retrieved_at": "2026-11-24T15:55:44.735017+00:00",
+    "bytes": 122551,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v14/data?format=json",
+    "path": "data/vintages/completion/core/v14.json",
+    "sha256": "398ea0292a86c95006ed84c7e31ba84fe47eabc1dfdd56b6a0c5752563800672",
+    "retrieved_at": "2026-11-24T01:50:57.659034+00:00",
+    "bytes": 56181,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v15/data?format=json",
+    "path": "data/vintages/completion/core/v15.json",
+    "sha256": "9f34590470eb7e4927b006a0bb83a7f0e275381bacdf9deb9b96f78c0271d26d",
+    "retrieved_at": "2026-11-24T01:50:58.831663+00:00",
+    "bytes": 56796,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v16/data?format=json",
+    "path": "data/vintages/completion/core/v16.json",
+    "sha256": "0a4d835a8f01d31389e8c4c8b7f58419f94fba3d5de314807bf8ee75336c6462",
+    "retrieved_at": "2026-11-24T01:51:01.422595+00:00",
+    "bytes": 57102,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v18/data?format=json",
+    "path": "data/vintages/completion/core/v18.json",
+    "sha256": "2ad7acee34dc030b469a51b2e5efeb1c827c51cae3071c9c0d88fe50cee10497",
+    "retrieved_at": "2026-11-24T01:51:02.527036+00:00",
+    "bytes": 57885,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v2/data?format=json",
+    "path": "data/vintages/completion/core/v2.json",
+    "sha256": "19a49f77d75aed3ccf7755ee6d538c3dde2d9546908fda9d7af58e39cf6bb4f5",
+    "retrieved_at": "2026-11-24T01:50:46.495058+00:00",
+    "bytes": 51525,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v20/data?format=json",
+    "path": "data/vintages/completion/core/v20.json",
+    "sha256": "781b6e6be1c0bdff176dda7460257ae4cc956202c0bb5a35a1b283971dc41700",
+    "retrieved_at": "2026-11-24T01:51:03.646003+00:00",
+    "bytes": 58511,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v21/data?format=json",
+    "path": "data/vintages/completion/core/v21.json",
+    "sha256": "fcc24266b9d90c999f8c5115e6ce6a9940b36808d6ad59c9c9b809a7d24d3b0c",
+    "retrieved_at": "2026-11-24T01:51:04.757389+00:00",
+    "bytes": 58976,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v23/data?format=json",
+    "path": "data/vintages/completion/core/v23.json",
+    "sha256": "f2c6a5b8f9855691542b951d61b39be8dfbe90f96615838da07efee7d4ab77d6",
+    "retrieved_at": "2026-11-24T01:51:05.858180+00:00",
+    "bytes": 59605,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v24/data?format=json",
+    "path": "data/vintages/completion/core/v24.json",
+    "sha256": "b5d7dd91fbf1e1ad6fff605a989fc576f5561c69d5e9372c70fe17022af9af11",
+    "retrieved_at": "2026-11-24T01:51:07.355246+00:00",
+    "bytes": 60082,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v26/data?format=json",
+    "path": "data/vintages/completion/core/v26.json",
+    "sha256": "51c0bdcf9ba8cc93216ccb8328c556fbadf1420733e0318a895a8bac490307ab",
+    "retrieved_at": "2026-11-24T01:51:08.714159+00:00",
+    "bytes": 60714,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v27/data?format=json",
+    "path": "data/vintages/completion/core/v27.json",
+    "sha256": "26675e70cf4a3f9570932f0f9103573acb4ca69752b12b4cfcc32528006fa4aa",
+    "retrieved_at": "2026-11-24T01:51:09.838099+00:00",
+    "bytes": 61329,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v29/data?format=json",
+    "path": "data/vintages/completion/core/v29.json",
+    "sha256": "d43def45360a0d943439199cefb19929198845d63709d050fb11426b6153226b",
+    "retrieved_at": "2026-11-24T01:51:11.037651+00:00",
+    "bytes": 61957,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v3/data?format=json",
+    "path": "data/vintages/completion/core/v3.json",
+    "sha256": "a7e4bffc49a8ce3cc7afd283440fee337b51fc5b4f10ad3ec6e55285e577dbd6",
+    "retrieved_at": "2026-11-24T01:50:47.598130+00:00",
+    "bytes": 52139,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v30/data?format=json",
+    "path": "data/vintages/completion/core/v30.json",
+    "sha256": "41dfb566ed33023c4d0ea2fa143de6ae40a323aca1d8a04c1399f21039aac4f4",
+    "retrieved_at": "2026-11-24T01:51:12.396920+00:00",
+    "bytes": 62418,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v32/data?format=json",
+    "path": "data/vintages/completion/core/v32.json",
+    "sha256": "a2c3b6624a21e3917d26048257723fcd1e6a9f97bc6fbc39316330f6e3f4da06",
+    "retrieved_at": "2026-11-24T01:51:13.505089+00:00",
+    "bytes": 63045,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v33/data?format=json",
+    "path": "data/vintages/completion/core/v33.json",
+    "sha256": "0b4e526eb6add8582d6ebc8c1e07a1904e42c9294b10c5d408f70d2ff03b2433",
+    "retrieved_at": "2026-11-24T01:51:14.596127+00:00",
+    "bytes": 63513,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v34/data?format=json",
+    "path": "data/vintages/completion/core/v34.json",
+    "sha256": "ae58fe500a2004b9fe784f8f0f20aeec0ae090588a5c6b6341fb793d2325ae32",
+    "retrieved_at": "2026-11-24T01:51:15.698908+00:00",
+    "bytes": 63826,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v36/data?format=json",
+    "path": "data/vintages/completion/core/v36.json",
+    "sha256": "c635948a0197852074e018d21b02789a8e0cb994c4aeb81f32a5791e320dfcc3",
+    "retrieved_at": "2026-11-24T01:51:16.804559+00:00",
+    "bytes": 64607,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v38/data?format=json",
+    "path": "data/vintages/completion/core/v38.json",
+    "sha256": "2826d047ac0a26588d04c0a48d1107032adac55ac7c651ae635ee8f0019ecdbd",
+    "retrieved_at": "2026-11-24T01:51:17.908096+00:00",
+    "bytes": 65243,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v39/data?format=json",
+    "path": "data/vintages/completion/core/v39.json",
+    "sha256": "4ce6da6a340aa70f74344960bf575fca01e306a1f07e82dbcbba1d15ab8afe51",
+    "retrieved_at": "2026-11-24T01:51:21.538361+00:00",
+    "bytes": 65854,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v4/data?format=json",
+    "path": "data/vintages/completion/core/v4.json",
+    "sha256": "fced540f0a6abf8bd356a6e7a1d2ec8302adba2e380619ebf15929b142763fc3",
+    "retrieved_at": "2026-11-24T01:50:48.845486+00:00",
+    "bytes": 52452,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v41/data?format=json",
+    "path": "data/vintages/completion/core/v41.json",
+    "sha256": "f2e0feca9d77c0d834413ae202b9b0bfaed0f9e25c4be9f836715397fff9c2f9",
+    "retrieved_at": "2026-11-24T01:51:22.926157+00:00",
+    "bytes": 66628,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v42/data?format=json",
+    "path": "data/vintages/completion/core/v42.json",
+    "sha256": "4be213f6de94555066908b64d10b3bf780374d0f43f6977540b04408c4057854",
+    "retrieved_at": "2026-11-24T01:51:24.085970+00:00",
+    "bytes": 88565,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v44/data?format=json",
+    "path": "data/vintages/completion/core/v44.json",
+    "sha256": "7e261ce99ba7c4de9e2650e849cdc815e2e86a8ea4bde723d35b2f75cf8b863a",
+    "retrieved_at": "2026-11-24T01:51:25.318369+00:00",
+    "bytes": 89190,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v45/data?format=json",
+    "path": "data/vintages/completion/core/v45.json",
+    "sha256": "74f2a727dbe4a0091cebac4928c22fd15d1ccfc46fdca6bb07e2a5c5eac5efc4",
+    "retrieved_at": "2026-11-24T01:51:26.551693+00:00",
+    "bytes": 89658,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v47/data?format=json",
+    "path": "data/vintages/completion/core/v47.json",
+    "sha256": "bae8c23afa2f5d0de85e606336097f10e8c12bc3b9c91baf71190de61b7ae8b3",
+    "retrieved_at": "2026-11-24T01:51:27.661153+00:00",
+    "bytes": 90285,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v48/data?format=json",
+    "path": "data/vintages/completion/core/v48.json",
+    "sha256": "236944e16b5dc06d4285d14f8e1e40cb6ef75620ea7e32720266632749e2e890",
+    "retrieved_at": "2026-11-24T01:51:28.770190+00:00",
+    "bytes": 90752,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v50/data?format=json",
+    "path": "data/vintages/completion/core/v50.json",
+    "sha256": "58e5217811af62c9b609b6acb4bedabfcde12ceb45111fb7435290b02afc4d92",
+    "retrieved_at": "2026-11-24T01:51:29.885854+00:00",
+    "bytes": 91387,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v51/data?format=json",
+    "path": "data/vintages/completion/core/v51.json",
+    "sha256": "c5aa6adafca72aba3695906827a995c0915903c6b9c6d6d70ff4696485ea435b",
+    "retrieved_at": "2026-11-24T01:51:31.106034+00:00",
+    "bytes": 92004,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v52/data?format=json",
+    "path": "data/vintages/completion/core/v52.json",
+    "sha256": "baec175124efdcc2ebf0b9b200aaab9ba4df5f18526f410346a03d7d45393853",
+    "retrieved_at": "2026-11-24T01:51:32.226320+00:00",
+    "bytes": 92311,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v53/data?format=json",
+    "path": "data/vintages/completion/core/v53.json",
+    "sha256": "b015809292c00d27bb072c42db1975e2cff85e1d4964bfc3a905f001e80087b7",
+    "retrieved_at": "2026-11-24T01:51:33.427382+00:00",
+    "bytes": 92627,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v56/data?format=json",
+    "path": "data/vintages/completion/core/v56.json",
+    "sha256": "d932ee528282e118e5fa72f5d7fd8fa48993ef0330803ef9080094d110b4a5e3",
+    "retrieved_at": "2026-11-24T01:51:34.546627+00:00",
+    "bytes": 93722,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v59/data?format=json",
+    "path": "data/vintages/completion/core/v59.json",
+    "sha256": "9ff0c8ebff3d417e077730656d53213124fe8ccf2c3546c51d3237746a2cd236",
+    "retrieved_at": "2026-11-24T01:51:35.665103+00:00",
+    "bytes": 94817,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v6/data?format=json",
+    "path": "data/vintages/completion/core/v6.json",
+    "sha256": "9454477c890e74a87b319a2254799499ba51c2ba72af5cc5eeba3e3ba38bb4bd",
+    "retrieved_at": "2026-11-24T01:50:50.990280+00:00",
+    "bytes": 53231,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v62/data?format=json",
+    "path": "data/vintages/completion/core/v62.json",
+    "sha256": "6bc03facfb8fc06064b89213ea51fb9bd0522b64cddc63fb0f2e73959da110a8",
+    "retrieved_at": "2026-11-24T01:51:36.862887+00:00",
+    "bytes": 95918,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v63/data?format=json",
+    "path": "data/vintages/completion/core/v63.json",
+    "sha256": "3ae83577d76b7d6d23e1fa98146feb97a4b568349799bc213f7893f9b46fa7a1",
+    "retrieved_at": "2026-11-24T01:51:37.976456+00:00",
+    "bytes": 96530,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v64/data?format=json",
+    "path": "data/vintages/completion/core/v64.json",
+    "sha256": "66f2614b82b3668381ca579410e7f666620fbe4b1064248c4172ab548380dc0c",
+    "retrieved_at": "2026-11-24T01:51:39.201881+00:00",
+    "bytes": 96842,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v66/data?format=json",
+    "path": "data/vintages/completion/core/v66.json",
+    "sha256": "f3b523e6fef28a4ffd625bb8e863dacb6a0967ec2ee54ff40654ac43545658fe",
+    "retrieved_at": "2026-11-24T01:51:40.334039+00:00",
+    "bytes": 97629,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v68/data?format=json",
+    "path": "data/vintages/completion/core/v68.json",
+    "sha256": "30902f7aab4d4a961f72f9afe6ccb314ba56a5cee77ab41ccbd4cbc75cdfb503",
+    "retrieved_at": "2026-11-24T01:51:41.448062+00:00",
+    "bytes": 98254,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v69/data?format=json",
+    "path": "data/vintages/completion/core/v69.json",
+    "sha256": "9314657080695ea246468c6f46c75a30709af84cfd4aeb5de06294a653949872",
+    "retrieved_at": "2026-11-24T01:51:42.581415+00:00",
+    "bytes": 98722,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v71/data?format=json",
+    "path": "data/vintages/completion/core/v71.json",
+    "sha256": "0c4561b520fa084e01f83851aebfe5fd60785a60c2f78b3ef2dce39ad4d48790",
+    "retrieved_at": "2026-11-24T01:51:43.814054+00:00",
+    "bytes": 99339,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v72/data?format=json",
+    "path": "data/vintages/completion/core/v72.json",
+    "sha256": "a40dc3717f8c9b58fe3bc7ebae0dccf6f9c90f71ce773d0cd23fa6c42e55498c",
+    "retrieved_at": "2026-11-24T01:51:44.960877+00:00",
+    "bytes": 99811,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v74/data?format=json",
+    "path": "data/vintages/completion/core/v74.json",
+    "sha256": "c62b39c6b0255b8b2397f5c28c4125dd319cbd7205e60db56156bc79849a66ac",
+    "retrieved_at": "2026-11-24T01:51:46.077428+00:00",
+    "bytes": 100444,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v75/data?format=json",
+    "path": "data/vintages/completion/core/v75.json",
+    "sha256": "d35f881d87cd53b2cb5e00db5fa8eb75fbe46eac8c5b0a40de8494850e6e52db",
+    "retrieved_at": "2026-11-24T01:51:47.198958+00:00",
+    "bytes": 101058,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v76/data?format=json",
+    "path": "data/vintages/completion/core/v76.json",
+    "sha256": "e60af0460f6f0ea5e8455a9d9b69baad10a55b3fc839c8ff8506e5e265b3812d",
+    "retrieved_at": "2026-11-24T01:51:48.365346+00:00",
+    "bytes": 101370,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v78/data?format=json",
+    "path": "data/vintages/completion/core/v78.json",
+    "sha256": "1afa02f850e2fcbe9a83b54fd66b4aa28de0e4d5430abf6c69ba76dc235aac56",
+    "retrieved_at": "2026-11-24T01:51:49.634825+00:00",
+    "bytes": 102154,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v79/data?format=json",
+    "path": "data/vintages/completion/core/v79.json",
+    "sha256": "ee0839a3a2c0c033dbb441859b2391595692cfc20be955e5c05a221d98d07575",
+    "retrieved_at": "2026-11-24T01:51:50.746873+00:00",
+    "bytes": 102465,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v8/data?format=json",
+    "path": "data/vintages/completion/core/v8.json",
+    "sha256": "fc9c2483ad252f2ef704282bc8871ffc8f1285c7ae86ee419418ca029830c52a",
+    "retrieved_at": "2026-11-24T01:50:52.107385+00:00",
+    "bytes": 53988,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v81/data?format=json",
+    "path": "data/vintages/completion/core/v81.json",
+    "sha256": "8b33d4de6189aeb48ff934163d78a01a55330f3e25910ec7e06d4cc4fcdb14c1",
+    "retrieved_at": "2026-11-24T01:51:51.866169+00:00",
+    "bytes": 103243,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v83/data?format=json",
+    "path": "data/vintages/completion/core/v83.json",
+    "sha256": "a89fb662884fbc789ef445fa1eeb22d21b6e348705e632cb454f505039a5449f",
+    "retrieved_at": "2026-11-24T01:51:52.989458+00:00",
+    "bytes": 103870,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v84/data?format=json",
+    "path": "data/vintages/completion/core/v84.json",
+    "sha256": "5f5c4a72be83fd2754d28a8532b2ae16ffd250856dfcc688e8f0f19fafdd13fe",
+    "retrieved_at": "2026-11-24T01:51:54.116438+00:00",
+    "bytes": 104337,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v86/data?format=json",
+    "path": "data/vintages/completion/core/v86.json",
+    "sha256": "f5d5c51ed6ba161f852da3e448138ce422cfc24a0be6bfe61ab077ded621022a",
+    "retrieved_at": "2026-11-24T01:51:55.261781+00:00",
+    "bytes": 104972,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v87/data?format=json",
+    "path": "data/vintages/completion/core/v87.json",
+    "sha256": "9feb47725c14f6f9c05bec490d100de23cab3bd9cfb031152d70774ffeadb331",
+    "retrieved_at": "2026-11-24T01:51:56.380394+00:00",
+    "bytes": 105586,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v89/data?format=json",
+    "path": "data/vintages/completion/core/v89.json",
+    "sha256": "93c493b5c57960fdf7b7b61a80148fa4df83752395cdbd8a0f14e7b5af740b12",
+    "retrieved_at": "2026-11-24T01:51:57.492300+00:00",
+    "bytes": 106217,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v9/data?format=json",
+    "path": "data/vintages/completion/core/v9.json",
+    "sha256": "092d1d09a8e6d50d4b6a80ba061c037e0c27731c1c7db3c58e23945ba8ab2ed0",
+    "retrieved_at": "2026-11-24T01:50:53.296945+00:00",
+    "bytes": 54453,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v90/data?format=json",
+    "path": "data/vintages/completion/core/v90.json",
+    "sha256": "a8167058b8faa76e6da21fa643b4db7b461c705672211a795b258e03f72aebb5",
+    "retrieved_at": "2026-11-24T01:51:58.613585+00:00",
+    "bytes": 106682,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v92/data?format=json",
+    "path": "data/vintages/completion/core/v92.json",
+    "sha256": "db387eb5f8923ef6bcabc8088eb5c013752831944b38368fb995924ab8bdf55b",
+    "retrieved_at": "2026-11-24T01:51:59.730688+00:00",
+    "bytes": 107307,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v93/data?format=json",
+    "path": "data/vintages/completion/core/v93.json",
+    "sha256": "d1f7c40cf7f4dc808ff40dbe112ba23e9b5ca758a2bfafcf76da6f9958f4ecde",
+    "retrieved_at": "2026-11-24T01:52:00.919630+00:00",
+    "bytes": 107775,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v95/data?format=json",
+    "path": "data/vintages/completion/core/v95.json",
+    "sha256": "945a2a5af24a056a3af93a2a22f3da3d4bc660bb8ae76893c79fdfd409241a47",
+    "retrieved_at": "2026-11-24T01:52:02.038488+00:00",
+    "bytes": 108402,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v96/data?format=json",
+    "path": "data/vintages/completion/core/v96.json",
+    "sha256": "4f97a30219099bde3170bb8e3561cb5a13f1281231a71a9033d8d3a9c8c0ae45",
+    "retrieved_at": "2026-11-24T01:52:03.269083+00:00",
+    "bytes": 108873,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v97/data?format=json",
+    "path": "data/vintages/completion/core/v97.json",
+    "sha256": "9968cc0022187ca12db9aeac385b70e9a325a288a2447062f44597b2ee7561bf",
+    "retrieved_at": "2026-11-24T01:52:04.639604+00:00",
+    "bytes": 109188,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/previous/v99/data?format=json",
+    "path": "data/vintages/completion/core/v99.json",
+    "sha256": "7473e301abf2a853330cdb0d58f153b0802389ee41284ebda4cbbda6dcf39171",
+    "retrieved_at": "2026-11-24T01:52:05.792474+00:00",
+    "bytes": 110120,
+    "series": "core",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v1/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v1.json",
+    "sha256": "c8d1e51fa7806d47b1544bc8da22aa8bd6c15c7d8cce7fa89fc667c4bac39d0f",
+    "retrieved_at": "2026-11-24T01:54:06.556041+00:00",
+    "bytes": 28632,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v100/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v100.json",
+    "sha256": "f3acf6113c01db46b56a9d2077739be2cf821bba39b376b58903d27f47418bba",
+    "retrieved_at": "2026-11-24T01:55:44.914971+00:00",
+    "bytes": 63027,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v101/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v101.json",
+    "sha256": "3b2dd771fccc4f417b4185506a6777aa2e1162249a18c1e558b91150498f2acc",
+    "retrieved_at": "2026-11-24T01:55:46.010527+00:00",
+    "bytes": 63371,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v103/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v103.json",
+    "sha256": "7b62fdecbef5ceb0d22d681b08a383f99118acf6635878449edab8f2aef99ec4",
+    "retrieved_at": "2026-11-24T01:55:47.174213+00:00",
+    "bytes": 64058,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v104/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v104.json",
+    "sha256": "35ecc6d2a0457653eecbd62428d6340ab4b8e9fb11acee5915eb5ff664fefe80",
+    "retrieved_at": "2026-11-24T01:55:48.273840+00:00",
+    "bytes": 64401,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v106/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v106.json",
+    "sha256": "4861f51f2b9554fadccffc60fb097bc2f560aba3a9dcfaab0293ad863c42a719",
+    "retrieved_at": "2026-11-24T01:55:49.377415+00:00",
+    "bytes": 65086,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v107/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v107.json",
+    "sha256": "5718edc454987c2864e43d50d5fe9a201723690ec1986d6c4365f5f20662d1fe",
+    "retrieved_at": "2026-11-24T01:55:50.552635+00:00",
+    "bytes": 65431,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v109/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v109.json",
+    "sha256": "b00591a7f6dc9c8004df2f4be1a1d84a96753148e7e9cbc1f2c8223bfed4bef4",
+    "retrieved_at": "2026-11-24T01:55:51.659998+00:00",
+    "bytes": 66122,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v11/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v11.json",
+    "sha256": "58b9d2a3df927a19dd3693e41e6fbbcfe07073f1e82ec35edaadf5d27f02c33f",
+    "retrieved_at": "2026-11-24T01:54:13.181451+00:00",
+    "bytes": 32343,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v110/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v110.json",
+    "sha256": "728986c7ac3f9295fb084b4819ada4c20e3971b65f39219805515ed3ae467c38",
+    "retrieved_at": "2026-11-24T01:55:52.774849+00:00",
+    "bytes": 66469,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v112/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v112.json",
+    "sha256": "bfd0cd1f165794ea03a866b242a56a97778f3841061796463e724884459fdfb1",
+    "retrieved_at": "2026-11-24T01:55:53.882806+00:00",
+    "bytes": 67153,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v113/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v113.json",
+    "sha256": "8173018cd058220d70ec1c4a2d195fc95ab39ecad996cc0e11b302cba6f1ace6",
+    "retrieved_at": "2026-11-24T01:55:54.997744+00:00",
+    "bytes": 67497,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v115/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v115.json",
+    "sha256": "22d9258391a99c81f164d66bc78aa2c6382298d5f68d4a804f6f39c799b7e234",
+    "retrieved_at": "2026-11-24T01:55:56.214323+00:00",
+    "bytes": 68184,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v116/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v116.json",
+    "sha256": "557b770dd8276bffe845e159ac5711083f87887361f26cdc8083e04fa2087834",
+    "retrieved_at": "2026-11-24T01:55:57.387813+00:00",
+    "bytes": 68527,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v118/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v118.json",
+    "sha256": "4aa9792bfe32d4de3c287610b6a63ae3ddcfc905ee5ee7c06fbeff669e002285",
+    "retrieved_at": "2026-11-24T01:55:58.497566+00:00",
+    "bytes": 69212,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v119/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v119.json",
+    "sha256": "a89b83897825c340cebf95991c865a22d7203f7a3aa27a78cd4befbaf1cd2db2",
+    "retrieved_at": "2026-11-24T01:55:59.607918+00:00",
+    "bytes": 69557,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v12/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v12.json",
+    "sha256": "ec4e5e2ace0a9dc8c120c44e17b7b4a67e56062da546d73fd1f4b65cdef079f6",
+    "retrieved_at": "2026-11-24T01:54:14.388766+00:00",
+    "bytes": 32686,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v121/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v121.json",
+    "sha256": "b8f0da5e7ef60b1b821c880e1299a7312b35e4d75de2e5c3ff3ddd1d7bf4efd1",
+    "retrieved_at": "2026-11-24T01:56:00.730740+00:00",
+    "bytes": 70248,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v122/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v122.json",
+    "sha256": "a7885b74ce7ab42c3411596ab8276fb43fa73446d257f33c9c4e7aa0a3fe6678",
+    "retrieved_at": "2026-11-24T01:56:01.889106+00:00",
+    "bytes": 70595,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v124/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v124.json",
+    "sha256": "f287095bff53e8854a7ff3c9d30af48a72a6c0364deeaa158a9bce48bbb6f1e6",
+    "retrieved_at": "2026-11-24T01:56:02.998486+00:00",
+    "bytes": 71283,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v125/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v125.json",
+    "sha256": "411cc8ea4aeb4a1cda1465356db749aa103d39fb0059a0ec456c7e46c92fce88",
+    "retrieved_at": "2026-11-24T01:56:04.302061+00:00",
+    "bytes": 71627,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v127/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v127.json",
+    "sha256": "484ba2f47de05890b6b97379bfebd47b8de41bc806994cc0bb7399aeee481d28",
+    "retrieved_at": "2026-11-24T15:55:50.524278+00:00",
+    "bytes": 72314,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v128/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v128.json",
+    "sha256": "65455d97387395cca9114269e90417ee1c00a74b3f0516a94007d6252b6c2b75",
+    "retrieved_at": "2026-11-24T15:55:51.696293+00:00",
+    "bytes": 72658,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v130/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v130.json",
+    "sha256": "90ae578ffc3bd3cef19a3fb07e4aa3d4ed701529d398c391baa95502b6b8849a",
+    "retrieved_at": "2026-11-24T15:55:52.797308+00:00",
+    "bytes": 73342,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v131/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v131.json",
+    "sha256": "645302337ef466fdeba4c706aacc5c8169256be57ff68fd652df1d54891c4ff3",
+    "retrieved_at": "2026-11-24T15:55:53.884569+00:00",
+    "bytes": 73687,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v14/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v14.json",
+    "sha256": "3a314b12e0db93008e3753c72fc51e7d0eb5e9c4ca87ece37be0a323981e969b",
+    "retrieved_at": "2026-11-24T01:54:15.485802+00:00",
+    "bytes": 33373,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v15/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v15.json",
+    "sha256": "7ffea4871706b577bcacc6c0a0511930649e4cd58ffa930dd908dea59e5d7a77",
+    "retrieved_at": "2026-11-24T01:54:16.594889+00:00",
+    "bytes": 33718,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v17/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v17.json",
+    "sha256": "e2b10edb003329b1362514eef12253123946d4cb85f89cd2fdad0f5e4ffeb121",
+    "retrieved_at": "2026-11-24T01:54:17.696534+00:00",
+    "bytes": 34410,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v18/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v18.json",
+    "sha256": "3991360bf284f5f0a26477685c6d714cbf70f4e791341b88c345590c07df2799",
+    "retrieved_at": "2026-11-24T01:54:18.794521+00:00",
+    "bytes": 34752,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v20/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v20.json",
+    "sha256": "5bce80899fe910f47d9f45bf86a239709d9a76538dcef4a904482a83dd6606d1",
+    "retrieved_at": "2026-11-24T01:54:19.961239+00:00",
+    "bytes": 35435,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v21/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v21.json",
+    "sha256": "d7a09a8c98420179493b04c85cee664535c8c76dc0e7fae630cc175aabfd6f7d",
+    "retrieved_at": "2026-11-24T01:54:21.142200+00:00",
+    "bytes": 35776,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v23/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v23.json",
+    "sha256": "3d2ba23a409f8224dd455329f970ab6cc4c7e4cc46a865a1ad24f798ce8a8651",
+    "retrieved_at": "2026-11-24T01:54:22.358092+00:00",
+    "bytes": 36457,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v24/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v24.json",
+    "sha256": "50f20bd4c799d1db2f508d1f827f70f69d621e561caac4b7529f6e7ee82b4d8e",
+    "retrieved_at": "2026-11-24T01:54:23.474167+00:00",
+    "bytes": 36800,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v26/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v26.json",
+    "sha256": "da01cfbf131d976e57ee4955cfcc4b74af22969879bd5f02ce939a063c907999",
+    "retrieved_at": "2026-11-24T01:54:24.562320+00:00",
+    "bytes": 37487,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v27/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v27.json",
+    "sha256": "31c6c5858fc024ac9f5b2c14520deb5642332a9857f321569eb67db391daa200",
+    "retrieved_at": "2026-11-24T01:54:25.662055+00:00",
+    "bytes": 37832,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v29/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v29.json",
+    "sha256": "388c0995bb780362dfe9cdaa1c2c76b300ca01aa577b8ad0819bf715c8ed7183",
+    "retrieved_at": "2026-11-24T01:54:26.765267+00:00",
+    "bytes": 38516,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v3/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v3.json",
+    "sha256": "d4be34fe5d9fc317a586b77b84c10ac95016fb1f80433f8b606473e782fa1127",
+    "retrieved_at": "2026-11-24T01:54:07.656946+00:00",
+    "bytes": 29490,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v30/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v30.json",
+    "sha256": "4cd4a77e9ebbd0f4d8f16dfac8fbd3036a21fcfde5c5937e9048a6555abe9b37",
+    "retrieved_at": "2026-11-24T01:54:27.860055+00:00",
+    "bytes": 38858,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v32/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v32.json",
+    "sha256": "af304c658f4d803cac260236051bb449010efb653693efde03a1171162008be7",
+    "retrieved_at": "2026-11-24T01:54:28.967367+00:00",
+    "bytes": 39541,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v33/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v33.json",
+    "sha256": "cfc94377cf564a80c152c853b1ac208f7c71184d7f48ccb964257abb292ba4aa",
+    "retrieved_at": "2026-11-24T01:54:30.059257+00:00",
+    "bytes": 39882,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v35/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v35.json",
+    "sha256": "7f36b425d1f48f186cfdcb48ab05541946515f3966d8006b299e7c5cdc6d2988",
+    "retrieved_at": "2026-11-24T01:54:31.152732+00:00",
+    "bytes": 40559,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v36/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v36.json",
+    "sha256": "b4b91aa154b8fd2310147fd790471fb340a7fb9801de485380a86817842efdbe",
+    "retrieved_at": "2026-11-24T01:54:32.312283+00:00",
+    "bytes": 40902,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v38/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v38.json",
+    "sha256": "95f3f29e0497189e6b30573ba435cd4cc4d45ae6ec4f57e4920aeed6550f5dd9",
+    "retrieved_at": "2026-11-24T01:54:33.413830+00:00",
+    "bytes": 41589,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v39/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v39.json",
+    "sha256": "78a51a60d43c7b455e99c5afe18abac76179fbac9aedec36af8bbcbb13886771",
+    "retrieved_at": "2026-11-24T01:54:34.525465+00:00",
+    "bytes": 41934,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v41/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v41.json",
+    "sha256": "cf061e310f6d5793b20456cf17462263e668ac137649c2ca240148d9121862fa",
+    "retrieved_at": "2026-11-24T01:54:35.621943+00:00",
+    "bytes": 42618,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v42/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v42.json",
+    "sha256": "7d81d8ab614b8ad25cac07dc37583088a3135334378a8f6132dccba03ea9a935",
+    "retrieved_at": "2026-11-24T01:54:36.720946+00:00",
+    "bytes": 42960,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v44/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v44.json",
+    "sha256": "66aadfcbee9587ad7e6deea842930ce2a63a8688c1236de883ffd2c933bdc1eb",
+    "retrieved_at": "2026-11-24T01:54:37.905633+00:00",
+    "bytes": 43643,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v45/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v45.json",
+    "sha256": "909dfce236295f50b15852134b95597f73e608067ca3bb6396572fac80f9dcbf",
+    "retrieved_at": "2026-11-24T01:54:39.002460+00:00",
+    "bytes": 43983,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v47/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v47.json",
+    "sha256": "17c4dfe84d0ef4bcb979391cd4ba69e349600e194567714e18eed7e06eddcdf8",
+    "retrieved_at": "2026-11-24T01:54:40.103344+00:00",
+    "bytes": 44664,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v48/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v48.json",
+    "sha256": "05e0680e89334a8908c750de5b675c42ec296498f82c894367ccf5b254284545",
+    "retrieved_at": "2026-11-24T01:54:41.198887+00:00",
+    "bytes": 45061,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v5/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v5.json",
+    "sha256": "cf91dd2b4ed5fc7946f7deda65a594284dfe8a834a6910bf96973f052f906dd7",
+    "retrieved_at": "2026-11-24T01:54:08.809447+00:00",
+    "bytes": 30173,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v50/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v50.json",
+    "sha256": "0b340f01fd29af62477b4999c35985995497aa41ab92b15f6b88570f2f8c93df",
+    "retrieved_at": "2026-11-24T01:54:42.314949+00:00",
+    "bytes": 45748,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v51/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v51.json",
+    "sha256": "f38146f1b17509612d0e7efd3655c2ed0ce357e2d33ec25ab6390c2525017b1a",
+    "retrieved_at": "2026-11-24T01:54:43.496757+00:00",
+    "bytes": 46093,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v53/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v53.json",
+    "sha256": "e3e6489800feed7cc8296463369af3662e9e862c46026a9e455d7c84ccdec383",
+    "retrieved_at": "2026-11-24T01:54:44.595173+00:00",
+    "bytes": 46777,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v56/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v56.json",
+    "sha256": "64c6e2c94eaf8b2c59227e05086a3f9204c49b64385bfe7e6e37a4324404bafa",
+    "retrieved_at": "2026-11-24T01:54:45.695634+00:00",
+    "bytes": 47802,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v59/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v59.json",
+    "sha256": "17ead7cfa836f7d2d4dfe5770467619bc57f29653ddd5939d8ffff35190e0bda",
+    "retrieved_at": "2026-11-24T01:54:46.786782+00:00",
+    "bytes": 48825,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v6/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v6.json",
+    "sha256": "5cbafe285de6e381a5c19e8e8a44728e0058d140254908300b172e4179e2dab8",
+    "retrieved_at": "2026-11-24T01:54:09.908649+00:00",
+    "bytes": 30515,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v62/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v62.json",
+    "sha256": "0a5944f3991ec111c51fd341937910a4ed4c4a9ab420272c10503ba031888ccf",
+    "retrieved_at": "2026-11-24T01:54:47.876629+00:00",
+    "bytes": 49855,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v63/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v63.json",
+    "sha256": "09fdbb759b50960b55ab075a48f998c673ac099f0df85713976ff7b9561182f8",
+    "retrieved_at": "2026-11-24T01:54:48.979676+00:00",
+    "bytes": 50200,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v64/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v64.json",
+    "sha256": "86772175dde17bc1727d0356c531fd824c756e78d91968c3e3bd0a71728ce7f7",
+    "retrieved_at": "2026-11-24T01:54:50.228652+00:00",
+    "bytes": 50541,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v66/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v66.json",
+    "sha256": "04840b383f4ead89399490c3e02907f8a6b96db88aa3924de405cd51b7e5f3a9",
+    "retrieved_at": "2026-11-24T01:54:51.327953+00:00",
+    "bytes": 51226,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v68/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v68.json",
+    "sha256": "345734956299b4922f5b839d3015076c7bc7da840c6221a45b36dec6019488e1",
+    "retrieved_at": "2026-11-24T01:54:52.438550+00:00",
+    "bytes": 51909,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v69/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v69.json",
+    "sha256": "d38699e265280d383614a6ffdd706f399f912984c41ff5655a93217d2c4f11b9",
+    "retrieved_at": "2026-11-24T01:54:53.554462+00:00",
+    "bytes": 52250,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v71/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v71.json",
+    "sha256": "93ecab5fd08beee344571afb0c1167d7fa0ef25f1679d15e9f1276a175984acc",
+    "retrieved_at": "2026-11-24T01:54:54.695737+00:00",
+    "bytes": 52931,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v72/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v72.json",
+    "sha256": "2b55441ce9aff9abe6dac109449e48f2e6d611cbb045e213154e40ae4ebc92f2",
+    "retrieved_at": "2026-11-24T01:54:55.860963+00:00",
+    "bytes": 53274,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v74/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v74.json",
+    "sha256": "53ac846a936998e91f67688542de23c2d425a24f7467e23325ed5dc56a2d71b7",
+    "retrieved_at": "2026-11-24T01:54:56.965512+00:00",
+    "bytes": 53958,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v75/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v75.json",
+    "sha256": "b10bfa8e7b9e3b9216f5ef4db10762aa817a903c85fa7a2bab1a68e724c3fb0a",
+    "retrieved_at": "2026-11-24T01:54:58.082343+00:00",
+    "bytes": 54303,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v77/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v77.json",
+    "sha256": "8ef26a318a43b8fb8b424cb6fa465f10c2d951e03cab9c00aaa2bccc1f48ac1a",
+    "retrieved_at": "2026-11-24T01:54:59.238125+00:00",
+    "bytes": 54987,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v78/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v78.json",
+    "sha256": "762c3d99e1d8d1c579715bd6260d5a80ab275a8ef08fbb7454636d1ca99f9e8e",
+    "retrieved_at": "2026-11-24T01:55:00.342839+00:00",
+    "bytes": 55329,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v8/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v8.json",
+    "sha256": "aec309d37b15a42e9b7937f9cddf458c539bcd5c9053c73659acd72a23f2bc80",
+    "retrieved_at": "2026-11-24T01:54:10.999649+00:00",
+    "bytes": 31324,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v80/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v80.json",
+    "sha256": "faee2813e3352e6975947ff9c845e8bc76ffa2b8846fa152a11188d8e48e919d",
+    "retrieved_at": "2026-11-24T01:55:01.502792+00:00",
+    "bytes": 56012,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v81/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v81.json",
+    "sha256": "538fdd5c157687ae4067df4d8ae177423776714a83e58a8d93b9134469efa971",
+    "retrieved_at": "2026-11-24T01:55:02.612139+00:00",
+    "bytes": 56353,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v83/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v83.json",
+    "sha256": "b51128b37e242409803932a34bd19789d3bfd44d7b9fb961f071e63db76e2bae",
+    "retrieved_at": "2026-11-24T01:55:03.718845+00:00",
+    "bytes": 57034,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v84/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v84.json",
+    "sha256": "77756e79d3b000095f114ff03ea1ea78e4c0a84e1f021f693836f13a3f19cbf3",
+    "retrieved_at": "2026-11-24T01:55:04.826940+00:00",
+    "bytes": 57377,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v86/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v86.json",
+    "sha256": "7435c4a3b62cf289b05b041d60cfb77fc7ebf80145fd050fa28e531a10ec8031",
+    "retrieved_at": "2026-11-24T01:55:05.950511+00:00",
+    "bytes": 58064,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v87/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v87.json",
+    "sha256": "845ac158e0633453b7e44b8aad9c4d1ec1cd877ef99263aa927167afa7a82e72",
+    "retrieved_at": "2026-11-24T01:55:07.134643+00:00",
+    "bytes": 58409,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v89/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v89.json",
+    "sha256": "8318423f848f6467b1e621aa60e7fcb9b62f24234feea617fb9e79cfa796f723",
+    "retrieved_at": "2026-11-24T01:55:08.235125+00:00",
+    "bytes": 59093,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v9/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v9.json",
+    "sha256": "188a7c46611c9ac63ebe8bd3674975988ef61c72e70c36dc09423012f5b73935",
+    "retrieved_at": "2026-11-24T01:54:12.087741+00:00",
+    "bytes": 31663,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v90/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v90.json",
+    "sha256": "90e0914fcbcbd5451f3e80a24aa829d9ed3dd6c171e9142e9a84ac4683048e72",
+    "retrieved_at": "2026-11-24T01:55:09.351173+00:00",
+    "bytes": 59435,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v92/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v92.json",
+    "sha256": "240966d0047c6a5762c74f498090f6dc683a7927c440bc28ec407e0e2672c9fe",
+    "retrieved_at": "2026-11-24T01:55:10.457831+00:00",
+    "bytes": 60118,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v93/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v93.json",
+    "sha256": "e2739ecd1f1b9e203e55ef7a72f2a4cd4923add0a469e195baa81451b2d88c56",
+    "retrieved_at": "2026-11-24T01:55:11.555682+00:00",
+    "bytes": 60459,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v95/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v95.json",
+    "sha256": "8c83f39f2e3a3811bf0d67df0e5d18ffdb9ad63eaff2fa0cfecb692c355c2123",
+    "retrieved_at": "2026-11-24T01:55:12.655848+00:00",
+    "bytes": 61140,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v97/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v97.json",
+    "sha256": "e501b261cfdfd16c971f64e5281cd8f6d356d60c09f5a5d4010f6d44d6409374",
+    "retrieved_at": "2026-11-24T01:55:13.836974+00:00",
+    "bytes": 61987,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/previous/v98/data?format=json",
+    "path": "data/vintages/completion/regular_pay/v98.json",
+    "sha256": "8a67d868c936f2f3e596042bbc33a12a9d2f9bbc072ab164689f0b2979213afb",
+    "retrieved_at": "2026-11-24T01:55:43.810254+00:00",
+    "bytes": 62332,
+    "series": "regular_pay",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v1/data?format=json",
+    "path": "data/vintages/completion/services/v1.json",
+    "sha256": "5a0c406fa801a88d1583ad8e2cdff6484612187d5935f496d13245af46a94e8f",
+    "retrieved_at": "2026-11-24T01:49:06.948967+00:00",
+    "bytes": 72522,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v101/data?format=json",
+    "path": "data/vintages/completion/services/v101.json",
+    "sha256": "901e4b7cd1eab5188fc8935686d5e4345cdda1c9d4936c3f3224057449c3a7d3",
+    "retrieved_at": "2026-11-24T01:50:22.664912+00:00",
+    "bytes": 110800,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v102/data?format=json",
+    "path": "data/vintages/completion/services/v102.json",
+    "sha256": "6364db9a4fa9e96c3f668349c829d49cdc77b32a98e57de543f7458d2495593b",
+    "retrieved_at": "2026-11-24T01:50:23.784665+00:00",
+    "bytes": 111267,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v104/data?format=json",
+    "path": "data/vintages/completion/services/v104.json",
+    "sha256": "698eb2c46326abc200ce9e7212370a658656a5fe0c40880cbd869070851ffa46",
+    "retrieved_at": "2026-11-24T01:50:24.980538+00:00",
+    "bytes": 111896,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v105/data?format=json",
+    "path": "data/vintages/completion/services/v105.json",
+    "sha256": "9ce6d10af0658d86f99b43799eecd939fc89d3e44d28242e1af242c36595daef",
+    "retrieved_at": "2026-11-24T01:50:26.093935+00:00",
+    "bytes": 112366,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v107/data?format=json",
+    "path": "data/vintages/completion/services/v107.json",
+    "sha256": "eb8e25a850458494dfd5d73eb49a613eac8588d9311cfa9c48b20564bbee0df5",
+    "retrieved_at": "2026-11-24T01:50:27.205817+00:00",
+    "bytes": 112997,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v108/data?format=json",
+    "path": "data/vintages/completion/services/v108.json",
+    "sha256": "22fc1bd05360879cde8e3c998f006a39aea46684f960d47c70a4acda919e99d5",
+    "retrieved_at": "2026-11-24T01:50:28.339632+00:00",
+    "bytes": 113471,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v11/data?format=json",
+    "path": "data/vintages/completion/services/v11.json",
+    "sha256": "95bf14296f84d226d229e4cb1bfef006548771e4ab54b5cf6456b5bea7f02de7",
+    "retrieved_at": "2026-11-24T01:49:15.115064+00:00",
+    "bytes": 76624,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v110/data?format=json",
+    "path": "data/vintages/completion/services/v110.json",
+    "sha256": "cc2a5b0ce0c2161666c1956b722bf3501c6ff650fe9db33c48a487c98f9794d6",
+    "retrieved_at": "2026-11-24T01:50:29.461762+00:00",
+    "bytes": 114105,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v111/data?format=json",
+    "path": "data/vintages/completion/services/v111.json",
+    "sha256": "b369d368ebd54eb9124898d19070a639ee68f9d4ac7bea7f614be71e47a30060",
+    "retrieved_at": "2026-11-24T01:50:30.644437+00:00",
+    "bytes": 114724,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v112/data?format=json",
+    "path": "data/vintages/completion/services/v112.json",
+    "sha256": "07985cd98e3348f69ac32e8f563f5a71eb6d84ff6c404c95336b80c69c861450",
+    "retrieved_at": "2026-11-24T01:50:31.783093+00:00",
+    "bytes": 115038,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v114/data?format=json",
+    "path": "data/vintages/completion/services/v114.json",
+    "sha256": "d4ce14ea47f164c435f4cbe36b4641d612dff600bb36d50c3f3049c23bac6624",
+    "retrieved_at": "2026-11-24T01:50:32.998242+00:00",
+    "bytes": 115823,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v116/data?format=json",
+    "path": "data/vintages/completion/services/v116.json",
+    "sha256": "5a82e76ea35e0526f416da7b1a41e33eead4f8a9c0ac9d1e5148f773895df041",
+    "retrieved_at": "2026-11-24T01:50:34.132679+00:00",
+    "bytes": 116452,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v117/data?format=json",
+    "path": "data/vintages/completion/services/v117.json",
+    "sha256": "35076446b53ca161e53dea1f5a540ec9c2dcb1a3568cd4b655d377593b2d55f7",
+    "retrieved_at": "2026-11-24T01:50:35.281806+00:00",
+    "bytes": 116922,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v119/data?format=json",
+    "path": "data/vintages/completion/services/v119.json",
+    "sha256": "61b1a9cdb9a5d02314254d6e7b9a2dbbb94c90650f30b1985bc3ead656e254d0",
+    "retrieved_at": "2026-11-24T01:50:36.461789+00:00",
+    "bytes": 117553,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v12/data?format=json",
+    "path": "data/vintages/completion/services/v12.json",
+    "sha256": "a922e74701b75ee099cac66e558534ef2b0946b9a2539703ea580a477a3145f9",
+    "retrieved_at": "2026-11-24T01:49:16.229545+00:00",
+    "bytes": 77094,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v120/data?format=json",
+    "path": "data/vintages/completion/services/v120.json",
+    "sha256": "dd77489b690f993b9ade7b72ada9d6d53a857ec81a5bff022f5cb50cd519a57a",
+    "retrieved_at": "2026-11-24T01:50:38.387182+00:00",
+    "bytes": 118027,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v122/data?format=json",
+    "path": "data/vintages/completion/services/v122.json",
+    "sha256": "4c96ae739ed5c2b4e243553b68df2bf23cbb58c8adea4639a17d07681e5f5b7e",
+    "retrieved_at": "2026-11-24T01:50:39.525338+00:00",
+    "bytes": 118662,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v123/data?format=json",
+    "path": "data/vintages/completion/services/v123.json",
+    "sha256": "43f562854b1d702d5c2cd14122be5875e66abc737319637dfbc0644141b5af35",
+    "retrieved_at": "2026-11-24T01:50:40.664515+00:00",
+    "bytes": 119281,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v124/data?format=json",
+    "path": "data/vintages/completion/services/v124.json",
+    "sha256": "c14bccd615641ca5030377858f3a35121e4c5926468f046c5dd74776caae979c",
+    "retrieved_at": "2026-11-24T01:50:41.776356+00:00",
+    "bytes": 119595,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v126/data?format=json",
+    "path": "data/vintages/completion/services/v126.json",
+    "sha256": "e737c5ac495bc9846d54a1486c05ff597be42c6acff50d975ef33f81f2501576",
+    "retrieved_at": "2026-11-24T01:50:44.301371+00:00",
+    "bytes": 120380,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v128/data?format=json",
+    "path": "data/vintages/completion/services/v128.json",
+    "sha256": "703443e007691588bfcb32465b20b1fded95e7b04a9765956f7fcf70f8526083",
+    "retrieved_at": "2026-11-24T15:55:36.810679+00:00",
+    "bytes": 121009,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v129/data?format=json",
+    "path": "data/vintages/completion/services/v129.json",
+    "sha256": "49bdbdac411eb1485df4c0480571215920c0ec7b3f894dc8e5cd4ed2f567d491",
+    "retrieved_at": "2026-11-24T15:55:37.904609+00:00",
+    "bytes": 121479,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v131/data?format=json",
+    "path": "data/vintages/completion/services/v131.json",
+    "sha256": "dc01683582eaa13db47e77d17b111db0f058db97f15cc9c5a8598550bb732aae",
+    "retrieved_at": "2026-11-24T15:55:39.006950+00:00",
+    "bytes": 122110,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v132/data?format=json",
+    "path": "data/vintages/completion/services/v132.json",
+    "sha256": "4b195b5d1e933827d96a23753eb6604a6492e577b930ebf020681f4cc8adbdc4",
+    "retrieved_at": "2026-11-24T15:55:40.129611+00:00",
+    "bytes": 122584,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v14/data?format=json",
+    "path": "data/vintages/completion/services/v14.json",
+    "sha256": "3dc094be92f89fc2635f129b7984372ffdc33fc48f2a6f21e933a8f6b7f55b88",
+    "retrieved_at": "2026-11-24T01:49:17.359948+00:00",
+    "bytes": 77726,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v15/data?format=json",
+    "path": "data/vintages/completion/services/v15.json",
+    "sha256": "1c7c9068acd7eff5df5f89aae4fdba021e25016888dc529cacba71ae0d23191b",
+    "retrieved_at": "2026-11-24T01:49:18.641272+00:00",
+    "bytes": 78341,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v16/data?format=json",
+    "path": "data/vintages/completion/services/v16.json",
+    "sha256": "0174500afb9fffdcfabb047c255a2ed08c43445bf3390a5c48e3cd9193b6139e",
+    "retrieved_at": "2026-11-24T01:49:19.781644+00:00",
+    "bytes": 78634,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v18/data?format=json",
+    "path": "data/vintages/completion/services/v18.json",
+    "sha256": "24691c277317ac1167ac39181342348c9e64d20865eac471d1b4bd7dd14341cf",
+    "retrieved_at": "2026-11-24T01:49:20.878303+00:00",
+    "bytes": 79417,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v2/data?format=json",
+    "path": "data/vintages/completion/services/v2.json",
+    "sha256": "dac0ffd55b208d2dd5fbffe6db5a96879f40cf817b63a4bb908e5a76b121f53b",
+    "retrieved_at": "2026-11-24T01:49:08.063573+00:00",
+    "bytes": 73010,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v20/data?format=json",
+    "path": "data/vintages/completion/services/v20.json",
+    "sha256": "2dd39403c8b8c860b7704d9b028062c0c0f0310ee0c9e494647fef4116818bae",
+    "retrieved_at": "2026-11-24T01:49:21.994313+00:00",
+    "bytes": 80043,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v21/data?format=json",
+    "path": "data/vintages/completion/services/v21.json",
+    "sha256": "bdbfc83e94a498e7cfc47941f022e18c4e9d3c720e11dd477fa659625c1419c1",
+    "retrieved_at": "2026-11-24T01:49:23.099859+00:00",
+    "bytes": 80508,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v23/data?format=json",
+    "path": "data/vintages/completion/services/v23.json",
+    "sha256": "003375c2705e6be40af07a2207e76c5f3fd01cc9055cb3a6888c013dba090b54",
+    "retrieved_at": "2026-11-24T01:49:24.209053+00:00",
+    "bytes": 81137,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v24/data?format=json",
+    "path": "data/vintages/completion/services/v24.json",
+    "sha256": "e13130d8e0835711a330e6f44646c71e0f0a95f72f7f52110f973a4e74fdb24e",
+    "retrieved_at": "2026-11-24T01:49:25.319862+00:00",
+    "bytes": 81607,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v26/data?format=json",
+    "path": "data/vintages/completion/services/v26.json",
+    "sha256": "051c32ba1afa9903f98b57e7ae76030583e899fbbed2e3568c8305d79e66b8b2",
+    "retrieved_at": "2026-11-24T01:49:27.556192+00:00",
+    "bytes": 82220,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v27/data?format=json",
+    "path": "data/vintages/completion/services/v27.json",
+    "sha256": "64cb244b81c56d4d950ad5da5fe365b52d678a06d9dea190c8e3ed6eab85bacc",
+    "retrieved_at": "2026-11-24T01:49:28.725369+00:00",
+    "bytes": 82835,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v29/data?format=json",
+    "path": "data/vintages/completion/services/v29.json",
+    "sha256": "16599e1ea8595bcd5f517fd4c081a269b3eb0992e3551dc7cfb22338b3994af9",
+    "retrieved_at": "2026-11-24T01:49:29.838782+00:00",
+    "bytes": 83463,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v3/data?format=json",
+    "path": "data/vintages/completion/services/v3.json",
+    "sha256": "2aef9832d5d4f8c9c72334fbcbd81b508b7b15c90544adeb09405c1de6bd13e8",
+    "retrieved_at": "2026-11-24T01:49:09.191113+00:00",
+    "bytes": 73624,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v30/data?format=json",
+    "path": "data/vintages/completion/services/v30.json",
+    "sha256": "048346cfe85a068d3a1c0098ad9231148b9699e669439d5b1337f7748ddbcb4b",
+    "retrieved_at": "2026-11-24T01:49:31.009211+00:00",
+    "bytes": 83924,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v32/data?format=json",
+    "path": "data/vintages/completion/services/v32.json",
+    "sha256": "97d32a2798021d47dc30bd40c46d0bead1e63706efe5cd5000116d81ded0fe5c",
+    "retrieved_at": "2026-11-24T01:49:32.173323+00:00",
+    "bytes": 84551,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v33/data?format=json",
+    "path": "data/vintages/completion/services/v33.json",
+    "sha256": "2fd3596e9e648b66a40f170e5b6e041b4d66460dcd635803bdea25bb84a4c98e",
+    "retrieved_at": "2026-11-24T01:49:33.609886+00:00",
+    "bytes": 85019,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v34/data?format=json",
+    "path": "data/vintages/completion/services/v34.json",
+    "sha256": "569b45e9d5c2c191efe50d986bb34cf24bf12dcc726e75e95dc34a695d9fbcd2",
+    "retrieved_at": "2026-11-24T01:49:34.722454+00:00",
+    "bytes": 85332,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v36/data?format=json",
+    "path": "data/vintages/completion/services/v36.json",
+    "sha256": "f6ca670975a9eb93e8eb1ef3e3b84932f3186f111230ca306e780f99cb41dcee",
+    "retrieved_at": "2026-11-24T01:49:35.837481+00:00",
+    "bytes": 86113,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v38/data?format=json",
+    "path": "data/vintages/completion/services/v38.json",
+    "sha256": "b9eb3ce684ba5379059cfb4010b2b9641cf41353729b94f9683c5939d98cbab7",
+    "retrieved_at": "2026-11-24T01:49:37.026265+00:00",
+    "bytes": 86748,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v39/data?format=json",
+    "path": "data/vintages/completion/services/v39.json",
+    "sha256": "5b85510ddb44ad7c68741f2f38c517a9420b23a87a39f4c60ef7ec883eea3a96",
+    "retrieved_at": "2026-11-24T01:49:38.148795+00:00",
+    "bytes": 87359,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v4/data?format=json",
+    "path": "data/vintages/completion/services/v4.json",
+    "sha256": "e8f023d45053611f86d16de1b6297801a375535a446b4f023e558bca15ebabc0",
+    "retrieved_at": "2026-11-24T01:49:10.311144+00:00",
+    "bytes": 73937,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v41/data?format=json",
+    "path": "data/vintages/completion/services/v41.json",
+    "sha256": "d72e4f673cfa12fc0a2629f5e466b52b4dead4eac723e7b8a153ea31d25f3846",
+    "retrieved_at": "2026-11-24T01:49:39.258581+00:00",
+    "bytes": 88133,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v42/data?format=json",
+    "path": "data/vintages/completion/services/v42.json",
+    "sha256": "33262098d178915911a604392590460c1de342cd29c23b45b76adf728fbfe5d6",
+    "retrieved_at": "2026-11-24T01:49:40.391576+00:00",
+    "bytes": 88598,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v44/data?format=json",
+    "path": "data/vintages/completion/services/v44.json",
+    "sha256": "faa78ddf8ec7704c255450acac8fb47d5a75be25b3d8b1d01f58685011a07440",
+    "retrieved_at": "2026-11-24T01:49:41.512178+00:00",
+    "bytes": 89223,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v45/data?format=json",
+    "path": "data/vintages/completion/services/v45.json",
+    "sha256": "86523f58ea6ce8132219270814e4e490acbfbd89702ca5c56426623a7d39ed46",
+    "retrieved_at": "2026-11-24T01:49:42.680111+00:00",
+    "bytes": 89691,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v47/data?format=json",
+    "path": "data/vintages/completion/services/v47.json",
+    "sha256": "281132f135a2525a1a77cf19bc6a244949935f243650d16ac8f064fa3e0600b5",
+    "retrieved_at": "2026-11-24T01:49:43.793979+00:00",
+    "bytes": 90318,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v48/data?format=json",
+    "path": "data/vintages/completion/services/v48.json",
+    "sha256": "53811a4d9defa27b0fed65a611ec5462d4a90105420111d255772d9c78395405",
+    "retrieved_at": "2026-11-24T01:49:44.912462+00:00",
+    "bytes": 90785,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v50/data?format=json",
+    "path": "data/vintages/completion/services/v50.json",
+    "sha256": "8b7d9e3d82604ce021a74828b175d48e00fd40c0bb5e51459e0d91a3ee158221",
+    "retrieved_at": "2026-11-24T01:49:46.018934+00:00",
+    "bytes": 91420,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v51/data?format=json",
+    "path": "data/vintages/completion/services/v51.json",
+    "sha256": "3490aa6f892150c1d3e0950eb541bd959e86c46fb691e3201885a2bb6ad7ab2a",
+    "retrieved_at": "2026-11-24T01:49:47.144007+00:00",
+    "bytes": 92037,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v52/data?format=json",
+    "path": "data/vintages/completion/services/v52.json",
+    "sha256": "c8ade4980ba6d5ca0e931654d822f69aa57fd3da4967709447b1c93f7e5915d4",
+    "retrieved_at": "2026-11-24T01:49:48.257757+00:00",
+    "bytes": 92344,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v53/data?format=json",
+    "path": "data/vintages/completion/services/v53.json",
+    "sha256": "a5c4bc2b1bb027f76a7a5b75feb751ba35e6a0a76901d60112379915fba0f17b",
+    "retrieved_at": "2026-11-24T01:49:49.398604+00:00",
+    "bytes": 92660,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v56/data?format=json",
+    "path": "data/vintages/completion/services/v56.json",
+    "sha256": "726b1eb45ebe1aac9484215f87b274aedca56b5ab047763ad3ef78a61018a12b",
+    "retrieved_at": "2026-11-24T01:49:50.522847+00:00",
+    "bytes": 93755,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v59/data?format=json",
+    "path": "data/vintages/completion/services/v59.json",
+    "sha256": "a1c79aa5b23eadf535d224dc7c9339ea7cf987258f624e7a0b18562b681bedf7",
+    "retrieved_at": "2026-11-24T01:49:51.632155+00:00",
+    "bytes": 94850,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v6/data?format=json",
+    "path": "data/vintages/completion/services/v6.json",
+    "sha256": "d78f5fdb3e59f2964db7d4410d740d9eaec3fcb1a285f72789d601fa55257b70",
+    "retrieved_at": "2026-11-24T01:49:11.410671+00:00",
+    "bytes": 74716,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v62/data?format=json",
+    "path": "data/vintages/completion/services/v62.json",
+    "sha256": "05a745b4718d07e14ad232725192868fbd4dbac200424e1f053dced7a1e659f5",
+    "retrieved_at": "2026-11-24T01:49:52.744451+00:00",
+    "bytes": 95951,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v63/data?format=json",
+    "path": "data/vintages/completion/services/v63.json",
+    "sha256": "076df14a47ad6b08ed51d3af63f53fec36e12b7e603f1ae00df8813cd2b89639",
+    "retrieved_at": "2026-11-24T01:49:53.932899+00:00",
+    "bytes": 96563,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v64/data?format=json",
+    "path": "data/vintages/completion/services/v64.json",
+    "sha256": "104da124775e88a178fa2610bc4e5502d33a7b5e03075f33dec0dfda9ecbe411",
+    "retrieved_at": "2026-11-24T01:49:55.052863+00:00",
+    "bytes": 96875,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v66/data?format=json",
+    "path": "data/vintages/completion/services/v66.json",
+    "sha256": "b26cb56cadedd866bfaaa0a2405b49ab6984f8a99f55f63daf9aa00ffab9749f",
+    "retrieved_at": "2026-11-24T01:49:56.170901+00:00",
+    "bytes": 97662,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v68/data?format=json",
+    "path": "data/vintages/completion/services/v68.json",
+    "sha256": "0176b085627133154254be6b2732618aacc5029934e2112ed25b21973e89285e",
+    "retrieved_at": "2026-11-24T01:49:57.290899+00:00",
+    "bytes": 98287,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v69/data?format=json",
+    "path": "data/vintages/completion/services/v69.json",
+    "sha256": "713ad48e31061a0fccaeda60abd4bc882f0fde6405f63de0fb727d2339d12e43",
+    "retrieved_at": "2026-11-24T01:49:58.404868+00:00",
+    "bytes": 98755,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v71/data?format=json",
+    "path": "data/vintages/completion/services/v71.json",
+    "sha256": "383b7c15af5ac62ae64c9ed3c90a5ffdde66ef2e9c5797316aa4558d4353af08",
+    "retrieved_at": "2026-11-24T01:49:59.691410+00:00",
+    "bytes": 99372,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v72/data?format=json",
+    "path": "data/vintages/completion/services/v72.json",
+    "sha256": "42162debd047d167f7703d492870bdd4b95e764aec909fdbec383f2f4d6a7242",
+    "retrieved_at": "2026-11-24T01:50:00.926559+00:00",
+    "bytes": 99844,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v74/data?format=json",
+    "path": "data/vintages/completion/services/v74.json",
+    "sha256": "8485494e8b487755818600482dbc90e5596070c6f2ab78639b1d267a7df16994",
+    "retrieved_at": "2026-11-24T01:50:02.046941+00:00",
+    "bytes": 100477,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v75/data?format=json",
+    "path": "data/vintages/completion/services/v75.json",
+    "sha256": "4c0c2fd2491faeb5988d147b360082b7517ca46e28b9c0c57c989f74e6c1895e",
+    "retrieved_at": "2026-11-24T01:50:03.167941+00:00",
+    "bytes": 101091,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v76/data?format=json",
+    "path": "data/vintages/completion/services/v76.json",
+    "sha256": "e717c3fb2c464bc03096b437ee8f51fa10416b6e341213e9fb8fa5d3d42253e9",
+    "retrieved_at": "2026-11-24T01:50:04.287878+00:00",
+    "bytes": 101403,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v78/data?format=json",
+    "path": "data/vintages/completion/services/v78.json",
+    "sha256": "a7b8d84b17f18a943cb2e87bc6730af5345252558e6ac59a53df2175393ebe88",
+    "retrieved_at": "2026-11-24T01:50:05.418393+00:00",
+    "bytes": 102187,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v79/data?format=json",
+    "path": "data/vintages/completion/services/v79.json",
+    "sha256": "8b2928e3f562a4cf7c2e9f7c2dfb0ceb4cc953fec48c4b58d6cdf92006c4ed0e",
+    "retrieved_at": "2026-11-24T01:50:06.665739+00:00",
+    "bytes": 102498,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v8/data?format=json",
+    "path": "data/vintages/completion/services/v8.json",
+    "sha256": "6abc3d9e035672e8cbc0337d86392d2286cf9c1b388984b7e3b35b5c7fbd6104",
+    "retrieved_at": "2026-11-24T01:49:12.813547+00:00",
+    "bytes": 75533,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v81/data?format=json",
+    "path": "data/vintages/completion/services/v81.json",
+    "sha256": "1183e26b94cc665519978d842b56212af2648eae03d5ad748f534e8a0e2b83ab",
+    "retrieved_at": "2026-11-24T01:50:07.837361+00:00",
+    "bytes": 103276,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v83/data?format=json",
+    "path": "data/vintages/completion/services/v83.json",
+    "sha256": "13202d7ebb7fc8203b61024b34cd7e79e924f02bb006445981545d2549d45eac",
+    "retrieved_at": "2026-11-24T01:50:08.940794+00:00",
+    "bytes": 103903,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v84/data?format=json",
+    "path": "data/vintages/completion/services/v84.json",
+    "sha256": "e032034bf966318c7d8a066d3fff398906a3080c0dc4cb8dbdad09edc33aa85c",
+    "retrieved_at": "2026-11-24T01:50:10.091189+00:00",
+    "bytes": 104370,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v86/data?format=json",
+    "path": "data/vintages/completion/services/v86.json",
+    "sha256": "19895bcb3eaf3f0df26db4ff2d6b3fa4a39f2b77270363bd956a364b28cb11d3",
+    "retrieved_at": "2026-11-24T01:50:11.252180+00:00",
+    "bytes": 105005,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v87/data?format=json",
+    "path": "data/vintages/completion/services/v87.json",
+    "sha256": "f956dcf9d755a04fc3f3718d44dc631e9a8fd38a700ef1b72248a5699013153d",
+    "retrieved_at": "2026-11-24T01:50:12.439422+00:00",
+    "bytes": 105619,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v89/data?format=json",
+    "path": "data/vintages/completion/services/v89.json",
+    "sha256": "d375b4fe2f772a8b7c778bff50648724dffa0aae5d9e2a73a3eb0336225d4be2",
+    "retrieved_at": "2026-11-24T01:50:13.699194+00:00",
+    "bytes": 106250,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v9/data?format=json",
+    "path": "data/vintages/completion/services/v9.json",
+    "sha256": "43923669d2207776e074035cc45a0e73e3ca5abeef740b420fdbcd67bbd0a1ad",
+    "retrieved_at": "2026-11-24T01:49:14.019264+00:00",
+    "bytes": 75998,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v90/data?format=json",
+    "path": "data/vintages/completion/services/v90.json",
+    "sha256": "4d1343f7a067c472150b4193e1dbc78500e0f283f9f62fe54104485f8d9d8d0b",
+    "retrieved_at": "2026-11-24T01:50:14.821197+00:00",
+    "bytes": 106715,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v92/data?format=json",
+    "path": "data/vintages/completion/services/v92.json",
+    "sha256": "c0f13e469df9aa28d91a3f59ea0d9e26eb0ba9723b461d143be4d6b674551b3d",
+    "retrieved_at": "2026-11-24T01:50:15.951053+00:00",
+    "bytes": 107340,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v93/data?format=json",
+    "path": "data/vintages/completion/services/v93.json",
+    "sha256": "830bd6e275a683d3bc1253a1aecbf3dfcb7bfbd0e0f20cb920876010d3244a9d",
+    "retrieved_at": "2026-11-24T01:50:17.095461+00:00",
+    "bytes": 107808,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v95/data?format=json",
+    "path": "data/vintages/completion/services/v95.json",
+    "sha256": "66cbdfe388405956dbfb898469cada337efcb17fa77e66621744a97100b1bb5a",
+    "retrieved_at": "2026-11-24T01:50:18.215290+00:00",
+    "bytes": 108435,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v96/data?format=json",
+    "path": "data/vintages/completion/services/v96.json",
+    "sha256": "fa44fc0adfc17b7c0d6900b91f0cc62e6cadaaa41bf9ebf5c3d2b0d63ff7f1e6",
+    "retrieved_at": "2026-11-24T01:50:19.325565+00:00",
+    "bytes": 108906,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v97/data?format=json",
+    "path": "data/vintages/completion/services/v97.json",
+    "sha256": "4875c50ced49474ee36e7cb11b7837b70c4575d406fab596a9023f1fca8b0e48",
+    "retrieved_at": "2026-11-24T01:50:20.436287+00:00",
+    "bytes": 109221,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/previous/v99/data?format=json",
+    "path": "data/vintages/completion/services/v99.json",
+    "sha256": "66840cb730a18a60e6dbd7a84bbedaca3c44b66309ffbe4912ed9da7c42d267f",
+    "retrieved_at": "2026-11-24T01:50:21.553426+00:00",
+    "bytes": 110153,
+    "series": "services",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v1/data?format=json",
+    "path": "data/vintages/completion/unemployment/v1.json",
+    "sha256": "c5b9f0b8ae2aa6d43aad1afd9be758cbfe854330886c1f6ad74945bcbb34a8d8",
+    "retrieved_at": "2026-11-24T01:52:30.320150+00:00",
+    "bytes": 119704,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v101/data?format=json",
+    "path": "data/vintages/completion/unemployment/v101.json",
+    "sha256": "4bbc2d85feea90d8185b99e3e2af3df39d73ace36e222e5468523d07589c8d34",
+    "retrieved_at": "2026-11-24T01:53:47.939477+00:00",
+    "bytes": 163429,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v102/data?format=json",
+    "path": "data/vintages/completion/unemployment/v102.json",
+    "sha256": "a76e0f4c5455933299ea6dec8943d71f683ec2b2774ee49c4df8059fea385888",
+    "retrieved_at": "2026-11-24T01:53:49.094849+00:00",
+    "bytes": 163770,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v104/data?format=json",
+    "path": "data/vintages/completion/unemployment/v104.json",
+    "sha256": "5bf19261b6f146477a9db8f93923cca635de3b94c061e93e3443085cad0e1d72",
+    "retrieved_at": "2026-11-24T01:53:50.310684+00:00",
+    "bytes": 164599,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v105/data?format=json",
+    "path": "data/vintages/completion/unemployment/v105.json",
+    "sha256": "7796d04f9c07c843611fb8dbc669e2b9b47ccbaba837cea3d2f5f81d045530a8",
+    "retrieved_at": "2026-11-24T01:53:51.461730+00:00",
+    "bytes": 164938,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v107/data?format=json",
+    "path": "data/vintages/completion/unemployment/v107.json",
+    "sha256": "ad87240e6e4f2eba55d841090de58b0b653a8c3049943c2091397250ebab43f8",
+    "retrieved_at": "2026-11-24T01:53:52.616557+00:00",
+    "bytes": 165773,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v108/data?format=json",
+    "path": "data/vintages/completion/unemployment/v108.json",
+    "sha256": "c059bb6792db7914a2c7fd5e5e8190bc9e79438b5f5c8000f45eac71801a3d3c",
+    "retrieved_at": "2026-11-24T01:53:53.777087+00:00",
+    "bytes": 166115,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v11/data?format=json",
+    "path": "data/vintages/completion/unemployment/v11.json",
+    "sha256": "f57fbf45de4d5c206a51fc153756a49d9d363c88e916d5ed3d3ad78e1c302294",
+    "retrieved_at": "2026-11-24T01:52:38.122220+00:00",
+    "bytes": 126959,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v110/data?format=json",
+    "path": "data/vintages/completion/unemployment/v110.json",
+    "sha256": "b2aac304a0b2d7c0708599e003731e6770e9a14130107eca37e2698eeecece7c",
+    "retrieved_at": "2026-11-24T01:53:54.922519+00:00",
+    "bytes": 167090,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v111/data?format=json",
+    "path": "data/vintages/completion/unemployment/v111.json",
+    "sha256": "c80e33517d088476022360d005c221fa2a1de7888ea09ad46bce7c47e58aff96",
+    "retrieved_at": "2026-11-24T01:53:56.092232+00:00",
+    "bytes": 167429,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v113/data?format=json",
+    "path": "data/vintages/completion/unemployment/v113.json",
+    "sha256": "e4f4e697d8f80d9ad6beb735e350e4f7c95567ac80bc50cfd7a07f82fe4ff43c",
+    "retrieved_at": "2026-11-24T01:53:57.250856+00:00",
+    "bytes": 168264,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v114/data?format=json",
+    "path": "data/vintages/completion/unemployment/v114.json",
+    "sha256": "1aec7723c533bf8b95585e210b9025b6842984ba62e746afd4549b2bd8671b3d",
+    "retrieved_at": "2026-11-24T01:53:58.416930+00:00",
+    "bytes": 168605,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v116/data?format=json",
+    "path": "data/vintages/completion/unemployment/v116.json",
+    "sha256": "453cae8b38dc53d5065b2e31e1982d474c7174400a02bb98825646bcbf95e01f",
+    "retrieved_at": "2026-11-24T01:53:59.584643+00:00",
+    "bytes": 169434,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v117/data?format=json",
+    "path": "data/vintages/completion/unemployment/v117.json",
+    "sha256": "fb22bc3b43b577e42eafb3cc2231c2d6fc7407ebdeae5f9234a969556798c4d8",
+    "retrieved_at": "2026-11-24T01:54:00.795162+00:00",
+    "bytes": 169773,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v119/data?format=json",
+    "path": "data/vintages/completion/unemployment/v119.json",
+    "sha256": "7a908374e35e6163916c756484dc5b9125951a31fb21e2c8a7db7ed1a71b8d61",
+    "retrieved_at": "2026-11-24T01:54:02.023792+00:00",
+    "bytes": 170608,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v12/data?format=json",
+    "path": "data/vintages/completion/unemployment/v12.json",
+    "sha256": "0c961c72cba875e783682da398ba59fb1f47f88ad61a136e62083a2a77891678",
+    "retrieved_at": "2026-11-24T01:52:39.271048+00:00",
+    "bytes": 126887,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v120/data?format=json",
+    "path": "data/vintages/completion/unemployment/v120.json",
+    "sha256": "3e29b986752ae72912e68bc6317c82270a22f7ee12432d865945de4840086aac",
+    "retrieved_at": "2026-11-24T01:54:03.173356+00:00",
+    "bytes": 170950,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v122/data?format=json",
+    "path": "data/vintages/completion/unemployment/v122.json",
+    "sha256": "17264cecab7745055c4ccc63c881e5ede0bbac4582c31ccb8b5313886a9e0ea0",
+    "retrieved_at": "2026-11-24T01:54:04.322957+00:00",
+    "bytes": 171929,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v123/data?format=json",
+    "path": "data/vintages/completion/unemployment/v123.json",
+    "sha256": "bbdd05ad5384fa3372da9601fb1e2799fce0664c3faaada9cc49a4ddc432c62e",
+    "retrieved_at": "2026-11-24T01:54:05.461762+00:00",
+    "bytes": 172268,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v125/data?format=json",
+    "path": "data/vintages/completion/unemployment/v125.json",
+    "sha256": "a272475dd316334f123fc5b83d80ba6e526c97313d1e5acbd416176ffea4b1ae",
+    "retrieved_at": "2026-11-24T15:55:45.961097+00:00",
+    "bytes": 173103,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v126/data?format=json",
+    "path": "data/vintages/completion/unemployment/v126.json",
+    "sha256": "e792e509605b144072c031a68840d0257479b31c493eda0f2f0176fc0facc42b",
+    "retrieved_at": "2026-11-24T15:55:47.109118+00:00",
+    "bytes": 173445,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v128/data?format=json",
+    "path": "data/vintages/completion/unemployment/v128.json",
+    "sha256": "b9b457f09d3826c1abe79a3468de2da023ff1555da4c62a4a72397a5a2dadf8c",
+    "retrieved_at": "2026-11-24T15:55:48.229636+00:00",
+    "bytes": 174273,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v129/data?format=json",
+    "path": "data/vintages/completion/unemployment/v129.json",
+    "sha256": "f226a044963c7dea1c0137de85a0abbbfc8e66afc7f9102f9eb13f8d854877ae",
+    "retrieved_at": "2026-11-24T15:55:49.356668+00:00",
+    "bytes": 174612,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v14/data?format=json",
+    "path": "data/vintages/completion/unemployment/v14.json",
+    "sha256": "69722cd62c376fec39dd9e8e7bd5aa97088f960387b47ed4e74abc387523635a",
+    "retrieved_at": "2026-11-24T01:52:40.479226+00:00",
+    "bytes": 127718,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v15/data?format=json",
+    "path": "data/vintages/completion/unemployment/v15.json",
+    "sha256": "30d958cc0176668eda50f935e3197ea6eef7bf0ea5316f0db0d6eb19e0a6789d",
+    "retrieved_at": "2026-11-24T01:52:41.640656+00:00",
+    "bytes": 128058,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v17/data?format=json",
+    "path": "data/vintages/completion/unemployment/v17.json",
+    "sha256": "c6d0376d2c0f2871a5aa964a6018d109a06ecc7d503b602c68dca31745d6d5a5",
+    "retrieved_at": "2026-11-24T01:52:43.265657+00:00",
+    "bytes": 129073,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v18/data?format=json",
+    "path": "data/vintages/completion/unemployment/v18.json",
+    "sha256": "74ccf62c2806fae54ec688f0c5f25a7dc3a44b7673a70b602015c9a86cf4bd16",
+    "retrieved_at": "2026-11-24T01:52:44.451356+00:00",
+    "bytes": 129410,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v20/data?format=json",
+    "path": "data/vintages/completion/unemployment/v20.json",
+    "sha256": "c3fb5dd7b20b93f3b397966d17cbe3711b172ed5851c4f93fe4dbfc96f829300",
+    "retrieved_at": "2026-11-24T01:52:45.637172+00:00",
+    "bytes": 130241,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v21/data?format=json",
+    "path": "data/vintages/completion/unemployment/v21.json",
+    "sha256": "b76aca65653864051f951cb8f8d84cb653dee5d4680428f3a65cf7b22b07a494",
+    "retrieved_at": "2026-11-24T01:52:46.766906+00:00",
+    "bytes": 130580,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v23/data?format=json",
+    "path": "data/vintages/completion/unemployment/v23.json",
+    "sha256": "d76730a29dbe7fb6559d44d8eda88dd19a2f36568e8bb112fff5c0b1623df6ac",
+    "retrieved_at": "2026-11-24T01:52:47.893302+00:00",
+    "bytes": 131405,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v24/data?format=json",
+    "path": "data/vintages/completion/unemployment/v24.json",
+    "sha256": "e2305f30425f92436e885f0d45418dbd3d1e59f9303370041752650e416e5746",
+    "retrieved_at": "2026-11-24T01:52:49.040098+00:00",
+    "bytes": 131742,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v26/data?format=json",
+    "path": "data/vintages/completion/unemployment/v26.json",
+    "sha256": "5d3599e1b649db69523b117d6a042c1be2a60e1ceb21ee8c72bb9e864cc5cf94",
+    "retrieved_at": "2026-11-24T01:52:50.165823+00:00",
+    "bytes": 132573,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v27/data?format=json",
+    "path": "data/vintages/completion/unemployment/v27.json",
+    "sha256": "ca84c1d9a7186e75120a96229672add9e3ba4b4084c48e51014688aa3b007499",
+    "retrieved_at": "2026-11-24T01:52:51.547347+00:00",
+    "bytes": 132913,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v29/data?format=json",
+    "path": "data/vintages/completion/unemployment/v29.json",
+    "sha256": "4ceafd19d8bf5ad440b942a3cd00599977444ee9b10d6e743f78db461c15a929",
+    "retrieved_at": "2026-11-24T01:52:52.788898+00:00",
+    "bytes": 133888,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v3/data?format=json",
+    "path": "data/vintages/completion/unemployment/v3.json",
+    "sha256": "52fda71cd9c5df2d9d2341d19203076a2e7a25d6a6aafe9dae2e7ff7715ade56",
+    "retrieved_at": "2026-11-24T01:52:31.532837+00:00",
+    "bytes": 122845,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v30/data?format=json",
+    "path": "data/vintages/completion/unemployment/v30.json",
+    "sha256": "95c53caad3f667b7ac4c8f2ed41a164aa4812f58a4293e41f1645356838279b5",
+    "retrieved_at": "2026-11-24T01:52:53.914536+00:00",
+    "bytes": 134225,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v32/data?format=json",
+    "path": "data/vintages/completion/unemployment/v32.json",
+    "sha256": "fddeaaa7baadcac504c5239853aa658908c385f36f66a4179d0a19423710aba7",
+    "retrieved_at": "2026-11-24T01:52:55.276830+00:00",
+    "bytes": 135056,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v33/data?format=json",
+    "path": "data/vintages/completion/unemployment/v33.json",
+    "sha256": "551e33975e79bab7faff7e59f088f69f192ca8889dead5cb6af6c97bdcd99b01",
+    "retrieved_at": "2026-11-24T01:52:56.856617+00:00",
+    "bytes": 135395,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v35/data?format=json",
+    "path": "data/vintages/completion/unemployment/v35.json",
+    "sha256": "688fddca61c27b73b37f3a218c0a1b0e58e912a4a44e87db64bf26a85bfa10a7",
+    "retrieved_at": "2026-11-24T01:52:58.686804+00:00",
+    "bytes": 136216,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v36/data?format=json",
+    "path": "data/vintages/completion/unemployment/v36.json",
+    "sha256": "d1965ead5de87eed551200bfa2738f38b67ced6c43276df8bac5ea5f4a1481b8",
+    "retrieved_at": "2026-11-24T01:53:00.210518+00:00",
+    "bytes": 136553,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v38/data?format=json",
+    "path": "data/vintages/completion/unemployment/v38.json",
+    "sha256": "a7120dfb362566c28332e222c807ee586be547915b5a1b2fd87f675c0561e0a2",
+    "retrieved_at": "2026-11-24T01:53:01.387264+00:00",
+    "bytes": 137384,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v39/data?format=json",
+    "path": "data/vintages/completion/unemployment/v39.json",
+    "sha256": "b9d3fc7e9bbb23b6c59c11ac98d1d7efded278476c991deb9f6aab067ea3ec99",
+    "retrieved_at": "2026-11-24T01:53:02.566347+00:00",
+    "bytes": 137724,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v41/data?format=json",
+    "path": "data/vintages/completion/unemployment/v41.json",
+    "sha256": "c91d72efb42db99926daef16bc826df7d4be7e3584508b304ca150c6fdfa1df1",
+    "retrieved_at": "2026-11-24T01:53:03.756042+00:00",
+    "bytes": 138699,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v42/data?format=json",
+    "path": "data/vintages/completion/unemployment/v42.json",
+    "sha256": "260c054034c04563c262cc88e5b3f8c294769a1682e56af19669f9172c462b8a",
+    "retrieved_at": "2026-11-24T01:53:04.940745+00:00",
+    "bytes": 139036,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v44/data?format=json",
+    "path": "data/vintages/completion/unemployment/v44.json",
+    "sha256": "f5c8b8cea5979af965d8a07c45d4eced205589445a19dc8ada75f1f2521a9ab1",
+    "retrieved_at": "2026-11-24T01:53:06.138245+00:00",
+    "bytes": 139867,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v45/data?format=json",
+    "path": "data/vintages/completion/unemployment/v45.json",
+    "sha256": "e13b52e041fb954f953c84988e0c7c47d6e2e8cd767fb79d4aa83ae8abb2566c",
+    "retrieved_at": "2026-11-24T01:53:07.293760+00:00",
+    "bytes": 140205,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v47/data?format=json",
+    "path": "data/vintages/completion/unemployment/v47.json",
+    "sha256": "017c421a07f219755cfcb7cb0dd77eb57d87af86b1693b1e704e1b8d07f2380a",
+    "retrieved_at": "2026-11-24T01:53:08.456023+00:00",
+    "bytes": 141030,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v48/data?format=json",
+    "path": "data/vintages/completion/unemployment/v48.json",
+    "sha256": "739ae34143cf91845827375c02b75f107dcf895ef670f176c62188ac859228b5",
+    "retrieved_at": "2026-11-24T01:53:09.597102+00:00",
+    "bytes": 141367,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v5/data?format=json",
+    "path": "data/vintages/completion/unemployment/v5.json",
+    "sha256": "2ef248eea9e1acf4ddaf7963e3f599f5c6e7e83b1053a9c71024fbcb8ed1d8a6",
+    "retrieved_at": "2026-11-24T01:52:32.840487+00:00",
+    "bytes": 123819,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v50/data?format=json",
+    "path": "data/vintages/completion/unemployment/v50.json",
+    "sha256": "fc96a7af09d4fd9c2b9525f83c16596111b138fe995cb5669656f75d18337314",
+    "retrieved_at": "2026-11-24T01:53:10.723798+00:00",
+    "bytes": 142198,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v51/data?format=json",
+    "path": "data/vintages/completion/unemployment/v51.json",
+    "sha256": "ad36455928d4551f13200f263e3a29e4470e1afc8629b7c58799b60148d18371",
+    "retrieved_at": "2026-11-24T01:53:11.904280+00:00",
+    "bytes": 142538,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v53/data?format=json",
+    "path": "data/vintages/completion/unemployment/v53.json",
+    "sha256": "62d4a853c025129bd02c6cc84e52d8e5087bfd5124f9ce8caa90588ab582fea8",
+    "retrieved_at": "2026-11-24T01:53:13.103122+00:00",
+    "bytes": 143513,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v56/data?format=json",
+    "path": "data/vintages/completion/unemployment/v56.json",
+    "sha256": "c540603e609fc9a19145817f5f7d80290be80ebacc37a6e165744287c9755064",
+    "retrieved_at": "2026-11-24T01:53:14.233616+00:00",
+    "bytes": 144681,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v59/data?format=json",
+    "path": "data/vintages/completion/unemployment/v59.json",
+    "sha256": "bed6425c2ddfd242a511fbadddecb709878ea7555db60f8b80b7053263a5c20d",
+    "retrieved_at": "2026-11-24T01:53:15.458434+00:00",
+    "bytes": 145845,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v6/data?format=json",
+    "path": "data/vintages/completion/unemployment/v6.json",
+    "sha256": "90fb01c20bf3800b5305e2b90301fd2a5f1a57ceafedf567c4a516b45c5f9b46",
+    "retrieved_at": "2026-11-24T01:52:34.005959+00:00",
+    "bytes": 124156,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v63/data?format=json",
+    "path": "data/vintages/completion/unemployment/v63.json",
+    "sha256": "b72294a2cdcc885b030653c55edff7c05f0de1a0365760fcfcdda7e5abc12a42",
+    "retrieved_at": "2026-11-24T01:53:16.606388+00:00",
+    "bytes": 147188,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v64/data?format=json",
+    "path": "data/vintages/completion/unemployment/v64.json",
+    "sha256": "72e79498a6324e6e24e9d28cd6376ce48c295428a5d50dbc1a8ac089c1c49272",
+    "retrieved_at": "2026-11-24T01:53:17.977357+00:00",
+    "bytes": 147528,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v65/data?format=json",
+    "path": "data/vintages/completion/unemployment/v65.json",
+    "sha256": "9c01614446bed6adb8d6034baf0fdb8e9756e6baed9c9859989a791b71536fcb",
+    "retrieved_at": "2026-11-24T01:53:19.147303+00:00",
+    "bytes": 148163,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v67/data?format=json",
+    "path": "data/vintages/completion/unemployment/v67.json",
+    "sha256": "ca782d3aa9747b28d96a3a39b94ff386945fd7dc446aa889a3ef6a3fc4a0df00",
+    "retrieved_at": "2026-11-24T01:53:20.378097+00:00",
+    "bytes": 148840,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v69/data?format=json",
+    "path": "data/vintages/completion/unemployment/v69.json",
+    "sha256": "e0387b4a8a0f6cfcd3c71e38bc051e3ed093454d44468a4d18fc9195bbd80a18",
+    "retrieved_at": "2026-11-24T01:53:21.610840+00:00",
+    "bytes": 149671,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v70/data?format=json",
+    "path": "data/vintages/completion/unemployment/v70.json",
+    "sha256": "290df6dd3dd99f2154140bc973489c8fecdb26769aeb2ff9b14854186de7dff7",
+    "retrieved_at": "2026-11-24T01:53:22.829383+00:00",
+    "bytes": 150010,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v72/data?format=json",
+    "path": "data/vintages/completion/unemployment/v72.json",
+    "sha256": "0e06cb83667055acbeb83dedde25ca71fa5d991e6992bad6b0ede104dfeb7366",
+    "retrieved_at": "2026-11-24T01:53:23.962820+00:00",
+    "bytes": 150835,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v73/data?format=json",
+    "path": "data/vintages/completion/unemployment/v73.json",
+    "sha256": "96dc145ce7cfd3773f4e8cc329780fa554b8ecc81f9a3705a066b4aa3d0bccb5",
+    "retrieved_at": "2026-11-24T01:53:25.266754+00:00",
+    "bytes": 151172,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v75/data?format=json",
+    "path": "data/vintages/completion/unemployment/v75.json",
+    "sha256": "3876b9270dd6c094bc641a338eb8c3b6622aea52f8fdcec560b868c9b2c056b9",
+    "retrieved_at": "2026-11-24T01:53:26.466076+00:00",
+    "bytes": 152000,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v76/data?format=json",
+    "path": "data/vintages/completion/unemployment/v76.json",
+    "sha256": "adb96b526277e1f7658ce19bbb1825eeb79a7db9c3de018c2df73f255efebbe3",
+    "retrieved_at": "2026-11-24T01:53:27.627807+00:00",
+    "bytes": 152340,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v78/data?format=json",
+    "path": "data/vintages/completion/unemployment/v78.json",
+    "sha256": "a0feeb1707a25330e03ca8ab53c885313e916b879cac90d49890ad6c4bc0817b",
+    "retrieved_at": "2026-11-24T01:53:28.839381+00:00",
+    "bytes": 153318,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v79/data?format=json",
+    "path": "data/vintages/completion/unemployment/v79.json",
+    "sha256": "04eafd1fb28f79196a9698d06ab08640e88a78e51824c304899629283d8c1e68",
+    "retrieved_at": "2026-11-24T01:53:29.993492+00:00",
+    "bytes": 153655,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v8/data?format=json",
+    "path": "data/vintages/completion/unemployment/v8.json",
+    "sha256": "f0060a12dfe4843cbd3e3a4733aaf9fff49e561fa1b39e070184892f4e9e8510",
+    "retrieved_at": "2026-11-24T01:52:35.222169+00:00",
+    "bytes": 125351,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v81/data?format=json",
+    "path": "data/vintages/completion/unemployment/v81.json",
+    "sha256": "a17724602f55d81620f031a0dadae62a4fe4133319d25c14a9832b86ca7bd1e4",
+    "retrieved_at": "2026-11-24T01:53:31.301479+00:00",
+    "bytes": 154486,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v82/data?format=json",
+    "path": "data/vintages/completion/unemployment/v82.json",
+    "sha256": "2286b2723f98861f6fb816116ba4df82a06f58cc668ce6600bde4962d259faac",
+    "retrieved_at": "2026-11-24T01:53:32.660768+00:00",
+    "bytes": 154825,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v84/data?format=json",
+    "path": "data/vintages/completion/unemployment/v84.json",
+    "sha256": "eba9f13a3e706d5c59208e9faad3ce197410be76d3ae0c527666919aefedb52c",
+    "retrieved_at": "2026-11-24T01:53:33.890678+00:00",
+    "bytes": 155650,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v85/data?format=json",
+    "path": "data/vintages/completion/unemployment/v85.json",
+    "sha256": "8b78616000f9d161bf878d4c12881d6c9ba82ec5d938ff5e9c4c46bfde165017",
+    "retrieved_at": "2026-11-24T01:53:35.106240+00:00",
+    "bytes": 155987,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v87/data?format=json",
+    "path": "data/vintages/completion/unemployment/v87.json",
+    "sha256": "b6519620025096cd4c0398ec0e00dbc681c735d0ab2a3241c9eaee229dd63665",
+    "retrieved_at": "2026-11-24T01:53:36.362379+00:00",
+    "bytes": 156818,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v88/data?format=json",
+    "path": "data/vintages/completion/unemployment/v88.json",
+    "sha256": "14d889c9b822443313f19c4f1c19097e1e0989e73bde39db7588f12349ef0cd3",
+    "retrieved_at": "2026-11-24T01:53:37.570547+00:00",
+    "bytes": 157158,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v9/data?format=json",
+    "path": "data/vintages/completion/unemployment/v9.json",
+    "sha256": "48dbfa7cb96c3c550b4afe93cd576c2097e3ca3c952ce759dcc88549af8d94aa",
+    "retrieved_at": "2026-11-24T01:52:36.420491+00:00",
+    "bytes": 126509,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v90/data?format=json",
+    "path": "data/vintages/completion/unemployment/v90.json",
+    "sha256": "994658aa81b60a9854ab5d6a92b8805db1280915e8ea2ea37f0fd01b879b2650",
+    "retrieved_at": "2026-11-24T01:53:38.762954+00:00",
+    "bytes": 158133,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v91/data?format=json",
+    "path": "data/vintages/completion/unemployment/v91.json",
+    "sha256": "771005abe66837a5c256858c84e48386351cc28e8a08d343b1812673eeb32e36",
+    "retrieved_at": "2026-11-24T01:53:39.916144+00:00",
+    "bytes": 158470,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v93/data?format=json",
+    "path": "data/vintages/completion/unemployment/v93.json",
+    "sha256": "8aeed655fb2c17c6fd4db40092fa1e2b93db33a48f423998daaa6cd0e595cf3e",
+    "retrieved_at": "2026-11-24T01:53:41.088869+00:00",
+    "bytes": 159301,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v94/data?format=json",
+    "path": "data/vintages/completion/unemployment/v94.json",
+    "sha256": "4751fa1fdb766f310e9656d9fc59fec57a0b2a30aa3ff94937af9591a7d2c3f4",
+    "retrieved_at": "2026-11-24T01:53:42.348057+00:00",
+    "bytes": 159640,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v96/data?format=json",
+    "path": "data/vintages/completion/unemployment/v96.json",
+    "sha256": "1e95bf0850d60fe6a0bc57254a3b205c4fa7f5c64606b40be7f43aa9eb02e2c8",
+    "retrieved_at": "2026-11-24T01:53:44.471815+00:00",
+    "bytes": 160466,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v98/data?format=json",
+    "path": "data/vintages/completion/unemployment/v98.json",
+    "sha256": "c1429c059102be40650c491816d30eb0a5719795bab8bb8f25bd06f59f8dc157",
+    "retrieved_at": "2026-11-24T01:53:45.624043+00:00",
+    "bytes": 162258,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  },
+  {
+    "url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/previous/v99/data?format=json",
+    "path": "data/vintages/completion/unemployment/v99.json",
+    "sha256": "e7f8bf015b2ec8109cd87a700d5cdd1cfd2d724ba09101c8d4265a8063d5b38f",
+    "retrieved_at": "2026-11-24T01:53:46.788899+00:00",
+    "bytes": 162595,
+    "series": "unemployment",
+    "kind": "ons_snapshot"
+  }
+]

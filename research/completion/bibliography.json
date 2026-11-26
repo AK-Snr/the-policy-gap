@@ -1,0 +1,366 @@
+[
+  {
+    "topic": "Taylor rule",
+    "doi": "10.1016/0167-2231(93)90009-l",
+    "title": "Discretion versus policy rules in practice",
+    "authors": [
+      "John B. Taylor"
+    ],
+    "published": [
+      [
+        1993,
+        12
+      ]
+    ],
+    "journal": [
+      "Carnegie-Rochester Conference Series on Public Policy"
+    ],
+    "volume": "39",
+    "issue": null,
+    "page": "195-214",
+    "url": "https://doi.org/10.1016/0167-2231(93)90009-l",
+    "metadata_source": "https://api.crossref.org/works/10.1016%2F0167-2231%2893%2990009-L",
+    "abstract_available": false
+  },
+  {
+    "topic": "Forecast accuracy",
+    "doi": "10.1080/07350015.1995.10524599",
+    "title": "Comparing Predictive Accuracy",
+    "authors": [
+      "Francis X. Diebold",
+      "Roberto S. Mariano"
+    ],
+    "published": [
+      [
+        1995,
+        7
+      ]
+    ],
+    "journal": [
+      "Journal of Business &amp; Economic Statistics"
+    ],
+    "volume": "13",
+    "issue": "3",
+    "page": "253-263",
+    "url": "https://doi.org/10.1080/07350015.1995.10524599",
+    "metadata_source": "https://api.crossref.org/works/10.1080%2F07350015.1995.10524599",
+    "abstract_available": false
+  },
+  {
+    "topic": "Information shocks",
+    "doi": "10.1257/mac.20180090",
+    "title": "Deconstructing Monetary Policy Surprises\u2014 The Role of Information Shocks",
+    "authors": [
+      "Marek Jaroci\u0144ski",
+      "Peter Karadi"
+    ],
+    "published": [
+      [
+        2020,
+        4,
+        1
+      ]
+    ],
+    "journal": [
+      "American Economic Journal: Macroeconomics"
+    ],
+    "volume": "12",
+    "issue": "2",
+    "page": "1-43",
+    "url": "https://doi.org/10.1257/mac.20180090",
+    "metadata_source": "https://api.crossref.org/works/10.1257%2Fmac.20180090",
+    "abstract_available": true
+  },
+  {
+    "topic": "VAR identification",
+    "doi": "10.2307/1912017",
+    "title": "Macroeconomics and Reality",
+    "authors": [
+      "Christopher A. Sims"
+    ],
+    "published": [
+      [
+        1980,
+        1
+      ]
+    ],
+    "journal": [
+      "Econometrica"
+    ],
+    "volume": "48",
+    "issue": "1",
+    "page": "1",
+    "url": "https://doi.org/10.2307/1912017",
+    "metadata_source": "https://api.crossref.org/works/10.2307%2F1912017",
+    "abstract_available": false
+  },
+  {
+    "topic": "Regime switching",
+    "doi": "10.2307/1912559",
+    "title": "A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle",
+    "authors": [
+      "James D. Hamilton"
+    ],
+    "published": [
+      [
+        1989,
+        3
+      ]
+    ],
+    "journal": [
+      "Econometrica"
+    ],
+    "volume": "57",
+    "issue": "2",
+    "page": "357",
+    "url": "https://doi.org/10.2307/1912559",
+    "metadata_source": "https://api.crossref.org/works/10.2307%2F1912559",
+    "abstract_available": false
+  },
+  {
+    "topic": "Local projections",
+    "doi": "10.1257/0002828053828518",
+    "title": "Estimation and Inference of Impulse Responses by Local Projections",
+    "authors": [
+      "\u00d2scar Jord\u00e0"
+    ],
+    "published": [
+      [
+        2005,
+        2,
+        1
+      ]
+    ],
+    "journal": [
+      "American Economic Review"
+    ],
+    "volume": "95",
+    "issue": "1",
+    "page": "161-182",
+    "url": "https://doi.org/10.1257/0002828053828518",
+    "metadata_source": "https://api.crossref.org/works/10.1257%2F0002828053828518",
+    "abstract_available": true
+  },
+  {
+    "topic": "Yield curve factors",
+    "doi": "10.1086/296409",
+    "title": "Parsimonious Modeling of Yield Curves",
+    "authors": [
+      "Charles R. Nelson",
+      "Andrew F. Siegel"
+    ],
+    "published": [
+      [
+        1987,
+        1
+      ]
+    ],
+    "journal": [
+      "The Journal of Business"
+    ],
+    "volume": "60",
+    "issue": "4",
+    "page": "473",
+    "url": "https://doi.org/10.1086/296409",
+    "metadata_source": "https://api.crossref.org/works/10.1086%2F296409",
+    "abstract_available": false
+  },
+  {
+    "topic": "Dynamic yield forecasts",
+    "doi": "10.1016/j.jeconom.2005.03.005",
+    "title": "Forecasting the term structure of government bond yields",
+    "authors": [
+      "Francis X. Diebold",
+      "Canlin Li"
+    ],
+    "published": [
+      [
+        2006,
+        2
+      ]
+    ],
+    "journal": [
+      "Journal of Econometrics"
+    ],
+    "volume": "130",
+    "issue": "2",
+    "page": "337-364",
+    "url": "https://doi.org/10.1016/j.jeconom.2005.03.005",
+    "metadata_source": "https://api.crossref.org/works/10.1016%2Fj.jeconom.2005.03.005",
+    "abstract_available": false
+  },
+  {
+    "topic": "Weak instruments",
+    "doi": "10.2307/2171753",
+    "title": "Instrumental Variables Regression with Weak Instruments",
+    "authors": [
+      "Douglas Staiger",
+      "James H. Stock"
+    ],
+    "published": [
+      [
+        1997,
+        5
+      ]
+    ],
+    "journal": [
+      "Econometrica"
+    ],
+    "volume": "65",
+    "issue": "3",
+    "page": "557",
+    "url": "https://doi.org/10.2307/2171753",
+    "metadata_source": "https://api.crossref.org/works/10.2307%2F2171753",
+    "abstract_available": false
+  },
+  {
+    "topic": "Anderson Rubin",
+    "doi": "10.1214/aoms/1177730090",
+    "title": "Estimation of the Parameters of a Single Equation in a Complete System of Stochastic Equations",
+    "authors": [
+      "T. W. Anderson",
+      "Herman Rubin"
+    ],
+    "published": [
+      [
+        1949,
+        3
+      ]
+    ],
+    "journal": [
+      "The Annals of Mathematical Statistics"
+    ],
+    "volume": "20",
+    "issue": "1",
+    "page": "46-63",
+    "url": "https://doi.org/10.1214/aoms/1177730090",
+    "metadata_source": "https://api.crossref.org/works/10.1214%2Faoms%2F1177730090",
+    "abstract_available": false
+  },
+  {
+    "topic": "HAC inference",
+    "doi": "10.2307/1913610",
+    "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+    "authors": [
+      "Whitney K. Newey",
+      "Kenneth D. West"
+    ],
+    "published": [
+      [
+        1987,
+        5
+      ]
+    ],
+    "journal": [
+      "Econometrica"
+    ],
+    "volume": "55",
+    "issue": "3",
+    "page": "703",
+    "url": "https://doi.org/10.2307/1913610",
+    "metadata_source": "https://api.crossref.org/works/10.2307%2F1913610",
+    "abstract_available": false
+  },
+  {
+    "topic": "Nowcasting",
+    "doi": "10.1016/j.jmoneco.2008.05.010",
+    "title": "Nowcasting: The real-time informational content of macroeconomic data",
+    "authors": [
+      "Domenico Giannone",
+      "Lucrezia Reichlin",
+      "David Small"
+    ],
+    "published": [
+      [
+        2008,
+        5
+      ]
+    ],
+    "journal": [
+      "Journal of Monetary Economics"
+    ],
+    "volume": "55",
+    "issue": "4",
+    "page": "665-676",
+    "url": "https://doi.org/10.1016/j.jmoneco.2008.05.010",
+    "metadata_source": "https://api.crossref.org/works/10.1016%2Fj.jmoneco.2008.05.010",
+    "abstract_available": false
+  },
+  {
+    "topic": "Carry",
+    "doi": "10.1016/j.jfineco.2017.11.002",
+    "title": "Carry",
+    "authors": [
+      "Ralph S.J. Koijen",
+      "Tobias J. Moskowitz",
+      "Lasse Heje Pedersen",
+      "Evert B. Vrugt"
+    ],
+    "published": [
+      [
+        2018,
+        2
+      ]
+    ],
+    "journal": [
+      "Journal of Financial Economics"
+    ],
+    "volume": "127",
+    "issue": "2",
+    "page": "197-225",
+    "url": "https://doi.org/10.1016/j.jfineco.2017.11.002",
+    "metadata_source": "https://api.crossref.org/works/10.1016%2Fj.jfineco.2017.11.002",
+    "abstract_available": false
+  },
+  {
+    "topic": "Term premia",
+    "doi": "10.1016/j.jfineco.2013.04.009",
+    "title": "Pricing the term structure with linear regressions",
+    "authors": [
+      "Tobias Adrian",
+      "Richard K. Crump",
+      "Emanuel Moench"
+    ],
+    "published": [
+      [
+        2013,
+        10
+      ]
+    ],
+    "journal": [
+      "Journal of Financial Economics"
+    ],
+    "volume": "110",
+    "issue": "1",
+    "page": "110-138",
+    "url": "https://doi.org/10.1016/j.jfineco.2013.04.009",
+    "metadata_source": "https://api.crossref.org/works/10.1016%2Fj.jfineco.2013.04.009",
+    "abstract_available": false
+  },
+  {
+    "topic": "Backtest overfitting",
+    "doi": "10.21314/jcf.2016.322",
+    "title": "The probability of backtest overfitting",
+    "authors": [
+      "David Bailey",
+      "Jonathan Borwein",
+      "Marcos L\u00f3pez de Prado",
+      "Qiji Jim Zhu"
+    ],
+    "published": [
+      [
+        2016,
+        9
+      ]
+    ],
+    "journal": [
+      "The Journal of Computational Finance"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "url": "https://doi.org/10.21314/jcf.2016.322",
+    "metadata_source": "https://api.crossref.org/works/10.21314%2FJCF.2016.322",
+    "abstract_available": false
+  }
+]

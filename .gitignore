@@ -7,3 +7,5 @@ data/raw/
 data/vintages/
 .env
 data/metadata/*.parquet
+data/processed/
+.DS_Store

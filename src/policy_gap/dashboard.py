@@ -16,13 +16,13 @@ st.markdown(
 html,body,[data-testid="stAppViewContainer"],.stApp {background:#d4d0c8;color:#202831;font-family:Tahoma,Arial,sans-serif;}
 [data-testid="stHeader"] {background:#d4d0c8;height:2.6rem;border-bottom:1px solid #92979d;}
 [data-testid="stMainBlockContainer"] {padding:3.4rem 1.5rem 1.5rem;max-width:1600px;}
-[data-testid="stSidebar"] {background:#e3e1db;min-width:218px;max-width:218px;border-right:1px solid #8c939a;}
+[data-testid="stSidebar"] {background:#e3e1db;border-right:1px solid #8c939a;}
 [data-testid="stSidebarContent"] {padding-top:1rem;}
 h1,h2,h3,h4,p,div,label,input,button {font-family:Tahoma,Arial,sans-serif;}
 h2 {font-size:1.12rem!important;font-weight:700;border-bottom:1px solid #9da4ac;padding-bottom:.4rem!important;}
 h3 {font-size:.98rem!important;}
 p,[data-testid="stMarkdownContainer"] {font-size:13px;line-height:1.5;}
-.desk-title {background:linear-gradient(90deg,#29455f,#647e95);border:1px solid #233f58;color:white;padding:10px 13px;display:flex;align-items:baseline;justify-content:space-between;gap:18px;}
+.desk-title {background:linear-gradient(90deg,#29455f,#526f88);border:1px solid #233f58;color:white;padding:10px 13px;display:flex;align-items:baseline;justify-content:space-between;gap:18px;}
 .desk-title strong {font-size:21px;letter-spacing:.2px;}.desk-title span {font-size:12px;}
 .statusbar {padding:6px 9px;background:#ebeae6;border:1px solid #a4a5a0;border-top:0;font-size:11px;color:#343c45;}
 .section-note {border-left:3px solid #8e7739;background:#f1eee4;padding:8px 10px;font-size:12px;line-height:1.5;margin:8px 0 16px;}
@@ -41,7 +41,7 @@ button {border-radius:0!important;}button:focus-visible,input:focus-visible,[rol
     unsafe_allow_html=True,
 )
 st.markdown(
-    '<div class="desk-title"><strong>The Policy Gap</strong><span>Monetary policy &amp; fixed income research</span></div>',
+    '<div class="desk-title" role="heading" aria-level="1"><strong>The Policy Gap</strong><span>Monetary policy &amp; fixed income research</span></div>',
     unsafe_allow_html=True,
 )
 if not (ROOT / "outputs/summary.json").exists():
@@ -49,7 +49,7 @@ if not (ROOT / "outputs/summary.json").exists():
     st.stop()
 summary = json.loads((ROOT / "outputs/summary.json").read_text())
 st.markdown(
-    f'<div class="statusbar">Data cutoff: {summary["as_of"][:10]} &nbsp; | &nbsp; OIS: {summary["ois_date"]} &nbsp; | &nbsp; Personal research &nbsp; | &nbsp; Development study; final validation open</div>',
+    f'<div class="statusbar">Data cutoff: {summary["as_of"][:10]} &nbsp; | &nbsp; OIS: {summary["ois_date"]} &nbsp; | &nbsp; Personal research &nbsp; | &nbsp; Public-data study; evidence grades shown</div>',
     unsafe_allow_html=True,
 )
 st.sidebar.markdown("**Research workstation**")
@@ -69,7 +69,7 @@ page = st.sidebar.radio(
     ],
 )
 st.sidebar.caption(
-    "Sources: ONS and Bank of England.\n\nAnalysis uses the cutoff shown above."
+    "Sources: ONS, Bank of England and DMO.\n\nAnalysis uses the cutoff shown above."
 )
 
 
@@ -85,12 +85,12 @@ def chart(fig, height=330):
     fig.update_layout(
         template="plotly_white",
         height=height,
-        margin={"t": 18, "b": 40, "l": 48, "r": 18},
+        margin={"t": 58, "b": 40, "l": 48, "r": 18},
         font={"family": "Tahoma, Arial", "size": 12, "color": "#263440"},
         paper_bgcolor="#fafbf9",
         plot_bgcolor="#fafbf9",
         colorway=["#365d7b", "#8e5149", "#777d69", "#667e8e"],
-        legend={"orientation": "h", "y": 1.12, "title_text": ""},
+        legend={"orientation": "h", "y": 1.2, "title_text": "", "font": {"size": 11}},
         hovermode="x unified",
         xaxis={"gridcolor": "#d8dde0", "zerolinecolor": "#aeb8c0"},
         yaxis={"gridcolor": "#d8dde0", "zerolinecolor": "#aeb8c0"},
@@ -102,6 +102,11 @@ def chart(fig, height=330):
         "macro_gap": "Macro signal",
         "unconditional_curve": "Unconditional curve",
         "cash": "Cash",
+        "conditional_loss_minimiser": "Conditional loss minimum",
+        "unchanged": "Unchanged",
+        "conventional_taylor": "Taylor rule",
+        "smoothed_taylor": "Smoothed Taylor rule",
+        "forward_taylor": "Forward Taylor rule",
         "carry_roll": "Carry / roll",
         "curve_move": "Curve movement",
         "cash_financing": "Cash financing",
@@ -114,9 +119,19 @@ def chart(fig, height=330):
             trace.name = names[old]
             if trace.hovertemplate:
                 trace.hovertemplate = trace.hovertemplate.replace(old, names[old])
-    fig.update_traces(line={"width": 1.8}, selector={"type": "scatter"})
+    for trace in fig.data:
+        if trace.type == "scatter":
+            if trace.line.width == 0:
+                trace.mode = "lines"
+            else:
+                trace.line.width = 1.8
     st.plotly_chart(fig, width="stretch", theme=None, config={"displaylogo": False})
 
+
+from policy_gap.dashboard_completion import render as render_completion
+
+if render_completion(page, ROOT, chart, note):
+    st.stop()
 
 if page == "Overview":
     st.subheader("Market and policy overview")

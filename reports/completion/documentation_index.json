@@ -1,0 +1,6 @@
+{
+  "technical_documentation": "technical_documentation.md",
+  "model_cards": "model_cards.md",
+  "acceptance_matrix": "acceptance_matrix.csv",
+  "red_team_review": "red_team_review.md"
+}

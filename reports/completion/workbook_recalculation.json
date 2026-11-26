@@ -1,0 +1,12 @@
+{
+  "engine": "Bundled LibreOffice headless, isolated profile",
+  "formula_cells": {
+    "B11": 1268.69811722116,
+    "B12": 0.00126869811722116,
+    "B16": 0.970445533548508,
+    "B17": 0.05,
+    "B18": 0,
+    "B23": 3
+  },
+  "status": "PASS"
+}

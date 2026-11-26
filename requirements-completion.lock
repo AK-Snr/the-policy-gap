@@ -1,0 +1,4 @@
+-r requirements.lock
+xlrd==2.0.2
+QuantLib==1.44
+matplotlib==3.11.2

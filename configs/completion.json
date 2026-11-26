@@ -1,0 +1,92 @@
+{
+  "as_of": "2026-11-24T00:00:00Z",
+  "seed": 1729,
+  "development_end": "2023-01-01",
+  "conformal_window": 36,
+  "conformal_minimum": 24,
+  "causal_rotations": 4096,
+  "causal_horizons_quarters": 8,
+  "ar_grid_min": -20.0,
+  "ar_grid_max": 20.0,
+  "ar_grid_step": 0.05,
+  "gilt_years": [
+    2015,
+    2016,
+    2017
+  ],
+  "funding_spread_bp": 50,
+  "halfspread_bp": [
+    0.5,
+    1,
+    2,
+    5
+  ],
+  "starting_capital_gbp": 1000000,
+  "risk_per_leg_gbp_per_bp": 100,
+  "macro_series": {
+    "services": {
+      "path": "economy/inflationandpriceindices/timeseries/d7nn/mm23",
+      "frequency": "M",
+      "unit": "percent",
+      "title_contains": "Services"
+    },
+    "core": {
+      "path": "economy/inflationandpriceindices/timeseries/dko8/mm23",
+      "frequency": "M",
+      "unit": "percent",
+      "title_contains": "Excluding Energy"
+    },
+    "cpi_index": {
+      "path": "economy/inflationandpriceindices/timeseries/d7bt/mm23",
+      "frequency": "M",
+      "unit": "index_2015_100",
+      "title_contains": "CPI INDEX"
+    },
+    "gdp_level": {
+      "path": "economy/grossdomesticproductgdp/timeseries/abmi/pn2",
+      "frequency": "Q",
+      "unit": "GBP_million_CVM",
+      "title_contains": "chained volume"
+    },
+    "unemployment": {
+      "path": "employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+      "frequency": "M",
+      "unit": "percent",
+      "title_contains": "Unemployment"
+    },
+    "regular_pay": {
+      "path": "employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms",
+      "frequency": "M",
+      "unit": "percent",
+      "title_contains": "Year on Year Three Month Average Growth",
+      "title_aliases": [
+        "LMSB SA AWE regular pay WE growth yr on yr 3 months average",
+        "Average weekly earnings growth rate (regular pay)"
+      ]
+    },
+    "total_pay": {
+      "path": "employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms",
+      "frequency": "M",
+      "unit": "percent",
+      "title_contains": "Year on Year Three Month Average Growth"
+    }
+  },
+  "seasoning_reference_year": 2014,
+  "borrow_spread_bp": 50,
+  "max_gross_leverage": 2,
+  "initial_margin_fraction": 0.1,
+  "reference_sources": {
+    "dmo2014.xls": "https://www.dmo.gov.uk/media/z2wp0lap/2014-gilt-reference-prices.xls",
+    "dmo2015.xls": "https://www.dmo.gov.uk/media/3dmb2bao/2015-gilt-reference-prices.xls",
+    "dmo2016.xls": "https://www.dmo.gov.uk/media/gehhtwrk/2016-gilt-reference-prices.xls",
+    "dmo2017.xls": "https://www.dmo.gov.uk/media/sn5fj3aw/2017-gilt-reference-prices.xls",
+    "dmo_index.html": "https://www.dmo.gov.uk/data/gilt-market/historical-prices-and-yields/",
+    "gdp_realtime.xlsx": "https://www.ons.gov.uk/file?uri=/economy/grossdomesticproductgdp/datasets/realtimedatabaseforukgdpabmi/quarter3julytosept2026firstestimate/gdpinchainedvolumemeasuresrealtimedatabaseabmi.xlsx",
+    "gdp_realtime_index.html": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/datasets/realtimedatabaseforukgdpabmi",
+    "mpc_calendar.html": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+    "mpc_2026_june.html": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/june-2026",
+    "mpc_2026_july.html": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/july-2026",
+    "mpc_2026_september.html": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
+    "mpc_2026_november.html": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+  }
+}

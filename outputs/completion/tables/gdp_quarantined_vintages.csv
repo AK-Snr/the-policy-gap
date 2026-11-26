@@ -1,0 +1,5 @@
+sheet,source_vintage_label,vintage_month,reason,future_observation_count,latest_contradicting_quarter,source_labels
+1961 - 1982,Mar-62 [1963 prices],1962-03,Future observations contradict the header vintage date; entire column quarantined,27.0,1968Q4,
+1961 - 1982,Feb-772,,Unparseable source vintage month; numeric column quarantined,,,
+,,1962-09,Multiple conflicting snapshots in a month; exact within-month ordering unavailable. Entire vintage month quarantined.,,,"['Sep-62 [1958 prices]', 'Sep-62']"
+,,1998-08,Multiple conflicting snapshots in a month; exact within-month ordering unavailable. Entire vintage month quarantined.,,,"['Aug-98', 'Aug-98 [1995 prices]']"

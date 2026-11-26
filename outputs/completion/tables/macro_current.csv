@@ -1,0 +1,10 @@
+series,period,value,unit,publication_timestamp,available_at,source_url
+unemployment,2026-08,4.6,percent,2026-11-17T00:00:00+00:00,2026-11-18T00:00:00+00:00,https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/data
+total_pay,2026-09,3.6,percent,2026-11-17T00:00:00+00:00,2026-11-18T00:00:00+00:00,https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms/data
+regular_pay,2026-09,3.5,percent,2026-11-17T00:00:00+00:00,2026-11-18T00:00:00+00:00,https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kai9/lms/data
+core,2026-10,2.8,percent,2026-11-18T00:00:00+00:00,2026-11-19T00:00:00+00:00,https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/data
+cpi,2026-10,3.6,percent,2026-11-18T00:00:00+00:00,2026-11-19T00:00:00+00:00,https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data
+services,2026-10,3.7,percent,2026-11-18T00:00:00+00:00,2026-11-19T00:00:00+00:00,https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7nn/mm23/data
+cpi_index,2026-10,144.9,index_2015_100,2026-11-18T00:00:00+00:00,2026-11-19T00:00:00+00:00,https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23/data
+gdp,2026Q3,0.7,percent,2026-11-12T00:00:00+00:00,2026-11-13T00:00:00+00:00,https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/pn2/data
+gdp_level,2026Q3,749999.0,GBP_million_CVM,2026-11-12T00:00:00+00:00,2026-11-13T00:00:00+00:00,https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/abmi/pn2/data

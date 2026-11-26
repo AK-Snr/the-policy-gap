@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "reviewed_at": "2026-11-26T12:52:03.179980+00:00",
+  "scope": "All PDF pages rendered to contact sheets; first paper page separately viewed at full size; layout/figure/table clipping review, not independent economic review",
+  "observations": [
+    "22-page paper,5-page guide,two2-page memos and15-slide deck render",
+    "Unicode fonts embedded in PDFs",
+    "Figures placed alongside relevant research sections",
+    "Repeating table headings and page numbers visible",
+    "Presentation evidence charts reordered beside arguments; release judgement last",
+    "Workbook independently recalculated and26 table sheets/20,252 rows reconciled"
+  ],
+  "artifact_sha256": {
+    "research_paper.pdf": "e5dbaeab490f19504254dba3377427c7ac6e884df3162b989ee57385c993be5e",
+    "learning_guide.pdf": "2066e4f4eaa1e0c32587a9685c893a1248e1e41223bf66abee0334940076c5dc",
+    "executive_memorandum.pdf": "73696e8a31b0e0f45f3b79bfba0388b87d88e6a1edbf763db2626459d2867ffb",
+    "monetary_policy_memorandum.pdf": "ddc314fe60cb97c3321f3864f1227a9854fbe26232f40d2eae08f9a7cca0340c",
+    "research_briefing.pdf": "bb997240f174521caaa478c1c5a068149dfa5e80563cbe185491446b90e7e6ac",
+    "research_briefing.pptx": "97eaf41158ac97389849f48a3772e37bb707b9c974cf211fc3fd667aba25415a",
+    "research_workbook.xlsx": "e10d9edcad10f418633389b0b9e5fe4da5f7d37d56be5a6781eb755eed4da097"
+  }
+}
