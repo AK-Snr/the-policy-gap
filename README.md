@@ -14,6 +14,7 @@ Personal research into the gap between illustrative policy prescriptions, Moneta
 | [Research workbook](reports/completion/research_workbook.xlsx) | Supporting calculations |
 | [November evidence addendum](reports/strengthening/research_addendum.md) | Identification, forecast and instrument-level extensions |
 | [Validation record](reports/completion/validation_record.md) · [red-team review](reports/completion/red_team_review.md) | Documented historical checks and methodological challenges |
+| [Independent archived-output reconciliation](reports/portfolio_reconciliation.md) | Fresh arithmetic and frozen-file checks; no model retraining |
 | [Data manifest](DATA_MANIFEST.md) · [contribution record](CONTRIBUTIONS.md) | Provenance, access restrictions and accurate ownership/assistance disclosure |
 
 ## Main findings
