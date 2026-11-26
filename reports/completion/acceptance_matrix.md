@@ -19,18 +19,18 @@ This records the 30 final-package items in master-mandate section87. MET means t
 | 13 | Policy-gap signals | MET_NO_TRADE_RESULT | explicit three gaps and threshold screen; not validated alpha |
 | 14 | RV backtesting | MET_REFERENCE_MARKS_ONLY | 2s5s/2s10s/butterfly/front-end, both directions, costs; executable holdout unavailable |
 | 15 | Portfolio and risk | MET_ILLUSTRATIVE | fixed capital, exposures, cash/coupon attribution, limits and full repricing |
-| 16 | Functional dashboard | MET_SUBJECT_TO_RELEASE_CHECKS | ten workspaces, selectors, SQL as-of, published outputs |
-| 17 | Flagship PDF paper | MET_SUBJECT_TO_RENDER_CHECKS | research_paper.pdf, code-generated figures/tables and references |
+| 16 | Functional dashboard | MET_INTERNAL_QA | ten workspaces, selectors, SQL as-of, published outputs |
+| 17 | Flagship PDF paper | MET_RENDERED_QA | research_paper.pdf, code-generated figures/tables and references |
 | 18 | Executive memorandum | MET | executive_memorandum.md/pdf; no-trade thesis and invalidation |
 | 19 | Monetary-policy memorandum | MET | monetary_policy_memorandum.md/pdf; current conditions, alternatives and limits |
-| 20 | Research presentation | MET_SUBJECT_TO_RENDER_CHECKS | 15-slide research_briefing.pptx/pdf with actual figures |
-| 21 | Performance/risk workbook | MET_SUBJECT_TO_RECALCULATION | research_workbook.xlsx; source-table/formula reconciliation |
+| 20 | Research presentation | MET_RENDERED_QA | 15-slide research_briefing.pptx/pdf with actual figures |
+| 21 | Performance/risk workbook | MET_RECALCULATED_RECONCILED | research_workbook.xlsx; source-table/formula reconciliation |
 | 22 | Technical documentation | MET | technical_documentation.md; specifications, dictionary, reproduction, troubleshooting |
 | 23 | Model cards | MET | model_cards.md; each material model and evidence grade |
 | 24 | Forecast ledger | MET_PROSPECTIVE_FROM_GENERATION | actual timestamp, source/config/code fingerprints and probabilities/nowcasts |
 | 25 | Validation report | MET_INTERNAL | release_validation.json plus validation_record.md; independent review not claimed |
 | 26 | Red-team review | MET_INTERNAL | red_team_review.md; assumption/source/chronology/accounting challenges |
-| 27 | Automated tests | MET_SUBJECT_TO_RELEASE_RUN | pytest, Ruff, source/freeze and numerical invariants |
+| 27 | Automated tests | MET_51_TESTS_AND_RELEASE_CHECKS | pytest, Ruff, source/freeze and numerical invariants |
 | 28 | Reproduction instructions | MET | README, technical documentation, Makefile |
 | 29 | Learning guide | MET | learning_guide.md/pdf; equations, worked examples and defence questions |
 | 30 | Contributions and limitations | MET | CONTRIBUTIONS.md and KNOWN_LIMITATIONS.md; owner-directed personal research |

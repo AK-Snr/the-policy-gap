@@ -218,7 +218,7 @@ def verify(reproduce: bool) -> None:
     out = ROOT / "reports/completion/release_validation.json"
     out.write_text(json.dumps(record, indent=2))
     (out.parent / "validation_record.md").write_text(
-        "# Research release validation — 24 November 2026\n\n"
+        f"# Research release validation — {datetime.now(UTC):%d %B %Y}\n\n"
         + f"PASS for the public-data educational release. {len(cases)} tests, Ruff, {len(sources)} source hashes and unchanged v1 frozen inputs verified. "
         + f"Repeated study computation reproduces all {len(before)} original/expanded CSV tables byte-for-byte. {workbook['table_sheets']} workbook table sheets and {workbook['rows_reconciled']:,} rows reconcile with source CSVs; six formula cells were independently recalculated by LibreOffice.\n\n"
         + "PDF page counts: "

@@ -1,4 +1,4 @@
-# Research release validation — 24 November 2026
+# Research release validation — 26 November 2026
 
 PASS for the public-data educational release. 51 tests, Ruff, 545 source hashes and unchanged v1 frozen inputs verified. Repeated study computation reproduces all 70 original/expanded CSV tables byte-for-byte. 26 workbook table sheets and 20,252 rows reconcile with source CSVs; six formula cells were independently recalculated by LibreOffice.
 

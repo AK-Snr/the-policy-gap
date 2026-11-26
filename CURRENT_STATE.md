@@ -1,34 +1,31 @@
 # The Policy Gap — current state
 
 ## DONE
-- Original personal research mandate retained in research/MASTER_MANDATE.md. Accurate contribution record consolidated in CONTRIBUTIONS.md.
-- V1 foundation, industrial Streamlit workstation, 27 original passing tests, frozen 2023+ archived forecast experiment; original data/config/code hashes must remain unchanged.
-- V2 completion study now runs: `.venv/bin/python -m policy_gap.completion_run research`.
-- Separate V2 config/protocol: configs/completion.json, research/completion/PROTOCOL.md. Sources ingested by completion_data.py; 545 total verified payloads (186 original + 359 additional), zero outstanding downloads.
-- Added services/core CPI, unemployment, earnings, price/GDP levels, ONS real-time GDP workbook, DMO 2014-seasoning/2015–17 named-gilt reference prices, official MPC calendar and actual June/July/September/November 2026 minutes.
-- 200,586 snapshot rows, 743 GDP vintage months; 90 macro-complete decisions including 4 verified additions. New-model later-period comparisons are SECONDARY, not fresh confirmatory holdouts.
-- Source-fitness audit found sparse PN2 publication coverage vs quarterly-national-account vintages. Added timely-GDP variants; preliminary PN2-only v2 scores retained in research/completion/PN2_only_preliminary_scores.csv. Current challenger selected using PRE-2023 development only, not later scores.
-- Ex-ante regimes, rolling residual prediction bands, reliability/bootstrap comparisons, official-calendar 6,000-path projections with parameter variation.
-- Rate/equity sign restrictions across 21 representative admissible rotations and 304 paired events; structural LP plus Bank Rate IV, HAC, first-stage diagnostics, Anderson–Rubin sets and lead placebos. Primary IV weak across all cases: publish as negative identification result, not a precise causal claim.
-- DMO/QuantLib: 99.56% of sampled seasoned regular dirty prices within £0.01/£100; accrual 100%. DMO record date is inclusive; QL wrapper uses 6-business-day exclusion to represent the 7-business-day record convention. First-stub/irredeemable/name exceptions and source errors remain audited.
-- Named-gilt 30-month costed reference-mark benchmarks, coupon entitlement/receivables, lagged universe/DV01 sizing, financing/funding/borrow, capital/limits and full-revaluation stresses. Both directions negative under tested costs.
-- Local readonly-query SQLite database: data/processed/completion/research.sqlite; as-of SQL reconciles with pandas.
-- Existing v2 outputs: outputs/completion/study_summary.json and tables/. Intermediate raw/processed data are private and Git-ignored.
-- 10 initial new tests pass; additional calendar/database/portfolio/source tests added and need full final run.
+- Public-data educational release verified 26 November 2026, information cutoff 24 November 2026. Personal research; accurate contribution record in CONTRIBUTIONS.md.
+- 545 verified payloads; nine series; 200,586 snapshots; 743 GDP vintage months; 90 macro-complete decisions. Ambiguous vintages quarantined; readonly-query SQLite reconciles with pandas.
+- Six macro targets, eleven models, 29 target/horizon choices and 27,137 chronological predictions, with matched scores/HAC and residual bands. Current selections use pre-2023 development only.
+- Expanded/timely-GDP/regime/blended policy models, calibration/bootstrap and official-calendar 6,000 paths. V2 later sample is secondary (31 decisions); v1 frozen archived holdout remains unchanged (27).
+- Taylor/smoothed/forward rules and 216 calibrated loss cases; four-page official communications dictionary corpus, with limits explicit.
+- 304 paired events, 21 sign-restriction representatives, structural LP, primary IV/HAC/AR sets and placebos. Weak primary IV retained as a result.
+- DMO/QuantLib independent conventions and coupon-entitlement checks: 1,375 seasoned quotes,99.56% dirty-price match within £.01/£100 and100% accrual agreement. Exceptions retained.
+- Thirty-month named-gilt2s5s/2s10s/butterfly/front-end benchmarks, both directions/all costs, lagged sizing/universe, cash/coupon/funding/borrow accounting, capital and full-revaluation risk.
+- Ten industrial workspaces, corrected band rendering/sidebar layout and desktop/tablet/mobile checks.22-page paper,5-page guide,two2-page memos,15-slide chart deck/PDF, recalculated workbook, model cards/technical docs, acceptance matrix and internal red-team review.
+- Final checks:51 pytest passes; Ruff;545 source hashes; unchanged frozen-v1 hashes;70 original/expanded CSV tables reproduced byte-for-byte;26 workbook tables/20,252 rows reconciled; six formulas independently recalculated by LibreOffice. Actual-time ledger and source/artifact review hashes retained.
+- Evidence: reports/completion/release_validation.json, validation_record.md, interface_validation.json, publication_visual_validation.json and workbook_recalculation.json.
 
 ## IN PROGRESS
-- Complete publication/dashboard/release integration and full final validation. Do not stop at the computed-analysis milestone.
+- None for this verified public-data release.
 
 ## NEXT
-1. Finish completion_publish.py: source-backed full paper, comprehensive study guide, model cards, memos, deck, formula workbook. Use bundled soffice for independent recalculation/rendered QA (load_workspace_dependencies has supplied runtime paths).
-2. Integrate completion tables in the existing industrial dashboard (new sample/source/IV/gilt/risk controls); retain v1 evidence and distinguish v2 secondary samples. Dashboard/reporting are not frozen v1 code.
-3. Run all tests/lint, numeric reproducibility and independent workbook recalculation. Verify screenshots/publication layouts, update acceptance matrix, model validation/red-team and state docs, then Git checkpoint.
-4. Evaluate any remaining genuine human-only data-access blocker; no fake execution certification or forced profitable result.
+- Use the release. New source/model changes require renewed numerical/visual checks. Commands: make study, make publish, make verify-release; source-clean checkouts also need ingestion.
+
+## BLOCKED / EVIDENCE LIMITS
+- Institutional execution acceptance remains unsupported: genuine contemporaneous executable bid/ask/repo/borrow/collateral/capacity data and independent human review are unavailable. Reference-data access alone does not establish fills.
+- Mixed skill, weak IV, secondary evaluation, wide GDP bands and negative costed outcomes remain findings. No guaranteed exceptional performance, precise causality or executable alpha.
+- Complete historical communications, granular credit/fiscal/energy panels and advanced model extensions are not represented as implemented; see acceptance matrix.
 
 ## IMPORTANT DECISIONS
-- DO NOT EDIT frozen files: configs/research.json; original protocols; data/metadata/manifest.json; behaviour.py, analytics.py, data.py, pipeline.py, holdout.py. `research/holdout_freeze.json` enforces hashes. New work is separate completion_* modules/config/manifest.
-- V2 artifacts are exploratory after v1 holdout was seen. More features did not consistently beat the simple base later; preserve all candidates, ablations and adverse results.
-- GDP workbook ambiguous/mistyped vintage columns/months are fully quarantined; never guess dates. Month-level availability is conservatively next month start. ONS publication-family differences are not forced to agree.
-- Only reference mid-prices and fitted OIS curves are available; DMO says mids are not executable prices. Tradeweb successor data need an account and remain reference prices. No live accounts/trading or licence bypass.
-- Research completion does not require alpha or precise causal effects. Weak instruments/no trade are valid results. Full mandate acceptance must not conceal unavailable execution evidence.
-- Core project: /Users/kayrasener/Documents/ChatGPT/Policy project/the-policy-gap. Dashboard localhost:8501. CUA not used yet this turn; prior screenshot is v1.
+- Preserve frozen-v1 code/config/protocol/source-manifest hashes. Completion work is isolated in separate modules/config/manifests/outputs.
+- Retrieved archives are not authenticated contemporaneous capture; conservative availability/source-revision grades remain explicit.
+- Raw/processed data stay local and Git-ignored. Local Git checkpoint includes code, source metadata, outputs and reports; no remote, external publication or live trading.
+- Dashboard localhost:8501; project /Users/kayrasener/Documents/ChatGPT/Policy project/the-policy-gap.
