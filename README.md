@@ -6,6 +6,8 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
+The [November evidence addendum](reports/strengthening/research_addendum.md) adds monthly identification with published comparison instruments, target-weighted forecast validation, and a delayed-entry simulation on named ICE SONIA futures. It includes the measured first-stage gains, remaining output uncertainty and the costed results.
+
 ## Research
 
 - Six macro targets, eleven fixed benchmark/challenger models, current-period and calendar-horizon forecasts, training-only features/scaling, seasonal MASE, paired HAC comparisons and prequential bands. Later v2 comparisons remain secondary.
@@ -14,7 +16,7 @@ The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with
 - Confirmed MPC dates, 6,000 policy/parameter paths, matched OIS intervals and basis/premium sensitivities.
 - Taylor/smoothed/forward alternatives and 216 calibrated policy-loss cases. These are assumption-conditional scenarios, not estimated welfare-optimal policy.
 - Four timestamped official communication pages with dictionary counts/review excerpts, not a validated historical sentiment model.
-- Sign-restricted monetary/information shocks, 21 rotations, structural local projections, Bank Rate IV, HAC, Anderson–Rubin sets and placebos. Primary IV is weak; effects are not pinned down precisely.
+- Sign-restricted monetary/information shocks, 21 rotations, structural local projections, Bank Rate IV, HAC, Anderson–Rubin sets and placebos. The original quarterly first stage is weak. The monthly addendum improves relevance and measures the remaining uncertainty around output effects.
 - Independent DMO/QuantLib gilt checks: 99.56% of 1,375 sampled seasoned dirty prices within £0.01/£100; accrual agreement100%. Stub/source discrepancies remain audited.
 - Thirty-month named-instrument reference-price benchmarks: 2s5s, 2s10s, butterfly and front-end duration, both directions/all costs, coupon rights, lagged sizing, funding/borrow, fixed-capital returns and full-revaluation risk.
 
@@ -27,6 +29,8 @@ The current package is under `reports/completion/`: research paper and learning 
 Expanded calculations are in `outputs/completion/tables/`; scope/results in `study_summary.json`. Source hashes are in `data/metadata/manifest.json` and `data/metadata/completion/manifest.json`. Raw/processed data remain local and Git-ignored. `research/completion/forecast_ledger.jsonl` records actual generation times and source/config/code fingerprints.
 
 Original v1 outputs, reports and frozen hashes remain. Its27-decision archived2023+ forecast holdout is unchanged. The 31-decision new matched comparison is a different sample, not a rewritten or fresh confirmatory holdout.
+
+The addendum uses `outputs/strengthening/tables/` and `data/metadata/strengthening/manifest.json`. `make strengthen` reruns its analyses and report using the prior study artifacts and the captured inputs in `data/raw/strengthening/`. `make verify-strengthening` repeats the calculations in a temporary directory and compares every result file by hash. The broker input capture and instrument-level audit are local Git-ignored data.
 
 ## Reproduce
 

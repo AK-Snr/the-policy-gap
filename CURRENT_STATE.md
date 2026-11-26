@@ -1,6 +1,11 @@
 # The Policy Gap — current state
 
 ## DONE
+- Evidence addendum dated 26 November 2026. Monthly LP-IV with ONS GVA, UKMPD and matched published instruments. Full-sample impact first-stage t² spans 13.35–19.09 across lag choices and both UKMPD instruments. Longer-run output sets mostly include zero.
+- Target-level forecast comparisons and guarded stack sensitivity, with 29 forecasts recorded at actual generation time. The development rule retains persistence for 28 target/horizon pairs.
+- Read-only IBKR market inputs cover 2,800 daily bars and four delayed bid/ask snapshots. Sixteen named SONIA futures windows pass signal-time replay. Policy-gap simulated net P&L is −£392.50 at one tick plus £2 fees. Audit detail remains private and local.
+- Addendum, chart, protocol and inputs are linked from README.md. `make strengthen` and `make verify-strengthening` use the cached evidence and prior release artifacts.
+- Final addendum checks: 58 tests passed and Ruff passed. All 18 addendum result files and all 70 prior calculation tables reproduced exactly. The original holdout freeze matched its recorded hashes.
 - Public-data educational release verified 26 November 2026, information cutoff 24 November 2026. Personal research; accurate contribution record in CONTRIBUTIONS.md.
 - 545 verified payloads; nine series; 200,586 snapshots; 743 GDP vintage months; 90 macro-complete decisions. Ambiguous vintages quarantined; readonly-query SQLite reconciles with pandas.
 - Six macro targets, eleven models, 29 target/horizon choices and 27,137 chronological predictions, with matched scores/HAC and residual bands. Current selections use pre-2023 development only.
@@ -21,7 +26,7 @@
 
 ## BLOCKED / EVIDENCE LIMITS
 - Institutional execution acceptance remains unsupported: genuine contemporaneous executable bid/ask/repo/borrow/collateral/capacity data and independent human review are unavailable. Reference-data access alone does not establish fills.
-- Mixed skill, weak IV, secondary evaluation, wide GDP bands and negative costed outcomes remain findings. No guaranteed exceptional performance, precise causality or executable alpha.
+- Mixed skill, imprecise output responses, secondary evaluation, wide GDP bands and negative costed outcomes remain findings. Institutional acceptance requires new evidence about execution and independent validation.
 - Complete historical communications, granular credit/fiscal/energy panels and advanced model extensions are not represented as implemented; see acceptance matrix.
 
 ## IMPORTANT DECISIONS

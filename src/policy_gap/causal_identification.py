@@ -79,7 +79,17 @@ def sign_restricted_shocks(
     return pd.concat(shock_frames, ignore_index=True), pd.DataFrame(diagnostics)
 
 
-def hac_cross(a: np.ndarray, b: np.ndarray, lags: int) -> float:
+def hac_cross(
+    a: np.ndarray, b: np.ndarray, lags: int, periods: np.ndarray | None = None
+) -> float:
+    if periods is not None:
+        # A missing observation contributes no score. Padding preserves actual
+        # time distances instead of treating months across a gap as neighbours.
+        index = periods - periods[0]
+        left = np.zeros(int(index[-1]) + 1)
+        right = np.zeros_like(left)
+        left[index], right[index] = a, b
+        return hac_cross(left, right, lags)
     result = float(a @ b)
     for lag in range(1, min(lags, len(a) - 1) + 1):
         result += (1 - lag / (lags + 1)) * float(
@@ -95,6 +105,8 @@ def iv_estimate(
     w: np.ndarray,
     lags: int,
     grid: np.ndarray,
+    *,
+    periods: np.ndarray | None = None,
 ) -> dict:
     """Residualised just-identified 2SLS, HAC first stage and AR grid inversion.
 
@@ -108,6 +120,15 @@ def iv_estimate(
         raise ValueError("Insufficient or singular IV controls")
     if not all(np.isfinite(a).all() for a in (y, d, z, w)):
         raise ValueError("Nonfinite IV input")
+    if periods is not None:
+        periods = np.asarray(periods)
+        if (
+            periods.shape != (n,)
+            or not np.issubdtype(periods.dtype, np.integer)
+            or (np.diff(periods) <= 0).any()
+        ):
+            raise ValueError("IV period ordinals must be strictly increasing integers")
+    covariance = lambda a, b: hac_cross(a, b, lags, periods)
     residual = lambda a: a - w @ np.linalg.lstsq(w, a, rcond=None)[0]
     yr, dr, zr = map(residual, (y, d, z))
     zz = float(zr @ zr)
@@ -120,27 +141,24 @@ def iv_estimate(
     critical = student_t.ppf(0.975, df)
     first = zd / zz
     v = dr - first * zr
-    first_var = max(hac_cross(zr * v, zr * v, lags) * adjust / (zz * zz), 0)
-    first_f = first * first / first_var if first_var > 1e-25 else float("inf")
+    first_var = max(covariance(zr * v, zr * v) * adjust / (zz * zz), 0)
+    first_f = (
+        first * first / first_var
+        if first_var > 1e-25
+        else (float("inf") if abs(first) > 1e-12 else 0.0)
+    )
     if abs(zd) < 1e-12:
         beta, se = float("nan"), float("nan")
     else:
         beta = zy / zd
         u = yr - beta * dr
-        se = np.sqrt(max(hac_cross(zr * u, zr * u, lags) * adjust / (zd * zd), 0))
+        se = np.sqrt(max(covariance(zr * u, zr * u) * adjust / (zd * zd), 0))
     # Invert the reduced-form test at every grid value; valid under weak
     # relevance subject to HAC asymptotics and the maintained exclusion.
     ay = zr * (yr - zr * zy / zz)
     ad = zr * (dr - zr * zd / zz)
-    variance = (
-        (
-            hac_cross(ay, ay, lags)
-            - 2 * grid * hac_cross(ay, ad, lags)
-            + grid**2 * hac_cross(ad, ad, lags)
-        )
-        * adjust
-        / (zz * zz)
-    )
+    vy, vyd, vd = covariance(ay, ay), covariance(ay, ad), covariance(ad, ad)
+    variance = (vy - 2 * grid * vyd + grid**2 * vd) * adjust / (zz * zz)
     coefficient = (zy - grid * zd) / zz
     stat = np.divide(
         coefficient**2, variance, out=np.full_like(grid, np.inf), where=variance > 1e-25
@@ -166,9 +184,9 @@ def iv_estimate(
     reduced_form = zy / zz
     reduced_u = yr - reduced_form * zr
     reduced_se = np.sqrt(
-        max(hac_cross(zr * reduced_u, zr * reduced_u, lags) * adjust / (zz * zz), 0)
+        max(covariance(zr * reduced_u, zr * reduced_u) * adjust / (zz * zz), 0)
     )
-    return {
+    output = {
         "structural_lp_per_25bp": 0.25 * reduced_form,
         "structural_lp_25bp_lower95": 0.25 * (reduced_form - critical * reduced_se),
         "structural_lp_25bp_upper95": 0.25 * (reduced_form + critical * reduced_se),
@@ -187,6 +205,49 @@ def iv_estimate(
         "weak_iv_flag": bool(first_f < 10),
         "identification": "CAUSAL_ONLY_UNDER_STATED_EXOGENEITY_EXCLUSION_AND_SIGN_ASSUMPTIONS",
     }
+    if periods is not None:
+        scale = critical**2 * adjust
+        exact = quadratic_acceptance(
+            zd**2 - scale * vd, -2 * zy * zd + 2 * scale * vyd, zy**2 - scale * vy
+        )
+        output["ar95_exact_segments"] = json.dumps(exact, allow_nan=False)
+        output["ar95_set_type"] = (
+            "empty"
+            if not exact
+            else "bounded"
+            if all(bound is not None for segment in exact for bound in segment)
+            else "unbounded"
+        )
+        output["ar95_includes_zero"] = any(
+            (lo is None or lo <= 0) and (hi is None or hi >= 0) for lo, hi in exact
+        )
+        output["first_stage_signed_t"] = (
+            first / np.sqrt(first_var) if first_var > 1e-25 else np.nan
+        )
+        output["ar95_calendar_hac"] = True
+    return output
+
+
+def quadratic_acceptance(
+    a: float, b: float, c: float
+) -> list[tuple[float | None, float | None]]:
+    """Solve a*x²+b*x+c <= 0, using None for an open infinite end."""
+    if a == 0:
+        if b == 0:
+            return [(None, None)] if c <= 0 else []
+        return [(None, -c / b)] if b > 0 else [(-c / b, None)]
+    scale = max(abs(a), abs(b), abs(c))
+    a, b, c = a / scale, b / scale, c / scale
+    discriminant = b * b - 4 * a * c
+    if discriminant <= 0:
+        if a < 0:
+            return [(None, None)]
+        root = -b / (2 * a)
+        return [(root, root)] if discriminant == 0 else []
+    # Stable quadratic formula also preserves the root near zero when |b| is large.
+    q = -0.5 * (b + np.copysign(np.sqrt(discriminant), b))
+    lo, hi = sorted((float(q / a), float(c / q)))
+    return [(lo, hi)] if a > 0 else [(None, lo), (hi, None)]
 
 
 def estimate_transmission(

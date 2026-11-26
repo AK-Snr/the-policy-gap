@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecy2/mgdp/data",
+    "path": "data/raw/strengthening/monthly_gva.json",
+    "sha256": "a689337ad75fc754bd5ec0a182e8e1107c55777a4bfa612d55928f1a576e5632",
+    "retrieved_at": "2026-11-26T13:04:16.516466+00:00",
+    "bytes": 73676,
+    "data_grade": "official_or_author_replication"
+  },
+  {
+    "url": "https://ambrogiocesabianchi.com/files/CTV_MonPolTransmission.xls",
+    "path": "data/raw/strengthening/ctv_2020.xls",
+    "sha256": "dd63ce2eb6d65d15e0da3040fb09d525aacf5509a37c73e1a95bf7b5dd8010fd",
+    "retrieved_at": "2026-11-26T13:09:34.092294+00:00",
+    "bytes": 41472,
+    "data_grade": "official_or_author_replication"
+  },
+  {
+    "url": "https://www.ice.com/api/productguide/spec/37650336/pdf",
+    "path": "data/raw/strengthening/ice_long_gilt.pdf",
+    "sha256": "94797678b2b474e09d8c2df98b17e15572c1cb4768c1a477f834676ebfec4205",
+    "retrieved_at": "2026-11-26T13:04:16.855595+00:00",
+    "bytes": 13005,
+    "data_grade": "official_or_author_replication"
+  },
+  {
+    "url": "https://www.ice.com/api/productguide/spec/68361266/pdf",
+    "path": "data/raw/strengthening/ice_sonia.pdf",
+    "sha256": "ac26dbbbf177239bab043ececf884c312c5663ea3fc921a8ab0f66ecede3d998",
+    "retrieved_at": "2026-11-26T13:04:17.140421+00:00",
+    "bytes": 13782,
+    "data_grade": "official_or_author_replication"
+  },
+  {
+    "path": "data/raw/strengthening/broker_quotes.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:02:46.475669+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "dd4be9f39f7c4e0cfb45a17a70c16a7745d5fdbd38a021d0ee8b0c47556c1ae5",
+    "bytes": 1354
+  },
+  {
+    "path": "data/raw/strengthening/long_gilt_contracts.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:02:46.480369+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "72b514834a1c50547ca7e798beb5a9a278f5a6baf66ab6d934f05e8cceb82ff0",
+    "bytes": 2754
+  },
+  {
+    "path": "data/raw/strengthening/sonia_contracts.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:02:46.484383+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "9b144adb665e6d6f8421948e181eece9a06fad03ab3250825fa813f7291af3cd",
+    "bytes": 7020
+  },
+  {
+    "path": "data/raw/strengthening/history_522330838.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.136215+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "bc07015b2d176da54f3241583f438220332b0c4d084445e5f703fd19967a771d",
+    "bytes": 1584
+  },
+  {
+    "path": "data/raw/strengthening/history_522330841.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:11.156851+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "3504dd94582fb2fa02271b8d7fa323bcfbf81d1e06620e7940044c1d44d4b710",
+    "bytes": 6882
+  },
+  {
+    "path": "data/raw/strengthening/history_522330844.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.141652+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "44d5b38d7a1b75db7cf2a8dddaa377066de2d263749348eb7574b033aa65c181",
+    "bytes": 12035
+  },
+  {
+    "path": "data/raw/strengthening/history_522330848.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.146734+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "82fe7afd0f4260e90013fafe2e814aa4ef04adff5456960f653a91570b89759b",
+    "bytes": 17468
+  },
+  {
+    "path": "data/raw/strengthening/history_522330853.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.151850+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "d8f26c3f8df431c014351b0067c2aaf0f4f2b5716774d5aa6a08c0c7d0efcbe5",
+    "bytes": 22956
+  },
+  {
+    "path": "data/raw/strengthening/history_522330858.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.156749+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "cc07790dbe06aececacb8ee8a72d19ae7402bcd735bc912039c1789c3a7cf152",
+    "bytes": 28264
+  },
+  {
+    "path": "data/raw/strengthening/history_522330863.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.161592+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "a530f0aaf7bddbcca70d783690a80753910097185b7ba6d138b1e4950bb02aae",
+    "bytes": 33535
+  },
+  {
+    "path": "data/raw/strengthening/history_522330865.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.168515+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "f36d9a37e6c36efb1a03c37ec5e9f05b8a98845408f88042f0eabde85e91e59b",
+    "bytes": 38989
+  },
+  {
+    "path": "data/raw/strengthening/history_522330868.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:12:07.174485+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "e1e0ae866b852949d207ffd47e4b96a2bdb1c2362979910b77d8fa91c8f3120a",
+    "bytes": 43102
+  },
+  {
+    "path": "data/raw/strengthening/history_522330875.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:02:46.491595+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "d2e83075cdcd7a70504c9255714f5421f2be4d6bbf45416c469fc6ec518240a8",
+    "bytes": 21794
+  },
+  {
+    "path": "data/raw/strengthening/history_869635666.json",
+    "source": "Interactive Brokers market data connector",
+    "cache_saved_at": "2026-11-26T13:02:46.487862+00:00",
+    "data_grade": "private_market_data_cache",
+    "sha256": "166c25767d31d7dd85c14c50c38785a9f7a8c48e0d2b208e594cc18f44ec5ab1",
+    "bytes": 13817
+  }
+]

@@ -1,0 +1,286 @@
+{
+  "information_cutoff": "2026-11-24T00:00:00Z",
+  "experiment_grade": "secondary_exploratory_extension",
+  "monthly_first_stage_cases": [
+    {
+      "sample": "full",
+      "lags_months": 3,
+      "instrument": "raw_target",
+      "n": 345,
+      "first_stage_robust_f": 15.226836287518779,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "full",
+      "lags_months": 3,
+      "instrument": "monetary",
+      "n": 344,
+      "first_stage_robust_f": 13.346346614191475,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "pre_2020",
+      "lags_months": 3,
+      "instrument": "raw_target",
+      "n": 270,
+      "first_stage_robust_f": 23.993310141131637,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "pre_2020",
+      "lags_months": 3,
+      "instrument": "monetary",
+      "n": 269,
+      "first_stage_robust_f": 17.433941590941455,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 3,
+      "instrument": "raw_target",
+      "n": 211,
+      "first_stage_robust_f": 24.12514010193506,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 3,
+      "instrument": "monetary",
+      "n": 211,
+      "first_stage_robust_f": 15.726412287638482,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 3,
+      "instrument": "ctv_hf",
+      "n": 211,
+      "first_stage_robust_f": 16.226208837629645,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 3,
+      "instrument": "raw_target",
+      "n": 140,
+      "first_stage_robust_f": 31.897521069555232,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 3,
+      "instrument": "monetary",
+      "n": 140,
+      "first_stage_robust_f": 19.159431177111195,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 3,
+      "instrument": "ctv_hf",
+      "n": 140,
+      "first_stage_robust_f": 19.363063174935963,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 3,
+      "instrument": "ctv_narrative",
+      "n": 140,
+      "first_stage_robust_f": 29.10074618980191,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "full",
+      "lags_months": 6,
+      "instrument": "raw_target",
+      "n": 345,
+      "first_stage_robust_f": 19.089416777319478,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "full",
+      "lags_months": 6,
+      "instrument": "monetary",
+      "n": 344,
+      "first_stage_robust_f": 16.328101219207486,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "pre_2020",
+      "lags_months": 6,
+      "instrument": "raw_target",
+      "n": 270,
+      "first_stage_robust_f": 27.587092500199027,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "pre_2020",
+      "lags_months": 6,
+      "instrument": "monetary",
+      "n": 269,
+      "first_stage_robust_f": 20.527601286541753,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 6,
+      "instrument": "raw_target",
+      "n": 211,
+      "first_stage_robust_f": 29.007695700644703,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 6,
+      "instrument": "monetary",
+      "n": 211,
+      "first_stage_robust_f": 18.774459758901898,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 6,
+      "instrument": "ctv_hf",
+      "n": 211,
+      "first_stage_robust_f": 19.148715986563083,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 6,
+      "instrument": "raw_target",
+      "n": 140,
+      "first_stage_robust_f": 36.16872704940199,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 6,
+      "instrument": "monetary",
+      "n": 140,
+      "first_stage_robust_f": 24.06948356086737,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 6,
+      "instrument": "ctv_hf",
+      "n": 140,
+      "first_stage_robust_f": 26.211346276230742,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 6,
+      "instrument": "ctv_narrative",
+      "n": 140,
+      "first_stage_robust_f": 47.09920331744172,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "full",
+      "lags_months": 12,
+      "instrument": "raw_target",
+      "n": 339,
+      "first_stage_robust_f": 15.318407409941688,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "full",
+      "lags_months": 12,
+      "instrument": "monetary",
+      "n": 338,
+      "first_stage_robust_f": 14.09773554381287,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "pre_2020",
+      "lags_months": 12,
+      "instrument": "raw_target",
+      "n": 264,
+      "first_stage_robust_f": 26.52984392688757,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "pre_2020",
+      "lags_months": 12,
+      "instrument": "monetary",
+      "n": 263,
+      "first_stage_robust_f": 23.4653035750237,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 12,
+      "instrument": "raw_target",
+      "n": 205,
+      "first_stage_robust_f": 27.820687007103945,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 12,
+      "instrument": "monetary",
+      "n": 205,
+      "first_stage_robust_f": 22.33282518836038,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "ctv_matched",
+      "lags_months": 12,
+      "instrument": "ctv_hf",
+      "n": 205,
+      "first_stage_robust_f": 18.835710727723804,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 12,
+      "instrument": "raw_target",
+      "n": 134,
+      "first_stage_robust_f": 26.54271078993028,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 12,
+      "instrument": "monetary",
+      "n": 134,
+      "first_stage_robust_f": 20.73162294674327,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 12,
+      "instrument": "ctv_hf",
+      "n": 134,
+      "first_stage_robust_f": 19.907643961236218,
+      "ar95_set_type": "bounded"
+    },
+    {
+      "sample": "narrative_matched",
+      "lags_months": 12,
+      "instrument": "ctv_narrative",
+      "n": 134,
+      "first_stage_robust_f": 41.35040077400444,
+      "ar95_set_type": "bounded"
+    }
+  ],
+  "monthly_iv_specifications": 693,
+  "broker_quotes": 4,
+  "broker_quotes_gbp_spreads": [
+    6.25,
+    10.0,
+    12.5
+  ],
+  "broker_bars": 2800,
+  "excluded_broker_bars": 102,
+  "quote_grade": "delayed_bid_ask_without_exchange_quote_timestamp",
+  "futures_event_coverage": {
+    "covered": 16
+  },
+  "futures_archived_forecast_windows": 10,
+  "source_payloads": 18,
+  "prospective_forecast_count": 29
+}
