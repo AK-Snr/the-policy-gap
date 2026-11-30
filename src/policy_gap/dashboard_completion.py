@@ -149,10 +149,11 @@ def render(page: str, root: Path, chart, note) -> bool:
             min_value=pd.Timestamp("2015-01-01").date(),
             max_value=cutoff.date(),
         )
-        f = database_asof(
-            root / "data/processed/completion/research.sqlite",
-            pd.Timestamp(day, tz="UTC").isoformat(),
-        )
+        database = root / "data/processed/completion/research.sqlite"
+        if not database.exists():
+            st.info("Completion database not generated. Run `make study` after restoring public source caches.")
+            return True
+        f = database_asof(database, pd.Timestamp(day, tz="UTC").isoformat())
         if f.empty:
             st.info(
                 "No eligible source snapshot at this date. Missing series are not treated as zero."

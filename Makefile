@@ -1,5 +1,5 @@
 PY = .venv/bin/python
-.PHONY: setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
+.PHONY: setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening us-research
 setup:
 	python3 -m venv .venv
 	$(PY) -m pip install -r requirements-completion.lock
@@ -25,6 +25,8 @@ lint:
 	.venv/bin/ruff check src tests
 dashboard:
 	$(PY) -m streamlit run src/policy_gap/dashboard.py --server.address 127.0.0.1
+us-research:
+	$(PY) -c "from policy_gap.us_research import ingest_us; ingest_us()"
 holdout:
 	$(PY) -m policy_gap.holdout
 verify-release: test lint
