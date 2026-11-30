@@ -8,6 +8,21 @@ The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with
 
 The [November evidence addendum](reports/strengthening/research_addendum.md) adds monthly identification with published comparison instruments, target-weighted forecast validation, and a delayed-entry simulation on named ICE SONIA futures. It includes the measured first-stage gains, remaining output uncertainty and the costed results.
 
+## UK-US public-data pilot
+
+The platform now includes a traceable US public-data layer for FRED headline CPI,
+core PCE, PCE, real GDP, unemployment, payrolls, effective fed funds and 2-year
+and 10-year Treasury yields, plus latest NY Fed SOFR, OBFR and EFFR reference
+rates. `make us-research` downloads and checks the public sources; no credential,
+Bloomberg, broker or paid-market feed is required.
+
+The US pilot is deliberately limited: it does not assert a Fed policy endpoint,
+OIS forward curve or executable Treasury/derivatives quote. A classical
+Taylor-rule prescription is available as a sensitivity function in
+`policy_gap.us_research`; neutral-rate, inflation-target and reaction-coefficient
+assumptions remain explicit. SOFR and EFFR are overnight observations and are
+not presented as Fed policy forecasts or OIS forward rates.
+
 ## Research
 
 - Six macro targets, eleven fixed benchmark/challenger models, current-period and calendar-horizon forecasts, training-only features/scaling, seasonal MASE, paired HAC comparisons and prequential bands. Later v2 comparisons remain secondary.
@@ -43,6 +58,7 @@ make extra-data     # additional primary sources
 make research       # original development study
 make holdout        # frozen archived forecasting evaluation
 make study          # expanded calculations/database
+make us-research    # public FRED/NY Fed US source cache
 make publish        # reports/deck/workbook/documentation
 make verify-release # tests/lint, hashes, repeated tables, reconciliations
 make dashboard      # localhost:8501; Ctrl-C stops the server
