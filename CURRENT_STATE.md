@@ -1,6 +1,7 @@
 # The Policy Gap — current state
 
 ## DONE
+- Regime extension. Run make regimes. Two new fixed rules and all prior daily comparators failed the robustness requirements. Only nine tightening sessions. All three outputs/regimes CSVs reproduced exactly. 70 pytest passes and Ruff clean. See reports/strengthening/regime_stability.md.
 - 16 December 2026 revision. See reports/strengthening/research_addendum.md. Daily SONIA across 214 development and 225 evaluation sessions. Eight fixed rules, 126-session walk-forward committee, long/short/cash controls, roll and cost accounting, paired ten-session blocks and family-wise inference. Development chose cash. Anchor net +£1,229.50 in 2026, −£345.50 in 2025, adjusted p .577. Earlier 188-window OIS proxy −£2,400.31. No rule passed.
 - Monthly positive impact flagged in 19/33 cases. Excluding the announcement month, 127/132 long-horizon sets contain zero. Dropping a single meeting can reverse event P&L.
 - Forecast development requires pre-2023 publication and origin. 2,013 boundary rows excluded from scoring, eight choices changed. Persistence retained for 28/29 prospective choices, with the three-month CPI ridge alternative. Earlier ledger records retained.
@@ -25,6 +26,7 @@
 - None for this verified public-data release.
 
 ## NEXT
+- Assess the frozen regime protocol on new independent market history. Daily tightening coverage needs at least 11 more active sessions per new rule. Monthly easing coverage also falls short.
 - Use the release. New source/model changes require renewed numerical/visual checks. Restore registered inputs first and run make reproduce. Republishing requires renewed visual review.
 
 ## BLOCKED / EVIDENCE LIMITS

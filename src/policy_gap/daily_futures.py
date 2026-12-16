@@ -163,12 +163,14 @@ def select(panel, sides):
     return locked, committee, pd.DataFrame(audit)
 
 
-def bootstrap(net):
+def bootstrap(net, block=10):
     """Paired circular blocks preserve cross-rule dependence and short-run clustering."""
     rng = np.random.default_rng(20261216)
     n = len(net)
-    starts = rng.integers(n, size=(4000, (n + 9) // 10, 1))
-    indices = ((starts + np.arange(10)) % n).reshape(4000, -1)[:, :n]
+    if not 1 <= block <= n:
+        raise ValueError("Invalid resampling block length")
+    starts = rng.integers(n, size=(4000, (n + block - 1) // block, 1))
+    indices = ((starts + np.arange(block)) % n).reshape(4000, -1)[:, :n]
     values = net.to_numpy()
     draws = np.column_stack([column[indices].sum(axis=1) for column in values.T])
     observed = values.sum(axis=0)

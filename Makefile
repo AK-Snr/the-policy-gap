@@ -1,5 +1,5 @@
 PY = .venv/bin/python
-.PHONY: restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
+.PHONY: regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
 setup:
 	python3 -m venv .venv
 	$(PY) -m pip install -r requirements-completion.lock
@@ -16,6 +16,8 @@ study:
 	$(PY) -m policy_gap.completion_run research
 publish:
 	$(PY) -m policy_gap.completion_publish
+regimes:
+	$(PY) -m policy_gap.regimes
 strengthen:
 	$(PY) -m policy_gap.strengthening
 	$(PY) -m policy_gap.strengthening_report
@@ -38,3 +40,4 @@ reproduce:
 	$(MAKE) verify-release
 	$(MAKE) strengthen
 	$(MAKE) verify-strengthening
+	$(MAKE) regimes
