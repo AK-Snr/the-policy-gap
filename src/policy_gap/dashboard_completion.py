@@ -142,6 +142,13 @@ def render(page: str, root: Path, chart, note) -> bool:
         st.header("Macroeconomic information sets")
         from policy_gap.completion_run import database_asof
 
+        database = root / "data/processed/completion/research.sqlite"
+        if not database.is_file():
+            st.info(
+                "Showing the saved cutoff snapshot. Restore the source archive and run make research and make study for historical vintages."
+            )
+            grid(table("macro_current"))
+            return True
         cutoff = pd.Timestamp(summary["as_of"])
         day = st.date_input(
             "Information date",
@@ -150,7 +157,7 @@ def render(page: str, root: Path, chart, note) -> bool:
             max_value=cutoff.date(),
         )
         f = database_asof(
-            root / "data/processed/completion/research.sqlite",
+            database,
             pd.Timestamp(day, tz="UTC").isoformat(),
         )
         if f.empty:
@@ -306,7 +313,7 @@ def render(page: str, root: Path, chart, note) -> bool:
                 ]
             )
             st.caption(
-                "Current candidate selection uses pre-2023 MAE only. Bands use earlier published errors; coverage is measured, not guaranteed."
+                "Development requires both the forecast and its published outcome before 2023. Bands use earlier published errors; coverage is measured, not guaranteed."
             )
             with st.expander("Forecast uncertainty and paired loss tests"):
                 coverage_lab = table("macro_lab_coverage")
@@ -561,10 +568,102 @@ def render(page: str, root: Path, chart, note) -> bool:
         mode = st.selectbox(
             "Study",
             [
+                "Daily SONIA futures",
+                "MPC meeting sensitivity",
                 "Named-gilt reference benchmarks",
                 "Macro-gap fitted-curve prototype (v1)",
             ],
         )
+        folder = root / "outputs/strengthening/tables"
+        if mode == "Daily SONIA futures":
+            if not (folder / "daily_metrics.csv").exists():
+                st.info(
+                    "Run make strengthen with the registered market archive to build this study."
+                )
+                return True
+            metrics = pd.read_csv(folder / "daily_metrics.csv")
+            curves = pd.read_csv(folder / "daily_curves.csv")
+            left, right = st.columns(2)
+            period = left.selectbox("Sample", ["evaluation", "development"])
+            ticks = right.selectbox("Round-trip spread (ticks)", [1, 2, 4])
+            data = metrics[metrics["sample"] == period].copy()
+            fixed = metrics.loc[metrics.locked, "strategy"].item()
+            selected = st.selectbox(
+                "Strategy",
+                data.strategy.tolist(),
+                format_func=lambda x: x.replace("_", " ").title(),
+            )
+            row = data.set_index("strategy").loc[selected]
+            data["scenario_gbp"] = data[
+                {1: "net_gbp", 2: "double_gbp", 4: "four_ticks_gbp"}[ticks]
+            ]
+            cols = st.columns(3)
+            cols[0].metric(
+                "Net simulated P&L",
+                f"£{data.set_index('strategy').loc[selected, 'scenario_gbp']:,.2f}",
+            )
+            cols[1].metric("Round trips", int(row.round_trips))
+            cols[2].metric("Days exposed", f"{int(row.exposed)} / {int(row.sessions)}")
+            note(
+                f"Development selected {fixed.replace('_', ' ')}. The 2026 screen passed {int(metrics.passes_screen.sum())} strategies. Each simulation uses up to one contract, next-session marks and £2 round-trip fees."
+            )
+            view = curves[
+                (curves["sample"] == period)
+                & curves.strategy.isin([selected, "committee", "cash"])
+            ].copy()
+            view["pnl"] = (
+                view.cumulative_gbp - (ticks - 1) * 6.25 * view.cumulative_sides
+            )
+            view["strategy"] = view.strategy.str.replace("_", " ").str.title()
+            chart(
+                px.line(
+                    view,
+                    x="date",
+                    y="pnl",
+                    color="strategy",
+                    markers=True,
+                    labels={
+                        "date": "Last observed session of month",
+                        "pnl": "Cumulative net P&L (£)",
+                        "strategy": "Rule",
+                    },
+                )
+            )
+            st.caption(
+                "All risk and uncertainty columns below use one tick. Adjusted p compares the rule with cash across the full candidate family. Historical settlement marks can differ from fills."
+            )
+            grid(
+                data[
+                    [
+                        "strategy",
+                        "scenario_gbp",
+                        "drawdown_gbp",
+                        "ex_best_month_gbp",
+                        "lower95",
+                        "upper95",
+                        "adjusted_p",
+                    ]
+                ]
+            )
+            with st.expander("Selection history and information dates"):
+                grid(pd.read_csv(folder / "daily_selection.csv"))
+            return True
+        if mode == "MPC meeting sensitivity":
+            if not (folder / "event_influence.csv").exists():
+                st.info("Run make strengthen to build meeting sensitivity.")
+                return True
+            events = pd.read_csv(folder / "event_influence.csv")
+            ticks = st.selectbox("Round-trip spread (ticks)", [0, 1, 2, 4], index=1)
+            grid(
+                events[
+                    (events.information_set == "signal_time_refit")
+                    & (events.spread_ticks == ticks)
+                ].drop(columns=["information_set", "spread_ticks"])
+            )
+            st.caption(
+                "Each deletion omits one meeting. A sign change indicates sensitivity to a single event."
+            )
+            return True
         spread = st.selectbox(
             "Halfspread per leg, entry and exit (bp)", [0.5, 1.0, 2.0, 5.0], index=1
         )

@@ -20,6 +20,7 @@ from policy_gap.completion_run import (
     database_asof,
     verify_sources,
 )
+from policy_gap.daily_futures import daily_study, historical_challenge
 from policy_gap.data import as_of, fetch
 from policy_gap.macro_completion import current_probabilities, latest_growth_information
 from policy_gap.realtime_gdp import read_gdp_vintages
@@ -129,7 +130,7 @@ def monthly_identification() -> dict[str, pd.DataFrame]:
         base[key] = monthly_event_sum(shocks[key], scheduled, span)
     replication = replication_instruments(RAW / "ctv_2020.xls")
     base = base.join(replication)
-    result, placebos, influence = [], [], []
+    result, placebos, influence, post_impact = [], [], [], []
     macro = ["log_monthly_gva", "log_cpi", "unemployment", "rate"]
     for lags in (3, 6, 12):
         controls = pd.concat(
@@ -198,6 +199,34 @@ def monthly_identification() -> dict[str, pd.DataFrame]:
                             "design": "EXPLORATORY_MONTHLY_LP_IV_NOT_INDEPENDENT_REPLICATION",
                         }
                         result.append({**metadata, **estimate})
+                        if outcome == "log_monthly_gva" and horizon >= 12:
+                            # Timing sensitivity: remove the entire meeting month.
+                            after = panel[outcome].shift(-horizon) - panel[outcome]
+                            aligned = s.loc[after.reindex(s.index).notna()]
+                            controls_after = np.column_stack(
+                                [
+                                    np.ones(len(aligned)),
+                                    aligned[wframe.columns].to_numpy(),
+                                ]
+                            )
+                            sensitivity = iv_estimate(
+                                after.loc[aligned.index].to_numpy(),
+                                aligned.policy_change.to_numpy(),
+                                aligned[instrument].to_numpy(),
+                                controls_after,
+                                horizon + 1,
+                                np.linspace(-20, 20, 801),
+                                periods=aligned.index.asi8,
+                            )
+                            post_impact.append(
+                                {
+                                    **metadata,
+                                    "first_origin": str(aligned.index.min()),
+                                    "last_origin": str(aligned.index.max()),
+                                    "outcome_window": "month_t_to_t_plus_h",
+                                    **sensitivity,
+                                }
+                            )
                         if (
                             outcome == "log_monthly_gva"
                             and horizon == 0
@@ -247,6 +276,7 @@ def monthly_identification() -> dict[str, pd.DataFrame]:
                     )
     return {
         "monthly_iv": pd.DataFrame(result),
+        "post_impact_gva": pd.DataFrame(post_impact),
         "monthly_lead_placebos": pd.DataFrame(placebos),
         "monthly_year_influence": pd.DataFrame(influence),
         "monthly_panel": base.reset_index().rename(columns={"index": "month"}),
@@ -392,6 +422,7 @@ def run(out: Path = OUT, *, save_forecasts: bool = True) -> None:
     print("Monthly identification estimated", flush=True)
     prior = ROOT / "outputs/completion/tables"
     forecasts = pd.read_csv(prior / "macro_lab_forecasts.csv")
+    forecasts_boundary = forecasts["sample"].eq("boundary_embargo").sum()
     current = pd.read_csv(prior / "macro_lab_current.csv")
     combinations, audit, live = combine_forecasts(forecasts, current)
     scores = forecast_scores(combinations)
@@ -414,13 +445,10 @@ def run(out: Path = OUT, *, save_forecasts: bool = True) -> None:
     forecast_archive = pd.read_csv(prior / "expanded_predictions.csv")
     forecasts = forecast_archive[forecast_archive.model == model]
     decisions = pd.read_csv(prior / "expanded_decisions.csv")
-    sessions = pd.DatetimeIndex(
-        pd.read_parquet(
-            ROOT / "data/metadata/ois.parquet", columns=["date"]
-        ).date.unique()
-    )
-    sessions = sessions.sort_values()
+    curves = pd.read_parquet(ROOT / "data/metadata/ois.parquet")
+    sessions = pd.DatetimeIndex(curves.date.unique()).sort_values()
     bank = pd.read_csv(ROOT / "data/raw/bank_rate.csv")
+    tables["historical_ois_challenge"] = historical_challenge(curves, bank)
     archive_market = sonia_event_study(
         broker["broker_historical_bars"],
         broker["broker_contract_registry"],
@@ -448,6 +476,26 @@ def run(out: Path = OUT, *, save_forecasts: bool = True) -> None:
     tables["signal_time_mpc_predictions"] = aligned_forecasts.merge(
         aligned_inputs, on="event", validate="one_to_one"
     )
+    daily, daily_audit = daily_study(broker, sessions, bank)
+    tables.update(daily)
+    market["daily_audit"] = daily_audit
+    trades = market["futures_event_trades"]
+    stress = []
+    for keys, group in trades.groupby(["information_set", "strategy", "spread_ticks"]):
+        pnl = group.net_pnl_gbp
+        stress.append(
+            {
+                "information_set": keys[0],
+                "strategy": keys[1],
+                "spread_ticks": keys[2],
+                "net_gbp": pnl.sum(),
+                "without_best_gbp": pnl.sum() - pnl.max(),
+                "without_worst_gbp": pnl.sum() - pnl.min(),
+                "positive_windows": int((pnl > 0).sum()),
+                "negative_windows": int((pnl < 0).sum()),
+            }
+        )
+    tables["event_influence"] = pd.DataFrame(stress)
     private = out / "private"
     private.mkdir(parents=True, exist_ok=True)
     table_dir = out / "tables"
@@ -476,6 +524,14 @@ def run(out: Path = OUT, *, save_forecasts: bool = True) -> None:
             ]
         ].to_dict("records"),
         "monthly_iv_specifications": len(iv),
+        "macro_boundary_embargo_rows": int(forecasts_boundary),
+        "daily_locked_choice": daily["daily_metrics"]
+        .loc[lambda f: f.locked, "strategy"]
+        .item(),
+        "daily_screen_passes": int(daily["daily_metrics"].passes_screen.sum()),
+        "daily_protocol_sha256": hashlib.sha256(
+            (ROOT / "research/strengthening/DAILY_PROTOCOL.md").read_bytes()
+        ).hexdigest(),
         "broker_quotes": len(quotes),
         "broker_quotes_gbp_spreads": sorted(
             quotes.spread_gbp_one_contract.dropna().unique().tolist()
@@ -513,6 +569,7 @@ def record_forecasts(prospective: pd.DataFrame) -> None:
         ROOT / "research/strengthening/PROTOCOL.md",
         ROOT / "data/metadata/strengthening/manifest.json",
         ROOT / "src/policy_gap/strengthening_forecasts.py",
+        ROOT / "src/policy_gap/macro_lab.py",
         OUT / "tables/prospective_forecasts.csv",
     ]
     digests = {

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-26T12:53:20.346396+00:00",
+  "generated_at": "2026-12-16T23:23:26.251383+00:00",
   "status": "PASS_PUBLIC_DATA_EDUCATIONAL_RELEASE",
   "independent_human_review": false,
   "source_payloads_hashed": 545,
   "frozen_v1": "UNCHANGED",
-  "pytest_passed": 51,
+  "pytest_passed": 66,
   "ruff": "PASS",
   "deterministic_reproduction": "PASS",
   "calculation_tables_hashed": 70,
@@ -61,13 +61,13 @@
     "outputs/completion/tables/iv_lead_placebos.csv": "a7b57cbc46d6642b942e8a5893c0521d6d63a2d01126c21918a873175ec9f37d",
     "outputs/completion/tables/iv_results.csv": "7fc17b26cec80ffae75e6b59a4caae730b81c603899bd47a0f97c947c15e68d9",
     "outputs/completion/tables/macro_current.csv": "ad6e2ecc406c88099e69b3d9861f99606522349b59c1d65ebf1c27892ec549f2",
-    "outputs/completion/tables/macro_lab_coverage.csv": "9c75d84cbf929ee950635b0242826f890621fcfcd6da03ffaef8412d27e16be4",
-    "outputs/completion/tables/macro_lab_current.csv": "e98ec7dbd5665f4f4cdf5cfd1bb87142668ec9830d91987e8405076660542cae",
-    "outputs/completion/tables/macro_lab_forecasts.csv": "af42d89bf53866048f70c88a686a9183c85f23f7b382b62b2bf3c8dbd5380e1e",
-    "outputs/completion/tables/macro_lab_intervals.csv": "3c52086150f8e475290e718a7e37863c3d804e947cadf7e80f19a941db964c46",
-    "outputs/completion/tables/macro_lab_loss_comparisons.csv": "422a152c9496486077a0fae61dcf570c9a1d5745d8b1f4a33d6ee4cc779d8f6b",
+    "outputs/completion/tables/macro_lab_coverage.csv": "6014feb5990b9ce32a8e9026d8c1244dc4b398f0558188911741211d68f3d712",
+    "outputs/completion/tables/macro_lab_current.csv": "48784f0e3df2bd0f204e308a9accf6a0acfa2cf7411679178285e9f2b28f3cd7",
+    "outputs/completion/tables/macro_lab_forecasts.csv": "773615b3c0e8aa8b32cfb19dc354169fc0ab737c04d6a78fe6db2bb5f55d27ff",
+    "outputs/completion/tables/macro_lab_intervals.csv": "706115b8ffd3e80738216be055720f8b18062c31587d5e9f2770ff54f16281d3",
+    "outputs/completion/tables/macro_lab_loss_comparisons.csv": "8bf79a41d22ae7b386b9eec70299c5b381adf7cd88ac309a485812bc18bf74a9",
     "outputs/completion/tables/macro_lab_missingness.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "outputs/completion/tables/macro_lab_scores.csv": "91d601b5b59017ef574ca38610dab5695987c57dd3b02ca2722a8c6185af3331",
+    "outputs/completion/tables/macro_lab_scores.csv": "abedc069b0037ee6513c78b80f40f3792c94bec6888a97a701c747a0696b91d7",
     "outputs/completion/tables/macro_prediction_intervals.csv": "c0657cdd9017944b5d11f48b0a69c556968f94723fccfd4d4b588deeb821fac3",
     "outputs/completion/tables/normative_loss_paths.csv": "fefb6b69c2490c69182d351e7945f81c82e1c6e82cc6933be4477f816acc972a",
     "outputs/completion/tables/normative_loss_sensitivity.csv": "9af80e331cd47a5d43d7fea5398a0369ca12b74ee84d7cf02c2cf4fda35a7451",
@@ -82,7 +82,7 @@
   },
   "workbook": {
     "table_sheets": 26,
-    "rows_reconciled": 20252,
+    "rows_reconciled": 20164,
     "rows_per_sheet": {
       "Policy scores": 18,
       "Policy uncertainty": 28,
@@ -90,7 +90,7 @@
       "Macro intervals": 36,
       "Six target scores": 638,
       "Current forecasts": 319,
-      "Six target interval coverage": 1210,
+      "Six target interval coverage": 1122,
       "Paired forecast losses": 580,
       "Policy loss sensitivities": 1080,
       "Policy loss paths": 12960,
@@ -124,51 +124,40 @@
   "slide_images": 3,
   "interface_validation": {
     "status": "PASS",
-    "reviewed_at": "2026-11-26T12:52:03.179617+00:00",
-    "url": "http://127.0.0.1:8501/",
-    "scope": "Internal browser QA and automated Streamlit tests; not exhaustive assistive/cross-browser testing",
+    "reviewed_at": "2026-12-16T23:20:02.564139+00:00",
+    "url": "http://127.0.0.1:8587/",
+    "scope": "Internal Chrome review of daily SONIA view plus Streamlit workspace tests",
     "checks": [
-      "Ten workspaces run in AppTest",
-      "Archived holdout selector preserves27 decisions in automated tests",
-      "Browser basis0 to10 changed first interval gap from-141.1429 to-131.1440bp",
-      "Browser financial-stress scenario changed conditional first policy rate from4.0446 to2.0765",
-      "Six-target macro workspace and horizon3 selection rendered",
-      "Uncertainty boundary lines/markers fixed with regression test",
-      "Collapsed sidebar sizing fixed; tablet768 and mobile390 layouts inspected",
-      "Mobile viewport390 has page scrollWidth390; no document horizontal overflow",
-      "Default viewport restored and local terminal marked deliverable"
+      "Daily futures view inspected at 1320, 768 and 390 pixels",
+      "Anchor evaluation net changed from \u00a31,229.50 to \u00a31,079.50 when the round-trip spread rose from one to four ticks"
     ],
     "screenshots": [
-      "dashboard-desktop.jpg",
-      "dashboard-tablet.jpg",
-      "dashboard-mobile.jpg",
-      "dashboard-final.jpg"
+      "daily-desktop.jpg",
+      "daily-768.jpg",
+      "daily-390.jpg"
     ],
     "reviewed_source_sha256": {
-      "src/policy_gap/dashboard.py": "15b31b8969fefc8f699dee964d195d17ef51c8d679c46466a3646fa3f8ffb003",
-      "src/policy_gap/dashboard_completion.py": "ad033e05256bda7367c4d7246898a9c25beea9966f51dd9cf085cfead06d182c"
+      "src/policy_gap/dashboard.py": "9285ae651dd71c38fea5f4a07834585bca26bb6f7deada5b9eae7e8b763c89e2",
+      "src/policy_gap/dashboard_completion.py": "5c25f3a4ced50f32ec7348197f9963a80ffb1aba8e57ba2b00b7ac5778575fb1"
     }
   },
   "publication_visual_validation": {
     "status": "PASS",
-    "reviewed_at": "2026-11-26T12:52:03.179980+00:00",
-    "scope": "All PDF pages rendered to contact sheets; first paper page separately viewed at full size; layout/figure/table clipping review, not independent economic review",
+    "reviewed_at": "2026-12-16T23:20:02.564704+00:00",
+    "scope": "All 46 PDF pages rendered and inspected at contact-sheet scale. See outputs/completion/visual-qa/release-overview.jpg.",
     "observations": [
-      "22-page paper,5-page guide,two2-page memos and15-slide deck render",
-      "Unicode fonts embedded in PDFs",
-      "Figures placed alongside relevant research sections",
-      "Repeating table headings and page numbers visible",
-      "Presentation evidence charts reordered beside arguments; release judgement last",
-      "Workbook independently recalculated and26 table sheets/20,252 rows reconciled"
+      "22-page paper, five-page guide, two two-page memos and 15-slide presentation rendered.",
+      "Figures and appendix tables fit the pages at overview scale.",
+      "Six reconciliation formulas recalculated with LibreOffice."
     ],
     "artifact_sha256": {
-      "research_paper.pdf": "e5dbaeab490f19504254dba3377427c7ac6e884df3162b989ee57385c993be5e",
-      "learning_guide.pdf": "2066e4f4eaa1e0c32587a9685c893a1248e1e41223bf66abee0334940076c5dc",
-      "executive_memorandum.pdf": "73696e8a31b0e0f45f3b79bfba0388b87d88e6a1edbf763db2626459d2867ffb",
-      "monetary_policy_memorandum.pdf": "ddc314fe60cb97c3321f3864f1227a9854fbe26232f40d2eae08f9a7cca0340c",
-      "research_briefing.pdf": "bb997240f174521caaa478c1c5a068149dfa5e80563cbe185491446b90e7e6ac",
-      "research_briefing.pptx": "97eaf41158ac97389849f48a3772e37bb707b9c974cf211fc3fd667aba25415a",
-      "research_workbook.xlsx": "e10d9edcad10f418633389b0b9e5fe4da5f7d37d56be5a6781eb755eed4da097"
+      "research_paper.pdf": "f29cda31f01e5cab8f8d149f9e6836aa39edd3ba45ed25e5b72d60e8b8535fa6",
+      "learning_guide.pdf": "ec59e4d458589a11371cb7e11e1384f374d3a35b145843047f8668106c776f13",
+      "executive_memorandum.pdf": "d642a25ab1f1561541e6758030895c2ba7c279cded40121f614013d2084caabf",
+      "monetary_policy_memorandum.pdf": "66d0df03babd74e7554d68acb07ccf48ec716e306a79317dfce0f8ec3b6aa68e",
+      "research_briefing.pdf": "68ff3665a49452d364988813290b957d03544ff338e8ef90e4ece4a956f54ac4",
+      "research_briefing.pptx": "8b19c8cdc5d6d82d8592691003fc275bdb382a9496f3103c4251ff40d242e221",
+      "research_workbook.xlsx": "d08b1aea4b44e0ce4d18ce6f3fd5d63142a0f55870c4e8d7bcc715e3c868f9bf"
     }
   },
   "institutional_execution_acceptance": "NOT_ESTABLISHED_REFERENCE_PRICES_ASSUMED_COSTS_WEAK_IDENTIFICATION",

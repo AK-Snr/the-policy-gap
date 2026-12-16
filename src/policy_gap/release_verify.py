@@ -220,10 +220,10 @@ def verify(reproduce: bool) -> None:
     (out.parent / "validation_record.md").write_text(
         f"# Research release validation — {datetime.now(UTC):%d %B %Y}\n\n"
         + f"PASS for the public-data educational release. {len(cases)} tests, Ruff, {len(sources)} source hashes and unchanged v1 frozen inputs verified. "
-        + f"Repeated study computation reproduces all {len(before)} original/expanded CSV tables byte-for-byte. {workbook['table_sheets']} workbook table sheets and {workbook['rows_reconciled']:,} rows reconcile with source CSVs; six formula cells were independently recalculated by LibreOffice.\n\n"
+        + f"All {len(before)} CSV hashes match across the expanded study rerun. The original study and holdout run separately. {workbook['table_sheets']} workbook table sheets and {workbook['rows_reconciled']:,} rows reconcile with source CSVs; six formula cells were independently recalculated by LibreOffice.\n\n"
         + "PDF page counts: "
         + "; ".join(f"{name}: {count}" for name, count in pages.items())
-        + ". The 15-slide presentation contains actual generated figures and was rendered to PDF. Full-page contact sheets plus selected full-size pages were visually inspected; interface controls and responsive views were checked in the browser. Scope and observations are recorded in the linked JSON records.\n\n"
+        + ". The 15-slide presentation contains actual generated figures and was rendered to PDF. Contact sheets were visually inspected; interface controls and responsive views were checked in the browser. Scope and observations are recorded in the linked JSON records.\n\n"
         + "This is internal computational and visual validation, not independent human review. All ten dashboard workspaces run; assistive-technology and cross-browser exhaustiveness are not claimed. The causal analysis now includes identification sensitivities and weak-IV inference; weak relevance limits effects. Market calculations are independently checked against DMO/QuantLib, with named-instrument cash accounting, costs and scenarios, but source mids/assumed financing do not certify executable fills. Full institutional execution acceptance remains unsupported.\n\n"
         + "Detailed evidence: release_validation.json, interface_validation.json, publication_visual_validation.json, workbook_recalculation.json, acceptance_matrix.csv and red_team_review.md.\n"
     )

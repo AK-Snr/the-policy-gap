@@ -49,7 +49,7 @@ if not (ROOT / "outputs/summary.json").exists():
     st.stop()
 summary = json.loads((ROOT / "outputs/summary.json").read_text())
 st.markdown(
-    f'<div class="statusbar">Data cutoff: {summary["as_of"][:10]} &nbsp; | &nbsp; OIS: {summary["ois_date"]} &nbsp; | &nbsp; Personal research &nbsp; | &nbsp; Public-data study; evidence grades shown</div>',
+    f'<div class="statusbar">Data cutoff: {summary["as_of"][:10]} &nbsp; | &nbsp; OIS: {summary["ois_date"]} &nbsp; | &nbsp; Personal research &nbsp; | &nbsp; Historical simulation</div>',
     unsafe_allow_html=True,
 )
 st.sidebar.markdown("**Research workstation**")
@@ -69,7 +69,7 @@ page = st.sidebar.radio(
     ],
 )
 st.sidebar.caption(
-    "Sources: ONS, Bank of England and DMO.\n\nAnalysis uses the cutoff shown above."
+    "Sources: ONS, Bank of England, DMO and IBKR.\n\nAnalysis uses the cutoff shown above."
 )
 
 
@@ -342,7 +342,12 @@ elif page == "Policy engine":
         st.dataframe(f, hide_index=True)
 elif page == "Yield curves":
     st.subheader("SONIA OIS term structure")
-    f = pd.read_parquet(ROOT / "data/metadata/ois.parquet")
+    curve_path = ROOT / "data/metadata/ois.parquet"
+    if not curve_path.is_file():
+        st.info("Showing the saved interval forwards. Restore the source archive and run make research to browse historical curves.")
+        st.dataframe(table("ois_interval_forwards"), hide_index=True, width="stretch")
+        st.stop()
+    f = pd.read_parquet(curve_path)
     dates = sorted(f.date.dt.strftime("%Y-%m-%d").unique(), reverse=True)
     date = st.selectbox("Curve date", dates)
     selected = f[f.date.dt.strftime("%Y-%m-%d") == date]

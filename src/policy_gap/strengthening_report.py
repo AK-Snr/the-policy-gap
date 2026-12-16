@@ -140,6 +140,12 @@ def render() -> None:
     iv = table("monthly_iv")
     identification_figure(iv, DESTINATION / "monthly_identification.png")
     impact = iv[(iv.outcome == "log_monthly_gva") & (iv.horizon_months == 0)]
+    positive = sum(
+        bool(segments := json.loads(raw))
+        and all(lo is not None and lo > 0 for lo, _ in segments)
+        for raw in impact.ar95_exact_segments
+    )
+    post = table("post_impact_gva")
     first_rows = []
     for (sample, name), f in impact.groupby(["sample", "instrument"], sort=False):
         first_rows.append(
@@ -190,12 +196,46 @@ def render() -> None:
             f"| {label} | {int(row.active_events)} | {pounds(row.gross_pnl_gbp)} | {pounds(row.net_pnl_gbp)} |"
         )
     counts = summary["futures_event_coverage"]
+    stress = table("event_influence")
+    stress = stress[
+        (stress.information_set == "signal_time_refit") & (stress.spread_ticks == 1)
+    ].set_index("strategy")
+    daily = table("daily_metrics")
+    evaluation = daily[daily["sample"] == "evaluation"].set_index("strategy")
+    development = daily[daily["sample"] == "development"].set_index("strategy")
+    leader = evaluation.net_gbp.idxmax()
+    best = evaluation.loc[leader]
+    history = table("historical_ois_challenge")
+    earlier = history[history.strategy == "anchor"]
+    daily_rows = []
+    for name, row in evaluation.iterrows():
+        daily_rows.append(
+            f"| {name.replace('_', ' ').title()} | {pounds(development.loc[name, 'net_gbp'])} | {pounds(row.net_gbp)} | {pounds(row.double_gbp)} | {pounds(row.four_ticks_gbp)} | {pounds(row.drawdown_gbp)} | {row.adjusted_p:.3f} |"
+        )
     text = (
         f"""# The Policy Gap · Evidence addendum
 
-26 November 2026 · Personal research. Macro information cutoff 24 November. The market snapshot has its own capture date. The [protocol](../../research/strengthening/PROTOCOL.md) documents the comparisons, including refinements prompted by observed failures. The evaluation periods have already been examined.
+16 December 2026 revision · Personal research. Macro information cutoff 24 November. The market snapshot has its own capture date. The [protocol](../../research/strengthening/PROTOCOL.md) documents the comparisons, including refinements prompted by observed failures. The evaluation periods have already been examined.
 
 The monthly Bank Rate first stage is materially stronger than in the earlier quarterly specification. Longer-run output effects remain imprecise. Named futures prices now support a delayed-entry simulation across {counts["covered"]} meetings. The candidate's net simulated P&L was {pounds(replayed.loc["policy_gap", "net_pnl_gbp"])} with the central cost assumptions. Forecast combinations improve some targets, while the development evidence favours persistence for most prospective selections.
+
+## Daily SONIA futures
+
+The [daily protocol](../../research/strengthening/DAILY_PROTOCOL.md) fixes the candidate rules, costs and evaluation criteria. The development selector chose **{summary["daily_locked_choice"]}**. The monthly committee refits on completed outcomes and earned **{pounds(evaluation.loc["committee", "net_gbp"])}** over {int(best.sessions)} evaluation sessions. The committee lost {pounds(abs(development.loc["committee", "net_gbp"]))} in development. Previously examined history makes this an exploratory comparison.
+
+The anchor trades convergence of the implied rate toward the previous Bank Rate less 5 bp. Extrapolation takes the opposite side. Trend and reversal compare the same expiry over 5, 20 or 60 sessions. Signals use the preceding close. Each row shows one-contract historical mark P&L after fees and spreads. The standard case uses one tick plus £2 per round trip. Double and four-tick cases increase the spread. The evaluation runs from January through 20 November 2026.
+
+| Rule | 2025 net | 2026 net | Double | Four ticks | Max drawdown | Adjusted p |
+|---|---:|---:|---:|---:|---:|---:|
+"""
+        + "\n".join(daily_rows)
+        + f"""
+
+The highest 2026 net was **{leader.replace("_", " ")}**. Its development result was {pounds(development.loc[leader, "net_gbp"])}. Removing its best evaluation month leaves {pounds(best.ex_best_month_gbp)}. Its pointwise 95% block interval is {pounds(best.lower95)} to {pounds(best.upper95)}. The adjusted p uses the largest standardised centred profit across competing rules in each of 4,000 paired ten-session block draws. This resamples realised strategy returns with the fitted choices held fixed. **{summary["daily_screen_passes"]} rules passed** the joint cost, concentration and statistical screen. Funding, collateral and fill quality remain unmeasured. [Daily results](../../outputs/strengthening/tables/daily_metrics.csv) · [Selection dates](../../outputs/strengthening/tables/daily_selection.csv)
+
+### Earlier market regimes
+
+After observing the daily results, I checked the anchor against {len(earlier)} monthly windows from {earlier.entry.min()} to {earlier.exit.max()}. On this disjoint fitted-curve proxy, the rule earned {pounds(earlier.gross_gbp.sum())} gross and **{pounds(earlier.net_gbp.sum())} net**, with {pounds(earlier.double_gbp.sum())} under double spreads. Each window reprices a fixed 91-day forward starting 91 days after entry. The proxy uses a constant £25 per basis point and monthly turnover. These results challenge the stability of the 2026 gain across regimes. [Earlier OIS challenge](../../outputs/strengthening/tables/historical_ois_challenge.csv)
 
 ## Monetary policy identification
 
@@ -211,11 +251,15 @@ The author workbook adds the high-frequency instrument of Cesa-Bianchi, Thwaites
 
 The full-sample 12-lag impact first stage remains above 10 when leaving out any single calendar year. The minima are {influence["raw_target"]:.2f} for Target and {influence["monetary"]:.2f} for the information-separated instrument. Ten is a heuristic for relevance. Neither that statistic nor the fact that all {len(leads)} lead-placebo sets include zero verifies exclusion. The monthly outcome series come from revised vintages, and the UKMPD decomposition is treated as given.
 
+The same-month response is a warning for causal interpretation. **{positive} of {len(impact)}** output sets lie wholly above zero following a tightening. Monthly GVA includes activity before the announcement. Common news and central-bank information may also explain a positive association. A timing sensitivity measures cumulative growth from the meeting month to horizon h, removing the impact month's change. **{int(post.ar95_includes_zero.sum())} of {len(post)}** such sets include zero at 12–36 months. This change of outcome also removes any genuine immediate effect. [Timing sensitivity](../../outputs/strengthening/tables/post_impact_gva.csv)
+
 The exact inversion of the pointwise HAC Anderson–Rubin test includes zero in **{int(gva.ar95_includes_zero.sum())} of {len(gva)}** output specifications at 12–36 months. The lone exclusion is positive. At 12 months in the full sample with 12 lags, the sets are {full_ci}. These results support a more reliable first stage and give a direct measure of how much uncertainty remains about output.
 
 ![Monthly first stage and output response](monthly_identification.png)
 
 ## Forecast comparisons
+
+Development requires both the forecast origin and publication of its outcome before 1 January 2023. The correction excludes {summary["macro_boundary_embargo_rows"]:,} crossing prediction rows from both score samples. They become available for expanding-window estimation only after release. The archived ledger retains the earlier selections. The revision is a retrospective recalculation at the November data cutoff.
 
 Each later comparison uses the same model origins and realised releases. Repeated forecasts of a GDP quarter count together, with equal weight on each unique target. Block intervals use 2,000 paired draws. The intervals are pointwise and the searches cover multiple horizons and models.
 
@@ -239,7 +283,9 @@ Use the first subsequent quarterly SONIA accrual period and the rate signal two 
 |---|---:|---:|---:|
 """
         + "\n".join(market_rows)
-        + """
+        + f"""
+
+Removing the worst meeting changes the policy-gap net to {pounds(stress.loc["policy_gap", "without_worst_gbp"])}. Removing the best changes the matched short to {pounds(stress.loc["matched_short", "without_best_gbp"])}. Both signs depend on individual meetings. [Meeting influence](../../outputs/strengthening/tables/event_influence.csv)
 
 The sign of the policy-gap result is negative even before trading costs. The sample is short and the always-short comparator has directional rate exposure. This simulation uses historic daily marks and scenario costs. Executable validation requires contemporaneous side quotes at the entry and exit times, depth for the assumed size, verified fees and funding, and preferably actual execution records. Read-only market access leaves those items unverified.
 

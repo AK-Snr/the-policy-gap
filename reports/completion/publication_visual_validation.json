@@ -1,22 +1,19 @@
 {
   "status": "PASS",
-  "reviewed_at": "2026-11-26T12:52:03.179980+00:00",
-  "scope": "All PDF pages rendered to contact sheets; first paper page separately viewed at full size; layout/figure/table clipping review, not independent economic review",
+  "reviewed_at": "2026-12-16T23:20:02.564704+00:00",
+  "scope": "All 46 PDF pages rendered and inspected at contact-sheet scale. See outputs/completion/visual-qa/release-overview.jpg.",
   "observations": [
-    "22-page paper,5-page guide,two2-page memos and15-slide deck render",
-    "Unicode fonts embedded in PDFs",
-    "Figures placed alongside relevant research sections",
-    "Repeating table headings and page numbers visible",
-    "Presentation evidence charts reordered beside arguments; release judgement last",
-    "Workbook independently recalculated and26 table sheets/20,252 rows reconciled"
+    "22-page paper, five-page guide, two two-page memos and 15-slide presentation rendered.",
+    "Figures and appendix tables fit the pages at overview scale.",
+    "Six reconciliation formulas recalculated with LibreOffice."
   ],
   "artifact_sha256": {
-    "research_paper.pdf": "e5dbaeab490f19504254dba3377427c7ac6e884df3162b989ee57385c993be5e",
-    "learning_guide.pdf": "2066e4f4eaa1e0c32587a9685c893a1248e1e41223bf66abee0334940076c5dc",
-    "executive_memorandum.pdf": "73696e8a31b0e0f45f3b79bfba0388b87d88e6a1edbf763db2626459d2867ffb",
-    "monetary_policy_memorandum.pdf": "ddc314fe60cb97c3321f3864f1227a9854fbe26232f40d2eae08f9a7cca0340c",
-    "research_briefing.pdf": "bb997240f174521caaa478c1c5a068149dfa5e80563cbe185491446b90e7e6ac",
-    "research_briefing.pptx": "97eaf41158ac97389849f48a3772e37bb707b9c974cf211fc3fd667aba25415a",
-    "research_workbook.xlsx": "e10d9edcad10f418633389b0b9e5fe4da5f7d37d56be5a6781eb755eed4da097"
+    "research_paper.pdf": "f29cda31f01e5cab8f8d149f9e6836aa39edd3ba45ed25e5b72d60e8b8535fa6",
+    "learning_guide.pdf": "ec59e4d458589a11371cb7e11e1384f374d3a35b145843047f8668106c776f13",
+    "executive_memorandum.pdf": "d642a25ab1f1561541e6758030895c2ba7c279cded40121f614013d2084caabf",
+    "monetary_policy_memorandum.pdf": "66d0df03babd74e7554d68acb07ccf48ec716e306a79317dfce0f8ec3b6aa68e",
+    "research_briefing.pdf": "68ff3665a49452d364988813290b957d03544ff338e8ef90e4ece4a956f54ac4",
+    "research_briefing.pptx": "8b19c8cdc5d6d82d8592691003fc275bdb382a9496f3103c4251ff40d242e221",
+    "research_workbook.xlsx": "d08b1aea4b44e0ce4d18ce6f3fd5d63142a0f55870c4e8d7bcc715e3c868f9bf"
   }
 }

@@ -130,6 +130,20 @@ def univariate_forecasts(y: pd.Series, target: pd.Period) -> dict:
     }
 
 
+def evaluation_sample(frame: pd.DataFrame) -> np.ndarray:
+    """Keep crossing forecasts for real-time fitting but exclude them from scoring."""
+    boundary = pd.Timestamp("2023-01-01", tz="UTC")
+    origins = pd.to_datetime(frame.origin, utc=True, format="mixed")
+    releases = pd.to_datetime(frame.target_available_at, utc=True, format="mixed")
+    if origins.isna().any() or releases.isna().any() or (releases <= origins).any():
+        raise ValueError("Each historical target needs a release after the forecast")
+    return np.select(
+        [releases < boundary, origins >= boundary],
+        ["pre_2023_development", "secondary_2023_plus"],
+        default="boundary_embargo",
+    )
+
+
 def forecast_lab(obs: pd.DataFrame, cutoff: str) -> dict[str, pd.DataFrame]:
     end = pd.Timestamp(cutoff)
     source = obs[obs.series.isin(TARGETS)].copy()
@@ -255,6 +269,7 @@ def forecast_lab(obs: pd.DataFrame, cutoff: str) -> dict[str, pd.DataFrame]:
                         "model": model,
                         "horizon_months": horizon,
                         "origin": row.origin,
+                        "target_available_at": row.target_available_at,
                         "period": row.period,
                         "coverage_nominal": level,
                         "lower": lo,
@@ -285,11 +300,10 @@ def forecast_lab(obs: pd.DataFrame, cutoff: str) -> dict[str, pd.DataFrame]:
                 current.loc[ix, "forecast"] + q
             )
         current.loc[ix, "calibration_n"] = len(earlier)
-    f["sample"] = np.where(
-        f.origin < "2023-01-01", "pre_2023_development", "secondary_2023_plus"
-    )
+    f["sample"] = evaluation_sample(f)
+    scored = f[f["sample"] != "boundary_embargo"]
     scores = []
-    for (series, model, horizon, sample), g in f.groupby(
+    for (series, model, horizon, sample), g in scored.groupby(
         ["series", "model", "horizon_months", "sample"]
     ):
         scores.append(
@@ -311,13 +325,10 @@ def forecast_lab(obs: pd.DataFrame, cutoff: str) -> dict[str, pd.DataFrame]:
             }
         )
     bands = pd.DataFrame(interval_rows)
-    bands["sample"] = np.where(
-        bands.origin < "2023-01-01", "pre_2023_development", "secondary_2023_plus"
-    )
+    bands["sample"] = evaluation_sample(bands)
     coverage = (
-        bands.groupby(
-            ["series", "model", "horizon_months", "sample", "coverage_nominal"]
-        )
+        bands[bands["sample"] != "boundary_embargo"]
+        .groupby(["series", "model", "horizon_months", "sample", "coverage_nominal"])
         .agg(
             n=("covered", "size"),
             empirical_coverage=("covered", "mean"),
@@ -327,10 +338,10 @@ def forecast_lab(obs: pd.DataFrame, cutoff: str) -> dict[str, pd.DataFrame]:
         .reset_index()
     )
     paired = []
-    baseline = f[f.model == "unchanged"]
-    for (series, model, horizon, sample), g in f[f.model != "unchanged"].groupby(
-        ["series", "model", "horizon_months", "sample"]
-    ):
+    baseline = scored[scored.model == "unchanged"]
+    for (series, model, horizon, sample), g in scored[
+        scored.model != "unchanged"
+    ].groupby(["series", "model", "horizon_months", "sample"]):
         b = baseline[
             (baseline.series == series)
             & (baseline.horizon_months == horizon)

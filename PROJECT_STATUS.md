@@ -1,4 +1,6 @@
-# Research status — 24 November 2026
+# Research status — 16 December 2026
+
+The [December addendum](reports/strengthening/research_addendum.md) covers daily SONIA signals, monthly walk-forward selection, an earlier fitted-curve challenge, meeting sensitivity and the corrected forecast split. The development selector chose cash. All active alternatives failed the joint robustness screen. The table below describes the November core study at its original information cutoff.
 
 The expanded public-data study is implemented. Final release evidence is in reports/completion/validation_record.md and release_validation.json. Institutional execution/independent-human-validation acceptance is not claimed.
 

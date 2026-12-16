@@ -183,7 +183,9 @@ def observations() -> pd.DataFrame:
     f = pd.concat(frames, ignore_index=True).drop_duplicates(
         ["series", "period", "vintage"]
     )
-    f.to_parquet(ROOT / "data/processed/completion/observations.parquet", index=False)
+    destination = ROOT / "data/processed/completion/observations.parquet"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    f.to_parquet(destination, index=False)
     return f
 
 

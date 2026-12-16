@@ -57,7 +57,7 @@ def test_archived_forecast_cannot_use_target_revision():
 
 def test_source_cache_hashes():
     manifest = ROOT / "data/metadata/manifest.json"
-    if not manifest.exists():
+    if not manifest.exists() or not (ROOT / "data/raw").exists():
         pytest.skip("Run ingestion for source-cache checks")
     for record in json.loads(manifest.read_text()):
         path = ROOT / record["path"]

@@ -152,7 +152,7 @@ def test_dmo_conventional_price_example_independent_oracle():
 
 
 def test_real_archive_schema_and_gilt_validation():
-    p = ROOT / "data/processed/completion/gilt_validation.csv"
+    p = ROOT / "outputs/completion/tables/gilt_price_validation.csv"
     if not p.exists():
         pytest.skip("Run completion data analysis")
     f = pd.read_csv(p)
@@ -175,6 +175,8 @@ def test_official_calendar_not_uniform_or_invented():
         realised_additions,
     )
 
+    if not (ROOT / "data/raw/completion").exists():
+        pytest.skip("Restore the completion source archive for the official calendar")
     calendar = official_calendar(ROOT / "data/raw/completion/mpc_calendar.html")
     assert len(calendar) == 16
     future = calendar[calendar.date > "2026-11-24"]

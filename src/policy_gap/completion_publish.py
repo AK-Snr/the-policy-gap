@@ -302,7 +302,7 @@ def pdf_document(
             story.append(
                 Paragraph(escape(paragraph).replace("\n", "<br/>"), styles["BodyText"])
             )
-            story.append(Spacer(1, 7))
+            story.append(Spacer(1, 6))
         if figs and heading in figs:
             items = (
                 figs[heading] if isinstance(figs[heading], list) else [figs[heading]]
@@ -974,7 +974,7 @@ def publish() -> None:
             "5.1. Six-target, multi-horizon model comparison",
             (
                 f"The expanded forecasting laboratory produces {summary['macro_lab_predictions']:,} chronological predictions across six targets and eleven fixed candidates. Calendar horizons are current period and 1/3/6/12 months for monthly series, or current quarter and 3/6/12 months for GDP. Persistence, mean, seasonal naive, moving average, AR(1), ARIMA random walk with drift, ridge/Elastic Net autoregressions, ridge/static-factor bridges and a calibrated local-level filter use historical as-of features and only already-published training labels. No advanced-model superiority is presumed.\n\n"
-                "All candidates are compared on matched origins. MAE, RMSE, bias, directional accuracy, seasonal MASE, rolling interval coverage/width and endpoint quantile loss are retained. Pre-2023 MAE chooses the current model separately by target and horizon. The later sample is secondary; repeated GDP targets are counted separately from forecast origins, and overlapping-horizon HAC tests are exploratory without multiplicity adjustment. The static factor bridge is not a full dynamic-factor likelihood; the release-age bridge is not a fitted MIDAS polynomial. Technical documentation specifies every fixed penalty and filter assumption.\n\n"
+                "All candidates are compared on matched origins. MAE, RMSE, bias, directional accuracy, seasonal MASE, rolling interval coverage/width and endpoint quantile loss are retained. Development MAE requires forecasts and outcomes published before 2023. Later tests are exploratory. GDP targets may repeat across origins. HAC tests omit multiplicity adjustment. The static factor bridge is not a full dynamic-factor likelihood; the release-age bridge is not a fitted MIDAS polynomial. Technical documentation specifies every fixed penalty and filter assumption.\n\n"
                 "Results vary by target and horizon. Some bridge models modestly improve core/services inflation point errors; simple benchmarks remain competitive elsewhere, and every failed challenger is preserved. Wide GDP intervals and sparse independent target periods limit claims of improvement. There is no single model demonstrated to perform exceptionally across the full mandate."
             ),
         ),

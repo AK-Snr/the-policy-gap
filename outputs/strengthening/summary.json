@@ -268,6 +268,10 @@
     }
   ],
   "monthly_iv_specifications": 693,
+  "macro_boundary_embargo_rows": 2013,
+  "daily_locked_choice": "cash",
+  "daily_screen_passes": 0,
+  "daily_protocol_sha256": "14beccf0adfe7d9f80987eda8fb071bbb2f7263b8279d5062a29e944f22c0430",
   "broker_quotes": 4,
   "broker_quotes_gbp_spreads": [
     6.25,

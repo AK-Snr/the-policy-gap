@@ -6,7 +6,20 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
-The [November evidence addendum](reports/strengthening/research_addendum.md) adds monthly identification with published comparison instruments, target-weighted forecast validation, and a delayed-entry simulation on named ICE SONIA futures. It includes the measured first-stage gains, remaining output uncertainty and the costed results.
+## December 2026 research update
+
+The [revised study](reports/strengthening/research_addendum.md) reports the full daily SONIA strategy comparison, the original 16-meeting loss and a test across earlier rate regimes. Open **Relative value → Daily SONIA futures** in the dashboard to explore the evaluation period, candidate rules and assumed costs.
+
+| Simulated net P&L per contract | 2025 development | 2026 through 20 November | 2026 double spread |
+|---|---:|---:|---:|
+| Policy-rate convergence | −£345.50 | £1,229.50 | £1,179.50 |
+| Five-session trend | −£197.50 | £1,000.00 | £687.50 |
+| Monthly walk-forward committee | −£743.00 | £282.50 | £95.00 |
+| Development selection for 2026 | — | £0.00 | £0.00 |
+
+The development selector chose cash. The most profitable 2026 comparison had an adjusted p of 0.577 and a block interval spanning losses. An earlier monthly OIS proxy for the convergence rule lost £2,400.31 across 188 windows. The [simulation protocol](research/strengthening/DAILY_PROTOCOL.md) documents execution timing, roll costs and inference. The [complete results](outputs/strengthening/tables/daily_metrics.csv) include every failed rule.
+
+Development scoring now requires outcomes published before 2023. The 2,013 crossing predictions remain in the archive with the label `boundary_embargo`. Eight expanded model choices changed. The corrected combination selects the three-month headline CPI ridge forecast and uses persistence for the other 28 pairs. The ledger retains all earlier records. The [monthly sensitivity](outputs/strengthening/tables/post_impact_gva.csv) removes the announcement month's output change and the [event analysis](outputs/strengthening/tables/event_influence.csv) measures dependence on the best and worst meetings.
 
 ## Research
 
@@ -34,21 +47,18 @@ The addendum uses `outputs/strengthening/tables/` and `data/metadata/strengtheni
 
 ## Reproduce
 
-Tested on macOS arm64/Python 3.14.7 with pinned dependencies:
+Use Python 3.14 with the pinned dependencies. For the complete replay, supply the project root containing the original private archive. The restore command verifies every payload against the existing registration and preserves the original timestamps.
 
 ```sh
-make setup          # once: environment and dependencies
-make ingest         # original source cache
-make extra-data     # additional primary sources
-make research       # original development study
-make holdout        # frozen archived forecasting evaluation
-make study          # expanded calculations/database
-make publish        # reports/deck/workbook/documentation
-make verify-release # tests/lint, hashes, repeated tables, reconciliations
-make dashboard      # localhost:8501; Ctrl-C stops the server
+make setup
+make restore ARCHIVE="/path/to/original-project"
+make reproduce
+make dashboard
 ```
 
-`make reproduce` runs the calculation/publication/release sequence. Missing raw sources require network access; cached computation is offline. Publication needs LibreOffice (`POLICY_GAP_SOFFICE`, PATH or bundled desktop runtime); release checks use `pdfinfo`. Browser/publication review records describe actual observations. Changed data/code require renewed review.
+`make reproduce` rebuilds the original, frozen holdout and expanded calculations, checks the reviewed publication files, then regenerates and verifies the addendum. Release checks require `pdfinfo`. To regenerate publications separately use `make publish` with LibreOffice and renew the visual evidence for the resulting files. The export includes the reviewed publications.
+
+For a public-only replay, `make ingest` and `make extra-data` restore the two public manifests from an ARCHIVE or the registered URLs. A changed response fails verification and requires the archived vintage. Then run `make research`, `make holdout`, `make study` and `make verify-release`. The broker capture is required for `make strengthen` and `make verify-strengthening`. The dashboard can use saved tables without the cache, with snapshot and interval-forward views in place of historical browsing. Release verification requires the full public sources and rejects skipped tests.
 
 ## Evidence limits
 

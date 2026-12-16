@@ -343,6 +343,7 @@ def run() -> None:
         frame.to_csv(table_dir / (name + ".csv"), index=False)
     seasoned = validation[validation.seasoned_regular_schedule]
     summary = {
+        "macro_boundary_embargo_rows": int(tables["macro_lab_forecasts"]["sample"].eq("boundary_embargo").sum()),
         "as_of": config["as_of"],
         "source_payloads": len(records),
         "additional_source_payloads": len(records) - 186,

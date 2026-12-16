@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
+from policy_gap.macro_lab import evaluation_sample
 from policy_gap.uncertainty import residual_quantile
 
 DEV = "pre_2023_development"
@@ -104,6 +105,7 @@ def eligible_history(labels: pd.DataFrame, origin: pd.Timestamp) -> pd.DataFrame
 def combine_forecasts(
     forecasts: pd.DataFrame, current: pd.DataFrame
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    forecasts = forecasts.assign(sample=evaluation_sample(forecasts))
     rows, audit, live = [], [], []
     for (series, horizon), group in forecasts.groupby(["series", "horizon_months"]):
         f = group.assign(
@@ -191,6 +193,8 @@ def combine_forecasts(
 
 def forecast_scores(combinations: pd.DataFrame) -> pd.DataFrame:
     """Make unique target periods, not repeated origins, the unit of comparison."""
+    combinations = combinations.assign(sample=evaluation_sample(combinations))
+    combinations = combinations[combinations["sample"] != "boundary_embargo"]
     rng = np.random.default_rng(20261126)
     rows = []
     for (series, horizon, sample), group in combinations.groupby(
