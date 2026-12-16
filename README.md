@@ -8,7 +8,7 @@ The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with
 
 ## December 2026 research update
 
-The [regime stability review](reports/strengthening/regime_stability.md) compares 14 daily series and six monthly series across easing, flat and tightening periods. Every active daily alternative lost money in at least one regime with double spreads. Only nine tightening sessions were observed. Run `make regimes` after restoring the complete study to reproduce the comparison.
+The [regime stability review](reports/strengthening/regime_stability.md) compares 14 daily series and six monthly series across easing, flat and tightening periods. Every active daily alternative lost money in at least one regime with double spreads. Only nine tightening sessions were observed. Run `make regimes` after restoring the complete study to reproduce the comparison. The [earlier contract replay](research/strengthening/REGIME_PROTOCOL.md#earlier-ice-contract-replay) accepts additional individual SO3 archives.
 
 The [revised study](reports/strengthening/research_addendum.md) reports the full daily SONIA strategy comparison, the original 16-meeting loss and a test across earlier rate regimes. Open **Relative value → Daily SONIA futures** in the dashboard to explore the evaluation period, candidate rules and assumed costs.
 

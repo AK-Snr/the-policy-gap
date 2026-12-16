@@ -28,7 +28,9 @@ RULES = (
 )
 
 
-def daily_panel(bars, registry, sessions, bank):
+def daily_panel(
+    bars, registry, sessions, bank, *, first="2024-11-27", last="2026-11-20"
+):
     """Identify the expiry by calendar before consulting eligible observations."""
     curve = registry[registry.family == "sonia_3m"].copy()
     curve["start"] = curve.contract_month.map(third_wednesday)
@@ -39,7 +41,7 @@ def daily_panel(bars, registry, sessions, bank):
         index="session_date", columns="contract_id", values="close"
     )
     prices.index = pd.to_datetime(prices.index)
-    dates = sessions[(sessions >= "2024-11-27") & (sessions <= "2026-11-20")]
+    dates = sessions[(sessions >= first) & (sessions <= last)]
     if not dates.is_monotonic_increasing or not dates.is_unique or len(dates) < 63:
         raise ValueError("Expected an ordered session calendar with sufficient history")
     prices = prices.reindex(dates)

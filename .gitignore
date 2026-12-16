@@ -10,3 +10,4 @@ data/metadata/*.parquet
 data/processed/
 outputs/strengthening/private/
 .DS_Store
+outputs/archive_replay/
