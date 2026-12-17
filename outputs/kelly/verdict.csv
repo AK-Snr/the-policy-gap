@@ -1,0 +1,2 @@
+predicts_rates,double_spread_positive_every_sample,positive_without_best_month_every_sample,proxy_deflated_sharpe,proxy_bootstrap,profitable
+False,False,False,False,False,False
