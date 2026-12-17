@@ -54,3 +54,14 @@ The combined portfolio is **profitable** only if all of these hold over 2013–2
 Also report the deflated Sharpe ratio against 100 trials, the number of all trading rules recorded in the project. The result has **alpha** if the intercept of the benchmark regression is positive with one-sided Newey–West p below .05.
 
 Score once. No universe, rule, parameter, cost, window or threshold changes after scoring.
+
+## Implementation notes, added before scoring
+
+Written after the code and its synthetic-data tests, and after a data check that looked only at coverage, carry levels, contract volatility and cost per contract. No return was computed.
+
+- The forecast diversification multiplier is 1 until the pooled history holds 512 days of rule forecasts.
+- Once a carry price has been missing for more than five days, the smoothed carry forecast keeps its last value until carry prices return. Daily carry is missing on 64% of 2013–2024 days for Buxl, 58% for the Canadian 10-year, 34% for OAT, 26% for Schatz and 25% for the US 5-year.
+- A market also needs an exchange rate to pounds before it can trade. Euro rates start in September 1999 and yen and Canadian dollar rates in March 1991, which only affects the full-history result.
+- On days a market has no price, its position is held and it does not trade.
+- One-sided bootstrap p-values use 4,000 paired circular block resamples, with the project's fixed seed.
+- Typical cost of one contract traded, in units of its annual volatility: 0.024 for Euribor, 0.008 for Schatz, 0.005 for SOFR and at most 0.003 for the others.

@@ -1,5 +1,5 @@
 PY = .venv/bin/python
-.PHONY: forecast-record forecast-score forecast-verify kelly models deferred regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
+.PHONY: carry-trend forecast-record forecast-score forecast-verify kelly models deferred regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
 setup:
 	python3 -m venv .venv
 	$(PY) -m pip install -r requirements-completion.lock
@@ -43,6 +43,7 @@ reproduce:
 	$(MAKE) regimes
 	$(MAKE) models
 	$(MAKE) kelly
+	$(MAKE) carry-trend
 
 deferred:
 	$(PY) -m policy_gap.deferred
@@ -52,6 +53,9 @@ models:
 
 kelly:
 	$(PY) -m policy_gap.rate_kelly
+
+carry-trend:
+	$(PY) -m policy_gap.carry_trend
 
 forecast-record:
 	$(PY) -m policy_gap.forecast_log record
