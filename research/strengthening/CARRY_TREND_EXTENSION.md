@@ -1,0 +1,58 @@
+# Carry and trend on later IBKR prices · 17 December 2026
+
+Freeze before fetching. The [carry and trend study](CARRY_TREND_PROTOCOL.md) stopped on 28 March 2024, where its price history ends. This extension scores the same frozen strategy on later prices from the user's Interactive Brokers connection. No rule, parameter, market, cost or weight changes.
+
+## What was seen before freezing
+
+While checking coverage I saw: daily closes of the December 2026 Bund contract from March to December 2026; monthly bars of the December 2024 and December 2025 US 10-year contracts; and monthly bars of the September 2025 Bund contract. No strategy position or return was computed from them.
+
+## Data
+
+- **Source.** The Interactive Brokers connector, daily bars of the representative contract for each expiry, regular trading hours, field `Last`. A request reaches back at most two years, and expired contracts are listed only for about two years after expiry. Prices from April to December 2024 are therefore unavailable.
+- **Copying.** The connector returns data only into the conversation. I copy each contract's bar time stamps and closing prices verbatim into `data/raw/carry_trend_ibkr/<market>/<YYYYMM>.json`, with its contract id, exchange and request period. Each file holds the bars from 14 days before the contract is first needed to 14 days after it is last needed, or the whole response if it is shorter. SHA-256 digests of every file are recorded once all files exist and are checked on every run.
+- **Trading date.** The exchange's local date twelve hours after a bar's time stamp, so an evening session opening counts towards the next trading day.
+- **Exchange rates.** Bank of England daily spot rates (series XUDLERS, XUDLUSS, XUDLJYS and XUDLCDS), downloaded by script, used after the pysystemtrade rates end on 29 March 2024.
+- **Copy checks, before scoring.** Every file must have increasing weekday dates. A bar is flagged if its daily change, or the daily change in its spread to an adjacent contract on the same day, exceeds eight times that series' median absolute daily change. Flagged bars are compared with a second request for that contract. Bars that match are kept; bars that do not are corrected to the second request and reported.
+
+## Contracts and continuous prices
+
+The roll schedule follows pysystemtrade's `rollconfig.csv` at the pinned commit. Every market uses the March, June, September and December cycle. Each contract has an approximate expiry on a fixed day of its month. A contract is held until that expiry plus the roll offset in calendar days, and carry uses the adjacent contract:
+
+| Markets | Roll offset | Carry contract | Expiry day |
+|---|---:|---|---:|
+| Schatz, Bobl, Bund, Buxl, OAT, BTP | −5 | next | 6 |
+| Long Gilt | −5 | next | 28 |
+| JGB | −20 | next | 15 |
+| Canadian 10-year | −20 | next | 20 |
+| US 2-, 5-, 10- and 20-year | −25 | next | 19 |
+| SOFR | −1,000 | previous | 18 |
+| Euribor | −700 | previous | 15 |
+| SONIA | −1,000 | previous | 9 |
+
+Over 2019–2024 this calendar rule matches the recorded held contract on 90–98% of days for the 13 bond markets, which differ only by a few days around each roll. The recorded short-rate rolls were irregular and agree on only 16–77% of days; the extension uses the configured rule.
+
+If IBKR has no history for a scheduled contract, the next contract in the cycle replaces it in both roles.
+
+The back-adjusted price changes each day by the change in the contract held at the previous close, so rolls add no jump. The carry gap is the held price minus the carry price, divided by the years between them, as in the frozen study.
+
+## The gap
+
+The IBKR segment starts on 2 January 2025, so 28 March 2024 to 2 January 2025 has no prices. The IBKR segment is shifted so that its first price equals the last frozen price: the gap counts as one day with no price change. Positions earn nothing across it, volatility sees a zero change, and the moving averages resume from their March 2024 values. The first day after the gap is charged a roll on every open position, as the held contract changes.
+
+The moving averages need time to forget the stale March 2024 state. **2 January to 31 March 2025 is burn-in and is not scored.** After three months the slowest trend average still holds about 60% of its pre-gap state, so the slow trend rule is partly stale through 2025. This uses no future information; it is what a trader who stopped watching for nine months would have.
+
+## Code
+
+`carry_trend.py` is unchanged except that its yearly scalars and diversification multipliers now extend to the last year present in the data instead of stopping in 2024. Its original outputs must reproduce byte for byte. Costs, weights and the 20% risk target are as frozen. A market with no usable IBKR data for the scoring window is reported and dropped, and the frozen equal weighting applies to the rest.
+
+## Scoring, 1 April 2025 to 16 December 2026
+
+Report the combined, trend-only, carry-only and always-long portfolios, the combined portfolio with double spreads, each year, each market, and the alpha regression on always-long.
+
+About 1.7 years of returns cannot establish a Sharpe ratio of 0.62: the standard error is about 0.77. The tests therefore ask whether the edge clearly persisted or clearly broke:
+
+- **Positive:** net return above zero, with normal and with double spreads.
+- **Consistent with the backtest:** a one-sided test that the true Sharpe ratio is below 0.62, using the Newey–West standard error at 10 lags, does not reject at .05. The null mean is 0.62 times the holdout's own daily volatility, divided by √252.
+- **Significant on its own:** Newey–West p below .05 against zero. This needs a Sharpe ratio above about 1.3 and is not expected.
+
+The verdict is **held up out of sample** if it is positive and consistent, **broke down** if the consistency test rejects, and **inconclusive** otherwise. The original verdict stays failed either way, because the deflated Sharpe bar concerned 2013–2024. Score once, with no changes afterwards.

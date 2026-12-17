@@ -164,10 +164,15 @@ def raw_forecasts(frame: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
+def last_year(pooled: pd.DataFrame) -> int:
+    """Estimate through 2024, or later when the data run past it."""
+    return max(PRIMARY[1].year, int(pooled.index.year.max()))
+
+
 def yearly_scalars(raw: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Scalar for year Y from pooled forecasts up to the end of Y-1."""
     pooled = pd.concat([f[RULES] for f in raw.values()])
-    years = range(pooled.index.year.min(), PRIMARY[1].year + 1)
+    years = range(pooled.index.year.min(), last_year(pooled) + 1)
     rows = {}
     for year in years:
         history = pooled[pooled.index.year < year]
@@ -194,7 +199,7 @@ def yearly_fdm(forecasts: dict[str, pd.DataFrame], weights: dict) -> pd.Series:
     w = np.array([weights[r] for r in rules])
     pooled = pd.concat([f[rules] for f in forecasts.values()]).dropna()
     out = {}
-    for year in range(pooled.index.year.min(), PRIMARY[1].year + 1):
+    for year in range(pooled.index.year.min(), last_year(pooled) + 1):
         history = pooled[pooled.index.year < year]
         if len(history) < 2 * 256 or len(rules) == 1:
             out[year] = 1.0

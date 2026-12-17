@@ -1,0 +1,240 @@
+"""Score the frozen carry and trend study on later IBKR prices.
+
+See CARRY_TREND_EXTENSION.md. Contract histories were copied from the
+Interactive Brokers connector into data/raw/carry_trend_ibkr, one JSON file per
+contract, and are verified against research/strengthening/carry_trend_ibkr_inputs.json.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+from policy_gap import carry_trend as ct
+
+RAW = ct.ROOT / "data/raw/carry_trend_ibkr"
+DIGESTS = ct.ROOT / "research/strengthening/carry_trend_ibkr_inputs.json"
+OUT = ct.ROOT / "outputs/carry_trend_ibkr"
+SEGMENT_START = pd.Timestamp("2025-01-02")
+SCORE_START = pd.Timestamp("2025-04-01")
+END = pd.Timestamp("2026-12-16")
+BACKTEST_SHARPE = 0.62
+FX_URL = (
+    "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp"
+    "?csv.x=yes&Datefrom=01/Jan/2024&Dateto=17/Dec/2026"
+    "&SeriesCodes=XUDLERS,XUDLUSS,XUDLJYS,XUDLCDS&CSVF=TN&UsingCodes=Y"
+)
+# pysystemtrade rollconfig.csv at the pinned commit: roll offset and carry
+# offset in the HMUZ cycle, and the approximate expiry day of the month.
+ROLLS = {
+    "SHATZ": (-5, 1, 6),
+    "BOBL": (-5, 1, 6),
+    "BUND": (-5, 1, 6),
+    "BUXL": (-5, 1, 6),
+    "OAT": (-5, 1, 6),
+    "BTP": (-5, 1, 6),
+    "GILT": (-5, 1, 28),
+    "JGB": (-20, 1, 15),
+    "CAD10": (-20, 1, 20),
+    "US2": (-25, 1, 19),
+    "US5": (-25, 1, 19),
+    "US10": (-25, 1, 19),
+    "US20": (-25, 1, 19),
+    "SOFR": (-1000, -1, 18),
+    "EURIBOR": (-700, -1, 15),
+    "SONIA3": (-1000, -1, 9),
+}
+ZONES = {
+    "EUREX": "Europe/Berlin",
+    "ICEEU": "Europe/London",
+    "OSE.JPN": "Asia/Tokyo",
+    "CDE": "America/Toronto",
+    "CBOT": "America/Chicago",
+    "CME": "America/Chicago",
+}
+
+
+# Roll schedule.
+
+
+def quarters(first: int, last: int) -> list[int]:
+    """HMUZ contract codes (YYYYMM00) from year first to year last."""
+    return [(y * 100 + m) * 100 for y in range(first, last + 1) for m in (3, 6, 9, 12)]
+
+
+def roll_dates(market: str, codes: list[int]) -> pd.DatetimeIndex:
+    offset, _, day = ROLLS[market]
+    expiry = pd.DatetimeIndex(
+        [pd.Timestamp(c // 10000, c // 100 % 100, day) for c in codes]
+    )
+    return expiry + pd.Timedelta(days=offset)
+
+
+def schedule(market: str, dates: pd.DatetimeIndex, missing=()) -> pd.DataFrame:
+    """Held and carry contract on each date by the calendar roll rule.
+
+    A contract is held until its roll date; carry is the adjacent contract in the
+    cycle. A contract with no history is replaced by the next one in the cycle,
+    in both roles.
+    """
+    _, carry_offset, _ = ROLLS[market]
+    codes = quarters(dates[0].year - 1, dates[-1].year + 5)
+    rolls = roll_dates(market, codes)
+    index = np.searchsorted(rolls.values, dates.values, side="right")
+    held = np.array(codes)[index]
+    carry = np.array(codes)[index + carry_offset]
+
+    def present(code):
+        while code in missing:
+            code = codes[codes.index(code) + 1]
+        return code
+
+    return pd.DataFrame(
+        {"held": [present(c) for c in held], "carry": [present(c) for c in carry]},
+        index=dates,
+    )
+
+
+def fetch_plan(missing: dict[str, tuple] | None = None) -> pd.DataFrame:
+    """Contracts each market needs, and the dates each is used."""
+    days = pd.bdate_range(SEGMENT_START, END)
+    rows = []
+    for market in ct.MARKETS:
+        plan = schedule(market, days, (missing or {}).get(market, ()))
+        for code in sorted(set(plan.held) | set(plan.carry)):
+            used = plan.index[(plan.held == code) | (plan.carry == code)]
+            rows.append(
+                {
+                    "market": market,
+                    "contract": code,
+                    "first_used": used[0].date(),
+                    "last_used": used[-1].date(),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+# Inputs.
+
+
+def trading_date(stamp: str, exchange: str) -> pd.Timestamp:
+    """Local exchange date twelve hours after the bar's time stamp."""
+    when = pd.Timestamp(stamp).tz_convert(ZoneInfo(ZONES[exchange]))
+    return (when + pd.Timedelta(hours=12)).tz_localize(None).normalize()
+
+
+def read_contract(path: Path) -> pd.Series:
+    record = json.loads(path.read_text())
+    dates = [trading_date(t, record["exchange"]) for t in record["time"]]
+    close = pd.Series(record["close"], index=pd.DatetimeIndex(dates), dtype=float)
+    if close.index.duplicated().any() or not close.index.is_monotonic_increasing:
+        raise ValueError(f"Dates out of order in {path}")
+    if (close.index.day_of_week >= 5).any():
+        raise ValueError(f"Weekend bar in {path}")
+    return close
+
+
+def verify_inputs() -> None:
+    paths = sorted(RAW.rglob("*.json")) + [RAW / "boe_fx.csv"]
+    digests = {
+        str(p.relative_to(RAW)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in paths
+    }
+    if DIGESTS.exists():
+        if json.loads(DIGESTS.read_text()) != digests:
+            raise ValueError("IBKR inputs differ from the recorded digests")
+    else:
+        DIGESTS.write_text(json.dumps(digests, indent=1, sort_keys=True) + "\n")
+
+
+def fetch_fx() -> None:
+    path = RAW / "boe_fx.csv"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        request = urllib.request.Request(
+            FX_URL, headers={"User-Agent": "Mozilla/5.0 (PolicyGap research)"}
+        )
+        with urllib.request.urlopen(request, timeout=120) as response:
+            path.write_bytes(response.read())
+
+
+def extended_fx() -> dict[str, pd.Series]:
+    """US dollars per unit, pysystemtrade to March 2024 then Bank of England."""
+    boe = pd.read_csv(RAW / "boe_fx.csv")
+    boe.index = pd.to_datetime(boe.pop("DATE"), format="%d %b %Y")
+    usd_per_gbp = boe.XUDLUSS
+    later = {
+        "GBP": usd_per_gbp,
+        "EUR": usd_per_gbp / boe.XUDLERS,
+        "JPY": usd_per_gbp / boe.XUDLJYS,
+        "CAD": usd_per_gbp / boe.XUDLCDS,
+    }
+    out = {}
+    for code, series in later.items():
+        early = ct.daily_last(
+            pd.read_csv(ct.RAW / f"fx/{code}USD.csv", parse_dates=["DATETIME"])
+        ).PRICE
+        out[code] = pd.concat([early, series[series.index > early.index[-1]]])
+    return out
+
+
+# Continuous prices.
+
+
+def market_segment(market: str) -> pd.DataFrame:
+    """Back-adjusted price, held contract and annualised roll from IBKR closes."""
+    folder = RAW / market
+    closes = {int(p.stem) * 100: read_contract(p) for p in folder.glob("*.json")}
+    plan = fetch_plan(MISSING).query("market == @market")
+    missing = set(plan.contract) - set(closes)
+    if missing:
+        raise ValueError(f"{market} lacks contracts {sorted(missing)}")
+    days = pd.DatetimeIndex(sorted(set().union(*[c.index for c in closes.values()])))
+    days = days[(days >= SEGMENT_START) & (days <= END)]
+    roles = schedule(market, days, MISSING.get(market, ()))
+    price = pd.Series(
+        [closes[h].get(d, np.nan) for d, h in zip(days, roles.held)], index=days
+    )
+    carry = pd.Series(
+        [closes[c].get(d, np.nan) for d, c in zip(days, roles.carry)], index=days
+    )
+    # Each day's change is earned by the contract held at the previous close.
+    change = pd.Series(np.nan, index=days)
+    previous = None
+    for d, h in zip(days, roles.held):
+        if previous is not None:
+            p_day, p_held = previous
+            old = closes[p_held]
+            if d in old.index and p_day in old.index:
+                change[d] = old[d] - old[p_day]
+        if not np.isnan(price[d]):
+            previous = (d, h)
+    keep = price.notna()
+    adjusted = change.fillna(0)[keep].cumsum()
+    years = (ct.months(roles.carry) - ct.months(roles.held)) / 12
+    annual_roll = (price - carry) / years
+    return pd.DataFrame(
+        {
+            "price": adjusted,
+            "contract": roles.held[keep],
+            "annual_roll": annual_roll[keep].ffill(limit=5),
+        }
+    )
+
+
+def spliced(market: str) -> pd.DataFrame:
+    """Frozen history, then the IBKR segment shifted to make the gap a zero change."""
+    early = ct.load_market(market)
+    later = market_segment(market)
+    later["price"] += early.price.iloc[-1] - later.price.iloc[0]
+    return pd.concat([early, later])
+
+
+MISSING: dict[str, tuple] = {}
