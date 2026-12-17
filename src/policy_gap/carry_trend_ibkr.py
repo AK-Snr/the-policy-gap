@@ -24,6 +24,18 @@ DIGESTS = ct.ROOT / "research/strengthening/carry_trend_ibkr_inputs.json"
 OUT = ct.ROOT / "outputs/carry_trend_ibkr"
 SEGMENT_START = pd.Timestamp("2025-01-02")
 SCORE_START = pd.Timestamp("2025-04-01")
+# Amendment 1: daily history before 18 December 2025 is unavailable for these.
+LATE_MARKETS = ("SHATZ", "BOBL", "BUND", "BUXL", "OAT", "BTP", "GILT", "JGB")
+LATE_MARKETS += ("EURIBOR", "SONIA3")
+LATE_START = pd.Timestamp("2026-01-02")
+LATE_SCORE_START = pd.Timestamp("2026-04-01")
+PRIMARY_MARKETS = tuple(m for m in ct.MARKETS if m not in LATE_MARKETS)
+
+
+def segment_start(market: str) -> pd.Timestamp:
+    return LATE_START if market in LATE_MARKETS else SEGMENT_START
+
+
 END = pd.Timestamp("2026-12-16")
 BACKTEST_SHARPE = 0.62
 FX_URL = (
@@ -123,9 +135,9 @@ def schedule(market: str, dates: pd.DatetimeIndex, missing=()) -> pd.DataFrame:
 
 def fetch_plan(missing: dict[str, tuple] | None = None) -> pd.DataFrame:
     """Contracts each market needs, and the dates each is used."""
-    days = pd.bdate_range(SEGMENT_START, END)
     rows = []
     for market in ct.MARKETS:
+        days = pd.bdate_range(segment_start(market), END)
         plan = schedule(market, days, (missing or {}).get(market, ()))
         for code in sorted(set(plan.held) | set(plan.carry)):
             used = plan.index[(plan.held == code) | (plan.carry == code)]
@@ -216,7 +228,7 @@ def market_segment(market: str) -> pd.DataFrame:
     if missing:
         raise ValueError(f"{market} lacks contracts {sorted(missing)}")
     days = pd.DatetimeIndex(sorted(set().union(*[c.index for c in closes.values()])))
-    days = days[(days >= SEGMENT_START) & (days <= END)]
+    days = days[(days >= segment_start(market)) & (days <= END)]
     roles = schedule(market, days, MISSING.get(market, ()))
     price = pd.Series(
         [closes[h].get(d, np.nan) for d, h in zip(days, roles.held)], index=days

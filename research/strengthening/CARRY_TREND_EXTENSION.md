@@ -57,3 +57,14 @@ About 1.7 years of returns cannot establish a Sharpe ratio of 0.62: the standard
 - **Significant on its own:** Newey–West p below .05 against zero. This needs a Sharpe ratio above about 1.3 and is not expected.
 
 The verdict is **held up out of sample** if it is positive and consistent, **broke down** if the consistency test rejects, and **inconclusive** otherwise. The original verdict stays failed either way, because the deflated Sharpe bar concerned 2013–2024. Score once, with no changes afterwards.
+
+## Amendment 1, before any contract file was saved
+
+The first requests showed that the connector gives daily bars further back than one year only for CBOT, CME and Montréal contracts. For Eurex, ICE Futures Europe and Osaka contracts, daily requests over two or five years fail on every attempt, and one-year requests start on 18 December 2025; weekly bars over two years also fail. While testing this I saw daily closes of the September 2025 US 10-year, March 2025 Canadian 10-year and September 2026 Schatz contracts, and monthly bars of the March 2025 Gilt, March 2025 JGB, March 2025 Canadian 10-year and December 2027 SOFR contracts.
+
+By the protocol's own rule, the ten Eurex, ICE and Osaka markets have no usable data for the scoring window, so the primary test drops them:
+
+- **Primary test, six markets.** US 2-, 5-, 10- and 20-year, SOFR and the Canadian 10-year, from 2 January 2025, burn-in to 31 March 2025, scored from 1 April 2025 to 16 December 2026. Equal weights and diversification multipliers are recomputed by the frozen code over these six markets for the whole history. The verdict rules above apply to this test.
+- **Secondary test, all 16 markets.** The other ten markets resume on 2 January 2026, after a gap from 28 March 2024 handled in the same way, with burn-in to 31 March 2026. This test is scored from 1 April to 16 December 2026, about eight and a half months, and reported with the same statistics. The six-market portfolio is reported over the same window for comparison.
+
+The late markets need contracts from their first use on or after 2 January 2026, requested over one year or six months. Nothing else changes.
