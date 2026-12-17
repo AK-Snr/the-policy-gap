@@ -1,5 +1,5 @@
 PY = .venv/bin/python
-.PHONY: kelly models deferred regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
+.PHONY: forecast-record forecast-score forecast-verify kelly models deferred regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
 setup:
 	python3 -m venv .venv
 	$(PY) -m pip install -r requirements-completion.lock
@@ -52,3 +52,13 @@ models:
 
 kelly:
 	$(PY) -m policy_gap.rate_kelly
+
+forecast-record:
+	$(PY) -m policy_gap.forecast_log record
+	$(PY) -m policy_gap.forecast_log score
+
+forecast-score:
+	$(PY) -m policy_gap.forecast_log score
+
+forecast-verify:
+	$(PY) -m policy_gap.forecast_log verify
