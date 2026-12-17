@@ -68,3 +68,13 @@ By the protocol's own rule, the ten Eurex, ICE and Osaka markets have no usable 
 - **Secondary test, all 16 markets.** The other ten markets resume on 2 January 2026, after a gap from 28 March 2024 handled in the same way, with burn-in to 31 March 2026. This test is scored from 1 April to 16 December 2026, about eight and a half months, and reported with the same statistics. The six-market portfolio is reported over the same window for comparison.
 
 The late markets need contracts from their first use on or after 2 January 2026, requested over one year or six months. Nothing else changes.
+
+## Amendment 2, before scoring
+
+Daily requests also fail for Eurex, ICE Futures Europe and Osaka contracts that expired before about September 2026, whatever the period or bar count asked for: the March and June 2026 Schatz, the June 2026 Gilt, and the June and September 2026 JGB so far. Later contracts return daily bars from 18 December 2025 or from their listing. Since Amendment 1 I have also seen daily closes of the December 2026 Schatz, September 2026 Gilt, December 2027 Euribor and December 2026 JGB contracts, and a second copy of the September 2025 US 10-year, which matched the saved file exactly. No returns or forecasts have been computed on any IBKR data.
+
+- **Missing contracts.** A contract whose daily request fails on two attempts has no IBKR history. The existing rule applies: the next contract in the cycle replaces it in both roles. Failed contracts are listed in `MISSING` in `carry_trend_ibkr.py`.
+- **Held and carry the same.** When replacement makes the held and carry contract the same, the carry contract becomes the next contract after the held one, for markets whose carry contract is the later one. For the three short-rate markets, whose carry contract is the earlier one, the carry gap is then missing.
+- **Contracts not yet listed or priced.** A day on which the held contract has no price is dropped, so a late market starts on its first priced day after 2 January 2026, and the gap from March 2024 runs to that day. A day on which the carry contract has no price has a missing carry gap; the carry forecast then keeps its last value, as in the frozen code.
+
+In the late bond markets this means holding the September or December 2026 contract from January 2026, while its prices are settlement prices with little or no trading. The secondary test is reported with this caveat. The primary test is unaffected: CBOT, CME and Montréal contracts return daily history for the whole window.

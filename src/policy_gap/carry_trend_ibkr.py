@@ -127,10 +127,15 @@ def schedule(market: str, dates: pd.DatetimeIndex, missing=()) -> pd.DataFrame:
             code = codes[codes.index(code) + 1]
         return code
 
-    return pd.DataFrame(
-        {"held": [present(c) for c in held], "carry": [present(c) for c in carry]},
-        index=dates,
-    )
+    held = [present(c) for c in held]
+    carry = [present(c) for c in carry]
+    if carry_offset > 0:
+        # Amendment 2: when replacement merges the roles, carry is the next one.
+        carry = [
+            present(codes[codes.index(h) + 1]) if c == h else c
+            for h, c in zip(held, carry)
+        ]
+    return pd.DataFrame({"held": held, "carry": carry}, index=dates)
 
 
 def fetch_plan(missing: dict[str, tuple] | None = None) -> pd.DataFrame:
@@ -268,4 +273,8 @@ def spliced(market: str) -> pd.DataFrame:
     return pd.concat([early, later])
 
 
-MISSING: dict[str, tuple] = {}
+# Amendment 2: contracts whose daily request failed on two attempts.
+MISSING: dict[str, tuple] = {
+    "SHATZ": (20260300, 20260600),
+    "JGB": (20260600, 20260900),
+}
