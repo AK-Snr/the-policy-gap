@@ -35,3 +35,11 @@ Report the existing paired circular block maximum test across all eight series w
 The combination passes only if all of the following hold. On the proxy history: worst adjusted p below .05, positive net with double spreads, positive after removing the best month and the best day, a deflated Sharpe ratio of at least .95 with 50 trials, and positive double-spread net in easing, flat and tightening periods with at least 20 active sessions each. In each broker year separately: positive double-spread net and positive net after removing the best month. The broker years are too short for the family-wise test to have much power. Report their adjusted p anyway and state whether the stricter earlier standard, adjusted p below .05 in every sample, also holds.
 
 Report every model and result. No parameter, threshold, sample or trial count changes after scoring.
+
+## Implementation notes before scoring
+
+Recorded while writing tests on synthetic data, before any market result was computed.
+
+- The two-year training requirement means the last usable target row is at least 730 days after 2 January 2009. Usable targets end about 21 sessions before each signal, so the first forecast arrives in early 2011. The proxy history starts at the first entry whose signal has every forecast, rather than exactly 4 January 2011.
+- The Nelson–Siegel projection needs a calendar length for 21 sessions. Use the median calendar days spanned by the usable target rows at each refit.
+- The hidden Markov model is first fitted at the first forecast signal and then at the first signal of each later year.
