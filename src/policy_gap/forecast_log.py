@@ -311,7 +311,10 @@ def score_records(records, curves_frame, rates) -> dict[str, pd.DataFrame]:
     if len(logged):
         logged["signal"] = pd.to_datetime(logged.signal)
         first = logged.signal.min() + pd.Timedelta(days=1)
-        panel = proxy_panel(curves, first, curves.dates[-1])
+        sessions = curves.dates[
+            (curves.dates >= first) & (curves.dates < curves.dates[-1])
+        ]
+        panel = proxy_panel(curves, first, curves.dates[-1]) if len(sessions) else []
         if len(panel):
             by_signal = logged.set_index("signal")
             mean = by_signal.forecast_fall_bp.map(lambda f: f["combination"])

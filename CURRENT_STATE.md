@@ -26,7 +26,7 @@
 - Evidence: reports/completion/release_validation.json, validation_record.md, interface_validation.json, publication_visual_validation.json and workbook_recalculation.json.
 
 ## IN PROGRESS
-- None for this verified public-data release.
+- Prospective rate forecast log. Run make forecast-record each weekday after 17:00 UTC; make forecast-verify checks the hash chain. First record: signal 16 December 2026, curve 14 December, combination −0.42 bp (half Kelly −5 contracts per £100,000). First judgement after 252 scored forecasts. Rules in research/strengthening/FORECAST_LOG.md.
 
 ## NEXT
 - Any new forecasting idea needs fresh data: the 2012–2018 development regime did not carry into 2019–2026, and the test years are now spent. Record the frozen combination forecast prospectively and score it only on later data. Further variants on the same history would raise the deflated Sharpe hurdle.
