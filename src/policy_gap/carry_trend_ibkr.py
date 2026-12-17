@@ -161,9 +161,13 @@ def fetch_plan(missing: dict[str, tuple] | None = None) -> pd.DataFrame:
 
 
 def trading_date(stamp: str, exchange: str) -> pd.Timestamp:
-    """Local exchange date twelve hours after the bar's time stamp."""
+    """Local exchange date twelve hours after the bar's time stamp.
+
+    Amendment 3: Osaka stamps fall on the trading day itself, at 15:30 Tokyo.
+    """
     when = pd.Timestamp(stamp).tz_convert(ZoneInfo(ZONES[exchange]))
-    return (when + pd.Timedelta(hours=12)).tz_localize(None).normalize()
+    shift = pd.Timedelta(hours=0 if exchange == "OSE.JPN" else 12)
+    return (when + shift).tz_localize(None).normalize()
 
 
 def read_contract(path: Path) -> pd.Series:
@@ -275,6 +279,7 @@ def spliced(market: str) -> pd.DataFrame:
 
 # Amendment 2: contracts whose daily request failed on two attempts.
 MISSING: dict[str, tuple] = {
-    "SHATZ": (20260300, 20260600),
-    "JGB": (20260600, 20260900),
+    market: (20260300, 20260600)
+    for market in ("SHATZ", "BOBL", "BUND", "BUXL", "OAT", "BTP", "GILT")
 }
+MISSING["JGB"] = (20260300, 20260600, 20260900)

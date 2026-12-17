@@ -78,3 +78,8 @@ Daily requests also fail for Eurex, ICE Futures Europe and Osaka contracts that 
 - **Contracts not yet listed or priced.** A day on which the held contract has no price is dropped, so a late market starts on its first priced day after 2 January 2026, and the gap from March 2024 runs to that day. A day on which the carry contract has no price has a missing carry gap; the carry forecast then keeps its last value, as in the frozen code.
 
 In the late bond markets this means holding the September or December 2026 contract from January 2026, while its prices are settlement prices with little or no trading. The secondary test is reported with this caveat. The primary test is unaffected: CBOT, CME and Montréal contracts return daily history for the whole window.
+
+## Amendment 3, before scoring
+
+- **Missing contracts found.** The March and June 2026 contracts of all eight late bond markets failed on two attempts each, and so did the September 2026 JGB. They are listed in `MISSING`. Since Amendment 2 I have also seen daily closes of the March 2027 JGB contract.
+- **Osaka trading dates.** IBKR stamps each Osaka daily bar at 06:30 UTC, 15:30 in Tokyo, on the trading day itself: the December 2026 and March 2027 JGB contracts' first bars fall on their listing days, 16 March and 16 June 2026. The frozen rule, the local date twelve hours after the stamp, would move every Osaka bar a day later and put Friday bars on Saturdays. For Osaka, the trading date is the Tokyo date of the stamp. The other exchanges' stamps fall early in their sessions, and the frozen rule is unchanged for them.
