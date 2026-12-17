@@ -1,0 +1,6 @@
+strategy,primary,proxy_sample_tests,proxy_deflated_sharpe,proxy_regimes,broker_2025_costs_and_concentration,broker_2026_costs_and_concentration,passes_protocol,passes_earlier_strict_standard,proxy_deflated_sharpe_50
+nelson_siegel,False,False,False,False,False,False,False,False,0.01952579671016523
+macro_ridge,False,False,False,False,False,False,False,False,0.023521936849565706
+markov_drift,False,False,False,False,False,False,False,False,0.009020358042420613
+trend,False,False,False,False,False,False,False,False,0.0009065491586525361
+combination,True,False,False,False,False,False,False,False,0.035735080781876476

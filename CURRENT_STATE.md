@@ -1,6 +1,7 @@
 # The Policy Gap — current state
 
 ## DONE
+- Term-structure model challenge. Run make models. Pre-registered Nelson–Siegel Kalman/OU, macro ridge, two-state Markov drift, calibrated trend and their equal-weight combination, all walk-forward. Combination +£1,926.69 on the 2011–2024 OIS proxy (annual Sharpe 0.14, adjusted p .842, deflated Sharpe .036), negative excluding its best month and in tightening. No forecast reached the hurdle in 2025–2026, so cash. Overfitting probability across the five models 0.50. Proxy tracks ICE marks (daily correlation .92). No model passed. All eight outputs/term_models CSVs reproduced exactly. See reports/strengthening/model_challenge.md.
 - Deferred SONIA challenge. Run make deferred. Consensus earned £7,297.50 on the 2020–2024 public archive, almost all in the 2022–2023 tightening, then lost £145.50 in broker 2025 and £149.50 in 2026. Worst adjusted p .340 (.681 with the prior-family factor). Only four active easing sessions. All four outputs/deferred CSVs reproduced exactly. See reports/strengthening/deferred_challenge.md.
 - Regime extension. Run make regimes. Two new fixed rules and all prior daily comparators failed the robustness requirements. Only nine tightening sessions. All three outputs/regimes CSVs reproduced exactly. 70 pytest passes and Ruff clean. See reports/strengthening/regime_stability.md.
 - 16 December 2026 revision. See reports/strengthening/research_addendum.md. Daily SONIA across 214 development and 225 evaluation sessions. Eight fixed rules, 126-session walk-forward committee, long/short/cash controls, roll and cost accounting, paired ten-session blocks and family-wise inference. Development chose cash. Anchor net +£1,229.50 in 2026, −£345.50 in 2025, adjusted p .577. Earlier 188-window OIS proxy −£2,400.31. No rule passed.
@@ -27,6 +28,7 @@
 - None for this verified public-data release.
 
 ## NEXT
+- Record the frozen combination forecast prospectively and score it only on later data. Further variants on the same history would raise the deflated Sharpe hurdle.
 - Assess the frozen regime protocol on new independent market history. Daily tightening coverage needs at least 11 more active sessions per new rule. Monthly easing coverage also falls short.
 - Use the release. New source/model changes require renewed numerical/visual checks. Restore registered inputs first and run make reproduce. Republishing requires renewed visual review.
 
