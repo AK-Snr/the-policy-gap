@@ -126,3 +126,13 @@ def test_walk_forward_ignores_curves_published_after_signal():
     moved = walk_forward(build_features(curves2, rates), curves2, rates, signals)
     assert len(base) == len(signals)
     pd.testing.assert_frame_equal(base, moved)
+
+
+def test_proxy_panel_respects_its_date_window():
+    from policy_gap.term_models import proxy_panel
+
+    curves = Curves(synthetic_ois(300))
+    first, end = curves.dates[100], curves.dates[150]
+    panel = proxy_panel(curves, first, end)
+    assert panel.index.min() == first
+    assert panel.index.max() == curves.dates[149]

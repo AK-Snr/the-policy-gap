@@ -454,16 +454,16 @@ def proxy_panel(curves: Curves, first=PROXY_FIRST, end=PROXY_END) -> pd.DataFram
         entry = dates[i]
         if entry < first or entry >= end:
             continue
-        start = quarterly_start(entry)
-        end = quarterly_start(start)
+        accrual = quarterly_start(entry)
+        maturity = quarterly_start(accrual)
         rows.append(
             {
                 "entry": entry,
                 "signal": dates[i - 1],
                 "exit": dates[i + 1],
-                "contract_id": start.strftime("%Y%m%d"),
-                "entry_mark": 100 - curves.forward(i, start, end),
-                "exit_mark": 100 - curves.forward(i + 1, start, end),
+                "contract_id": accrual.strftime("%Y%m%d"),
+                "entry_mark": 100 - curves.forward(i, accrual, maturity),
+                "exit_mark": 100 - curves.forward(i + 1, accrual, maturity),
             }
         )
     return pd.DataFrame(rows).set_index("entry")
