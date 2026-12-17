@@ -51,6 +51,25 @@ ROLLS = {
     "EURIBOR": (-700, -1, 15),
     "SONIA3": (-1000, -1, 9),
 }
+# pysystemtrade sysbrokers/IB/config/ib_config_futures.csv at the pinned commit.
+IB_SYMBOLS = {
+    "SHATZ": ("GBS", "EUREX"),
+    "BOBL": ("GBM", "EUREX"),
+    "BUND": ("GBL", "EUREX"),
+    "BUXL": ("GBX", "EUREX"),
+    "OAT": ("OAT", "EUREX"),
+    "BTP": ("BTP", "EUREX"),
+    "GILT": ("R", "ICEEU"),
+    "JGB": ("JGB", "OSE.JPN"),
+    "CAD10": ("CGB", "CDE"),
+    "US2": ("ZT", "CBOT"),
+    "US5": ("ZF", "CBOT"),
+    "US10": ("ZN", "CBOT"),
+    "US20": ("ZB", "CBOT"),
+    "SOFR": ("SOFR3", "CME"),
+    "EURIBOR": ("EU3", "EUREX"),
+    "SONIA3": ("SONIA.N", "ICEEU"),
+}
 ZONES = {
     "EUREX": "Europe/Berlin",
     "ICEEU": "Europe/London",
