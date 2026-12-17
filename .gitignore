@@ -11,3 +11,4 @@ data/processed/
 outputs/strengthening/private/
 .DS_Store
 outputs/archive_replay/
+.serena/

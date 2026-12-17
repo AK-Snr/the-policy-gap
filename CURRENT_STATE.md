@@ -1,6 +1,7 @@
 # The Policy Gap — current state
 
 ## DONE
+- Deferred SONIA challenge. Run make deferred. Consensus earned £7,297.50 on the 2020–2024 public archive, almost all in the 2022–2023 tightening, then lost £145.50 in broker 2025 and £149.50 in 2026. Worst adjusted p .340 (.681 with the prior-family factor). Only four active easing sessions. All four outputs/deferred CSVs reproduced exactly. See reports/strengthening/deferred_challenge.md.
 - Regime extension. Run make regimes. Two new fixed rules and all prior daily comparators failed the robustness requirements. Only nine tightening sessions. All three outputs/regimes CSVs reproduced exactly. 70 pytest passes and Ruff clean. See reports/strengthening/regime_stability.md.
 - 16 December 2026 revision. See reports/strengthening/research_addendum.md. Daily SONIA across 214 development and 225 evaluation sessions. Eight fixed rules, 126-session walk-forward committee, long/short/cash controls, roll and cost accounting, paired ten-session blocks and family-wise inference. Development chose cash. Anchor net +£1,229.50 in 2026, −£345.50 in 2025, adjusted p .577. Earlier 188-window OIS proxy −£2,400.31. No rule passed.
 - Monthly positive impact flagged in 19/33 cases. Excluding the announcement month, 127/132 long-horizon sets contain zero. Dropping a single meeting can reverse event P&L.
