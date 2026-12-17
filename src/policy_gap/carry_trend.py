@@ -400,7 +400,7 @@ def build():
     scalars = yearly_scalars(raw)
     rules = {m: scaled(raw[m], scalars) for m in MARKETS}
     calendar = pd.DatetimeIndex(sorted(set().union(*[d.index for d in data.values()])))
-    calendar = calendar[calendar.weekday < 5]
+    calendar = calendar[calendar.day_of_week < 5]
     portfolios, fdms = {}, {}
     for name, weights in WEIGHTS.items():
         fdms[name] = yearly_fdm(rules, weights)

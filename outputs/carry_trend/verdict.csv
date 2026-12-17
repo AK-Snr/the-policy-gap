@@ -1,0 +1,2 @@
+sharpe_positive,newey_west,bootstrap,deflated_sharpe_10,double_spread_positive,positive_without_best_year,profitable,alpha
+True,True,True,False,True,True,False,True
