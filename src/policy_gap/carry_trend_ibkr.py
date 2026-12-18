@@ -310,3 +310,188 @@ MISSING: dict[str, tuple] = {
     for market in ("SHATZ", "BOBL", "BUND", "BUXL", "OAT", "BTP", "GILT")
 }
 MISSING["JGB"] = (20260300, 20260600, 20260900)
+
+
+# Scoring.
+
+
+def build(markets) -> tuple:
+    """The frozen build, on spliced prices for the given markets."""
+    costs = ct.contract_costs()
+    data = {m: spliced(m) for m in markets}
+    raw = {m: ct.raw_forecasts(data[m]) for m in markets}
+    scalars = ct.yearly_scalars(raw)
+    rules = {m: ct.scaled(raw[m], scalars) for m in markets}
+    calendar = pd.DatetimeIndex(sorted(set().union(*[d.index for d in data.values()])))
+    calendar = calendar[calendar.day_of_week < 5]
+    portfolios, fdms = {}, {}
+    for name, weights in ct.WEIGHTS.items():
+        fdms[name] = ct.yearly_fdm(rules, weights)
+        forecasts = {}
+        for m in markets:
+            f = ct.combine(rules[m], weights, fdms[name])
+            f.attrs["vol"] = raw[m].vol
+            forecasts[m] = f
+        portfolios[name] = forecasts
+    long_only = {}
+    for m in markets:
+        f = pd.Series(10.0, index=raw[m].index).where(raw[m].vol.notna())
+        f.iloc[: ct.MIN_HISTORY] = np.nan
+        f.attrs["vol"] = raw[m].vol
+        long_only[m] = f
+    portfolios["always_long"] = long_only
+    return data, costs, calendar, portfolios, scalars, fdms
+
+
+def simulate_all(markets) -> tuple[dict, pd.DataFrame]:
+    data, costs, calendar, portfolios, scalars, fdms = build(markets)
+    runs = {
+        name: ct.simulate(data, f, costs, calendar) for name, f in portfolios.items()
+    }
+    runs["combined_double_spread"] = ct.simulate(
+        data, portfolios["combined"], costs, calendar, spread_multiple=2
+    )
+    diagnostics = scalars.add_prefix("scalar_").join(
+        pd.DataFrame(fdms).add_prefix("fdm_")
+    )
+    diagnostics = diagnostics.join(runs["combined"]["idm"]).rename_axis("year")
+    return runs, diagnostics
+
+
+def consistency(r: pd.Series) -> dict:
+    """One-sided test that the true Sharpe ratio is below the backtest's."""
+    from scipy.stats import norm
+
+    x = r.to_numpy()
+    mean, se = ct.newey_west(x)
+    null = BACKTEST_SHARPE * x.std(ddof=1) / ct.ANNUAL
+    t = (mean - null) / se
+    return {"consistency_t": t, "consistency_p": float(norm.cdf(t))}
+
+
+def tests(summary: pd.DataFrame, test: str) -> dict:
+    row = summary.query("test == @test and portfolio == 'combined'").iloc[0]
+    double = summary.query(
+        "test == @test and portfolio == 'combined_double_spread'"
+    ).iloc[0]
+    out = {
+        "test": test,
+        "positive": bool(row.total_return > 0 and double.total_return > 0),
+        "consistent": bool(row.consistency_p >= 0.05),
+        "significant": bool(row.nw_p < 0.05),
+    }
+    if out["positive"] and out["consistent"]:
+        out["verdict"] = "held up out of sample"
+    elif not out["consistent"]:
+        out["verdict"] = "broke down"
+    else:
+        out["verdict"] = "inconclusive"
+    return out
+
+
+def check_original() -> None:
+    """The frozen study's outputs must reproduce byte for byte."""
+    paths = sorted(ct.OUT.glob("*.csv"))
+    before = {p.name: p.read_bytes() for p in paths}
+    ct.run()
+    after = {p.name: p.read_bytes() for p in sorted(ct.OUT.glob("*.csv"))}
+    if before != after:
+        raise ValueError("The frozen carry and trend outputs did not reproduce")
+
+
+def run() -> dict[str, pd.DataFrame]:
+    check_original()
+    verify_inputs()
+    ct._FX.clear()
+    ct._FX.update(extended_fx())
+    six, six_diagnostics = simulate_all(PRIMARY_MARKETS)
+    every, every_diagnostics = simulate_all(ct.MARKETS)
+    tests_and_windows = {
+        "primary_six_markets": (six, SCORE_START),
+        "secondary_sixteen_markets": (every, LATE_SCORE_START),
+        "six_markets_secondary_window": (six, LATE_SCORE_START),
+        "six_markets_backtest_2013_2024": (six, ct.PRIMARY[0]),
+        "sixteen_markets_backtest_2013_2024": (every, ct.PRIMARY[0]),
+    }
+    summary, annual, markets = [], [], []
+    for test, (runs, start) in tests_and_windows.items():
+        end = ct.PRIMARY[1] if test.endswith("2013_2024") else END
+        bench = runs["always_long"]["pnl"].sum(axis=1).loc[start:end]
+        for name, result in runs.items():
+            r = result["pnl"].sum(axis=1).loc[start:end]
+            row = {"test": test, "portfolio": name, **ct.stats(r, inference=False)}
+            row["costs"] = float(result["costs"].sum(axis=1).loc[start:end].sum())
+            row.update(consistency(r))
+            if name != "always_long":
+                row.update(ct.alpha_regression(r.to_numpy(), bench.to_numpy()))
+            summary.append(row)
+            if test.endswith("2013_2024"):
+                continue
+            for year, value in r.groupby(r.index.year).sum().items():
+                annual.append(
+                    {"test": test, "portfolio": name, "year": year, "return": value}
+                )
+            part = result["pnl"].loc[start:end]
+            for m in part:
+                sd = part[m].std()
+                markets.append(
+                    {
+                        "test": test,
+                        "portfolio": name,
+                        "market": m,
+                        "return_contribution": part[m].sum(),
+                        "cost": result["costs"][m].loc[start:end].sum(),
+                        "sharpe": part[m].mean() / sd * ct.ANNUAL if sd > 0 else np.nan,
+                    }
+                )
+    summary = pd.DataFrame(summary)
+    frozen = pd.read_csv(ct.OUT / "summary.csv").query(
+        "portfolio == 'combined' and window == 'primary_2013_2024'"
+    )
+    replayed = summary.query(
+        "test == 'sixteen_markets_backtest_2013_2024' and portfolio == 'combined'"
+    )
+    if not np.isclose(frozen.sharpe.iloc[0], replayed.sharpe.iloc[0], atol=1e-9):
+        raise ValueError("Spliced prices change the 2013-2024 backtest")
+    verdict = pd.DataFrame(
+        [
+            tests(summary, "primary_six_markets"),
+            tests(summary, "secondary_sixteen_markets"),
+            tests(summary, "six_markets_secondary_window"),
+        ]
+    )
+    diagnostics = pd.concat(
+        [
+            six_diagnostics.assign(test="six_markets"),
+            every_diagnostics.assign(test="sixteen_markets"),
+        ]
+    )
+    coverage = pd.DataFrame(
+        [
+            {
+                "market": m,
+                "first_ibkr_day": (s := market_segment(m)).index[0].date(),
+                "last_ibkr_day": s.index[-1].date(),
+                "days": len(s),
+                "rolls": int((s.contract != s.contract.shift()).sum() - 1),
+                "days_without_carry_price": int(s.annual_roll.isna().sum()),
+            }
+            for m in ct.MARKETS
+        ]
+    )
+    tables = {
+        "summary": summary,
+        "annual": pd.DataFrame(annual),
+        "markets": pd.DataFrame(markets),
+        "diagnostics": diagnostics.reset_index(),
+        "coverage": coverage,
+        "verdict": verdict,
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, table in tables.items():
+        table.to_csv(OUT / f"{name}.csv", index=False)
+    return tables
+
+
+if __name__ == "__main__":
+    run()
