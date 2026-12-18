@@ -1,0 +1,4 @@
+test,positive,consistent,significant,verdict
+primary_six_markets,False,True,False,inconclusive
+secondary_sixteen_markets,True,True,False,held up out of sample
+six_markets_secondary_window,True,True,False,held up out of sample
