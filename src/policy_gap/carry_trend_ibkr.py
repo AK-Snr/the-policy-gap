@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -181,6 +180,36 @@ def read_contract(path: Path) -> pd.Series:
     return close
 
 
+def copy_flags() -> pd.DataFrame:
+    """Bars the copy check flags for comparison with a second request.
+
+    A bar is flagged if its daily change, or the daily change in its spread to
+    an adjacent contract on the same days, exceeds eight times that series'
+    median absolute daily change.
+    """
+
+    def flagged(series: pd.Series) -> set:
+        change = series.diff().dropna()
+        return set(change.index[change.abs() > 8 * change.abs().median()])
+
+    rows = []
+    for folder in sorted(p for p in RAW.iterdir() if p.is_dir()):
+        paths = sorted(folder.glob("*.json"))
+        closes = [read_contract(p) for p in paths]
+        for i, path in enumerate(paths):
+            days = flagged(closes[i])
+            for j in (i - 1, i + 1):
+                if 0 <= j < len(paths):
+                    common = closes[i].index.intersection(closes[j].index)
+                    if len(common) >= 3:
+                        days |= flagged(closes[i][common] - closes[j][common])
+            rows += [
+                {"market": folder.name, "contract": int(path.stem), "date": d}
+                for d in sorted(days)
+            ]
+    return pd.DataFrame(rows)
+
+
 def verify_inputs() -> None:
     paths = sorted(RAW.rglob("*.json")) + [RAW / "boe_fx.csv"]
     digests = {
@@ -198,9 +227,7 @@ def fetch_fx() -> None:
     path = RAW / "boe_fx.csv"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        request = urllib.request.Request(
-            FX_URL, headers={"User-Agent": "Mozilla/5.0 (PolicyGap research)"}
-        )
+        request = urllib.request.Request(FX_URL, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(request, timeout=120) as response:
             path.write_bytes(response.read())
 
@@ -259,7 +286,7 @@ def market_segment(market: str) -> pd.DataFrame:
     keep = price.notna()
     adjusted = change.fillna(0)[keep].cumsum()
     years = (ct.months(roles.carry) - ct.months(roles.held)) / 12
-    annual_roll = (price - carry) / years
+    annual_roll = (price - carry) / np.where(years != 0, years, np.nan)
     return pd.DataFrame(
         {
             "price": adjusted,
