@@ -80,6 +80,23 @@ td:first-child,th:first-child{text-align:left}tr:first-child td{font-weight:650}
 <div id="legend"></div><div class="scroll"><table><thead><tr><th>Portfolio</th><th>End value</th><th>Annualised</th><th>Drawdown</th><th>Fees</th></tr></thead><tbody id="results"></tbody></table></div>
 <p id="source"></p><p class="note">Historical simulation from 3 January 2019 through 17 December 2026. Rebalanced every 21 trading days after a one-close delay. Cash earns Bank Rate less 0.25 percentage points. The rule without policy signals uses the same funds and risk controls. Neither portfolio passed the profitability tests.</p>
 </section>
+<section>
+<h2>Forward test since 20 December 2026</h2>
+<p style="margin-top:12px">Only forecasts recorded before the outcome count here. No one-week decision has matured yet.</p>
+<p class="note">The £100,000 paper accounts are waiting for the first eligible close after capture.</p>
+<table><thead><tr><th>Target</th><th>Scored</th><th>Skill</th></tr></thead><tbody>
+
+<tr><td>Bank Rate vs OIS</td><td>0</td><td>Pending</td></tr>
+
+<tr><td>SONIA vs unchanged</td><td>0</td><td>Pending</td></tr>
+
+<tr><td>Risk vs EWMA</td><td>0</td><td>Pending</td></tr>
+
+<tr><td>Returns vs cash</td><td>0</td><td>Pending</td></tr>
+
+</tbody></table>
+<p class="note">Skill measures the reduction in squared error versus the benchmark. Negative values favour the benchmark. The first review requires at least 252 scored origins per target.</p>
+</section>
 <footer>Historical replay using later copies of public data. The chosen funds survived the period. Modelled costs omit taxes and do not establish executable prices. No live trades. Sources include the Bank of England, iShares and Yahoo Finance.</footer>
 </main>
 <script>

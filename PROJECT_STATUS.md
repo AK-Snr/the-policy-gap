@@ -1,4 +1,6 @@
-# Research status — 16 December 2026
+# Research status — 20 December 2026
+
+The [sterling study](reports/strengthening/sterling.md) adds scheduled MPC forecasts, Bank Rate and SONIA estimates, risk and return predictions, and paper accounts. The one-week classifier scored 58/64. Neither the probability test against market prices nor the portfolio profitability tests passed. The forward study is collecting new observations.
 
 The [December addendum](reports/strengthening/research_addendum.md) covers daily SONIA signals, monthly walk-forward selection, an earlier fitted-curve challenge, meeting sensitivity and the corrected forecast split. The development selector chose cash. All active alternatives failed the joint robustness screen. The table below describes the November core study at its original information cutoff.
 

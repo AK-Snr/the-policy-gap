@@ -92,3 +92,7 @@ sterling-daily: sterling-record
 .PHONY: sterling-view
 sterling-view:
 	$(PY) -m policy_gap.sterling_view
+
+.PHONY: paper-daily
+paper-daily:
+	$(MAKE) -k sterling-daily forecast-record forecast-verify

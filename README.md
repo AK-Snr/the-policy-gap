@@ -6,7 +6,21 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
-## December 2026 research update
+## Sterling forecasts and paper results · 20 December 2026
+
+[Open the interactive report](reports/strengthening/sterling.html) or read the
+[results and limitations](reports/strengthening/sterling.md). The one-week model
+called 58 of 64 scheduled MPC decisions correctly, one more than an OIS proxy
+that had slightly better probability scores. In the separate 2019–26 simulation,
+£100,000 grew to £108,776 in sterling bonds and £161,643 in a diversified
+portfolio, versus £120,003 in cash. Global equities and gold supplied most of the
+gain. Neither portfolio met the predeclared standard for a trading advantage.
+
+Run `make sterling mpc sterling-view` to reproduce the studies with the local
+pinned files. For fresh public data, see [weekday monitoring](reports/strengthening/sterling.md#weekday-monitoring).
+The scheduled installation has separate ledgers. No brokerage connection is required.
+
+## Earlier December 2026 research
 
 The [regime stability review](reports/strengthening/regime_stability.md) compares 14 daily series and six monthly series across easing, flat and tightening periods. Every active daily alternative lost money in at least one regime with double spreads. Only nine tightening sessions were observed. Run `make regimes` after restoring the complete study to reproduce the comparison. The [carry and trend study](reports/strengthening/carry_trend.md) ran published carry and trend rules across 16 bond and short-rate futures, at a 20% volatility target. Over 2013 to March 2024 it returned 12.2% a year with a Sharpe ratio of 0.62 (Newey–West p .029) and earned alpha over a long-bond benchmark, including +24% in 2022. It failed the pre-registered deflated Sharpe bar (0.71 against 0.95), and 2014 alone earned two thirds of the gain. Run `make carry-trend`. Scored once on later Interactive Brokers futures prices, it [lost 10.0% of capital](reports/strengthening/carry_trend_ibkr.md) on the six US and Canadian markets from April 2025 to December 2026, a Sharpe ratio of −0.65, and made 4.7% on all 16 markets over April to December 2026. The pre-registered verdict is inconclusive: not positive, but not a significant break from the backtest (p .061). Run `make carry-trend-ibkr`. A [prospective forecast log](research/strengthening/FORECAST_LOG.md) now records the frozen forecast each weekday from fresh Bank of England data, in a hash-chained [ledger](research/strengthening/rate_forecast_ledger.jsonl), and scores it once outcomes are published. The [Kelly rate-forecast test](reports/strengthening/kelly_rate_forecasts.md) judged those forecasts as rate predictions and sized bets by half Kelly. They beat the market forward over 2012–2018 but not over 2019–2026, where they were negatively correlated with outcomes, and the Kelly account lost money in every test sample. The [term-structure model challenge](reports/strengthening/model_challenge.md) tested Nelson–Siegel state-space, macro-finance ridge, Markov-switching and trend forecasts walk-forward over 2011–2026. The pre-registered combination earned about £140 a year per contract on the proxy history, indistinguishable from luck after the deflated Sharpe and multiple-testing checks, and stayed in cash in 2025–2026. No model passed. The [deferred challenge](reports/strengthening/deferred_challenge.md) tested a fixed trend, carry and policy vote on a public 2020–2024 archive and the later broker marks. It profited only in the 2022–2023 tightening and lost in both broker years. The [earlier contract replay](research/strengthening/REGIME_PROTOCOL.md#earlier-ice-contract-replay) accepts additional individual SO3 archives.
 

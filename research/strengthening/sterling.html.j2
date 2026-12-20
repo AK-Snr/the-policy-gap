@@ -76,6 +76,20 @@ td:first-child,th:first-child{text-align:left}tr:first-child td{font-weight:650}
 <div id="legend"></div><div class="scroll"><table><thead><tr><th>Portfolio</th><th>End value</th><th>Annualised</th><th>Drawdown</th><th>Fees</th></tr></thead><tbody id="results"></tbody></table></div>
 <p id="source"></p><p class="note">Historical simulation from 3 January 2019 through 17 December 2026. Rebalanced every 21 trading days after a one-close delay. Cash earns Bank Rate less 0.25 percentage points. The rule without policy signals uses the same funds and risk controls. Neither portfolio passed the profitability tests.</p>
 </section>
+<section>
+<h2>Forward test since 20 December 2026</h2>
+<p style="margin-top:12px">Only forecasts recorded before the outcome count here. {% if forward.meetings %}The one-week calls got {{ forward.hits }} of {{ forward.meetings }} scheduled decisions right.{% else %}No one-week decision has matured yet.{% endif %}</p>
+{% if forward.paper %}
+<div class="scroll"><table><thead><tr><th>As of {{ forward.paper.date }}</th><th>Bonds</th><th>Diversified</th><th>Cash</th></tr></thead>
+<tbody>{% for cost in [10,20] %}<tr><td>{{ cost }} bp per side</td>{% for column in ['bonds_'+cost|string, 'diversified_'+cost|string, 'cash'] %}<td>£{{ "{:,.0f}".format(forward.paper[column]) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="note">The £100,000 paper accounts are waiting for the first eligible close after capture.</p>{% endif %}
+<table><thead><tr><th>Target</th><th>Scored</th><th>Skill</th></tr></thead><tbody>
+{% for key, label in [('bank_vs_ois','Bank Rate vs OIS'),('sonia','SONIA vs unchanged'),('risk_vs_ewma','Risk vs EWMA'),('excess','Returns vs cash')] %}
+<tr><td>{{ label }}</td><td>{{ forward.scored.get(key,0) }}</td><td>{{ "%+.1f%%"|format(100*forward.skill[key]) if key in forward.skill else 'Pending' }}</td></tr>
+{% endfor %}
+</tbody></table>
+<p class="note">Skill measures the reduction in squared error versus the benchmark. Negative values favour the benchmark. The first review requires at least 252 scored origins per target.</p>
+</section>
 <footer>Historical replay using later copies of public data. The chosen funds survived the period. Modelled costs omit taxes and do not establish executable prices. No live trades. Sources include the Bank of England, iShares and Yahoo Finance.</footer>
 </main>
 <script>
