@@ -279,6 +279,66 @@ def update(folder):
         path.write_bytes(response.content)
 
 
+def meeting_ledger(path=DIR / "mpc_ledger.jsonl"):
+    entries = (
+        [json.loads(line) for line in path.read_text().splitlines()]
+        if path.exists()
+        else []
+    )
+    prev = None
+    for item in entries:
+        checksum = item.pop("sha256")
+        if item["previous"] != prev or checksum != digest(item):
+            raise ValueError("Damaged MPC ledger")
+        item["sha256"] = checksum
+        prev = checksum
+    return entries
+
+
+def matured_meetings(entries, table):
+    """Retain all monitor calls. Only the exact one-week capture is a primary call."""
+    rows = []
+    for item in entries:
+        target = pd.Timestamp(item["target"])
+        issue = (
+            pd.Timestamp(item["recorded"])
+            .tz_convert("UTC")
+            .tz_localize(None)
+            .normalize()
+        )
+        if issue >= target or str(issue.date()) != item["issue"]:
+            raise ValueError("Invalid timestamp for MPC call")
+        if target not in table.index:
+            continue
+        actual = int(table.loc[target, "decision"]) + 1
+        row = {
+            "target": item["target"],
+            "issued": item["issue"],
+            "actual": STATES[actual],
+            "call": item["call"],
+            "correct": item["call"] == STATES[actual],
+            "one_week": (target - issue).days == 7 and not item["monitor_only"],
+        }
+        for rule in ("model", "ois", "frequency"):
+            prob = np.array([item[f"{rule}_{name}"] for name in STATES])
+            row[rule + "_brier"] = np.square(prob - np.eye(3)[actual]).sum()
+        rows.append(row)
+    return pd.DataFrame(
+        rows,
+        columns=[
+            "target",
+            "issued",
+            "actual",
+            "call",
+            "correct",
+            "one_week",
+            "model_brier",
+            "ois_brier",
+            "frequency_brier",
+        ],
+    )
+
+
 def monitor(folder):
     update(folder)
     data, hashes = inputs(folder)
@@ -305,21 +365,16 @@ def monitor(folder):
         "calibration": lead,
         "recorded": now.isoformat(),
         "inputs": hashes,
-        "monitor_only": True,
+        "monitor_only": (target - issue).days != 7,
     }
     path = DIR / "mpc_ledger.jsonl"
-    entries = (
-        [json.loads(line) for line in path.read_text().splitlines()]
-        if path.exists()
-        else []
-    )
-    prev = None
-    for item in entries:
-        checksum = item.pop("sha256")
-        if item["previous"] != prev or checksum != digest(item):
-            raise ValueError("Damaged MPC ledger")
-        prev = checksum
-    if entries and record["curve"] <= entries[-1]["curve"]:
+    entries = meeting_ledger(path)
+    prev = entries[-1]["sha256"] if entries else None
+    save(matured_meetings(entries, table), OUT / "monitor/matured.csv")
+    if entries and (
+        issue <= pd.Timestamp(entries[-1]["issue"])
+        or (record["curve"] <= entries[-1]["curve"] and record["monitor_only"])
+    ):
         print("No newer MPC origin")
         return
     record["previous"] = prev

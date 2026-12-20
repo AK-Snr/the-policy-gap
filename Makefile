@@ -87,3 +87,8 @@ mpc:
 sterling-daily: sterling-record
 	$(PY) -m policy_gap.mpc_forecast record
 	$(MAKE) sterling-verify
+	$(MAKE) sterling-view
+
+.PHONY: sterling-view
+sterling-view:
+	$(PY) -m policy_gap.sterling_view

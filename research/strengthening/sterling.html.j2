@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Policy Gap | Sterling forecasts</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122d45;--teal:#04685c;--red:#94384b;--mute:#475e72;--paper:#f1f5f8;--line:#c7d4df}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Avenir Next",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white;border-bottom:4px solid #50baab}
+main,header>div{max-width:1136px;margin:auto;padding:24px 36px}
+header>div,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header strong{font-size:21px;letter-spacing:-.5px}header span{color:#d9e6f0}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.6px;line-height:1.18}h1{font-size:32px}h2{font-size:25px}
+h3{font-size:17px}p{max-width:78ch}p+p{margin-top:10px}
+small,.note,footer{color:var(--mute);font-size:14px}
+section{background:#fff;border:1px solid var(--line);padding:25px 28px;margin-bottom:20px}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin:12px 0 32px}
+.intro p{margin:8px 0}
+.prob{display:grid;grid-template-columns:42px auto 64px;gap:12px;align-items:center;padding:5px 0}
+.prob b{text-align:right}.rail{height:17px;background:#dce6ed}.rail div{background:var(--teal);height:100%}
+select,button{font:inherit;font-size:14px;color:var(--ink);border:1px solid #8296a6;background:white;padding:8px;border-radius:4px;cursor:pointer}
+:focus-visible{outline:3px solid #245bd2;outline-offset:2px}
+.score{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr;gap:32px;margin-top:20px}
+#grid{display:grid;grid-template-columns:42px repeat(8,1fr);gap:4px;align-items:center;font-size:14px}
+#grid button{font-weight:650;border:0;padding:6px 0;background:#e8f1f5;border-radius:2px;font-size:15px}
+#grid .miss{background:#f8dfe4;color:var(--red);box-shadow:inset 0 -3px var(--red)}
+#grid .move{background:#d2eee9;color:#085549}
+#grid [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+#grid button:focus-visible{outline:3px solid #245bd2;outline-offset:1px}
+#detail{background:#eff4f8;padding:12px 15px;margin-top:12px;font-size:14px;min-height:68px}
+#grade{font-size:34px;color:var(--teal);letter-spacing:-1px;font-weight:650;line-height:1.2}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin:11px 0 14px;white-space:nowrap}
+td,th{padding:8px 4px;border-bottom:1px solid #dce4eb}th{font-weight:600;color:var(--mute)}
+td:first-child,th:first-child{text-align:left}tr:first-child td{font-weight:650}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+#chart{display:block;width:100%;height:274px;margin-top:14px}
+#legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px}
+#legend i{display:inline-block;width:23px;border-top:3px solid;margin-right:6px;vertical-align:middle}
+.scroll{overflow:auto}#source{font-weight:550;margin-bottom:8px}footer{margin-bottom:24px}
+@media(max-width:840px){.intro,.score{grid-template-columns:1fr;gap:15px}section{padding:18px}main,header>div{padding:16px}.intro{margin-bottom:20px}h1{font-size:27px}h2{font-size:22px}.options{gap:6px}#chart{height:226px}}
+@media(max-width:500px){main{padding:11px}section{padding:14px}.intro{padding:0 5px}#grid{grid-template-columns:36px repeat(8,1fr);gap:3px;font-size:12px}#grid button{font-size:14px;padding:8px 0}select{max-width:100%;padding:7px 4px;font-size:13px}header span{font-size:13px}header>div{gap:3px}td,th{font-size:13px}#detail{padding:11px}#grade{font-size:28px}}
+</style>
+<header><div><strong>The Policy Gap</strong><span>Research snapshot · {{ issue }} · Paper results only</span></div></header>
+<main>
+<div class="intro">
+<div>
+<h1>Bank Rate on <span style="white-space:nowrap">{{ target }}</span></h1>
+<p>The model assigns {{ "%.1f"|format(100*current["model_"+current.call]) }}% to a {{ current.call }}. The market-based estimate for the same outcome is {{ "%.1f"|format(100*current["ois_"+current.call]) }}%.</p>
+<small>Curve dated {{ curve }}. The separate 91-day estimate for {{ rate_target }} is {{ "%.2f"|format(bank.bank_prediction_pct) }}%.</small>
+</div>
+<div aria-label="Estimated decision probabilities">
+{% for k in ["rise","hold","cut"] %}
+<div class="prob"><span>{{ k|capitalize }}</span><div class="rail"><div style="width:{{ current['model_'+k]*100 }}%"></div></div><b>{{ "%.1f"|format(100*current['model_'+k]) }}%</b></div>
+{% endfor %}
+</div></div>
+<section>
+<div class="row"><h2>Scheduled decisions <span style="white-space:nowrap">2019–26</span></h2>
+<select id="lead" aria-label="Forecast timing"><option value="week">One week before</option><option value="early">After the previous meeting</option></select></div>
+<div class="score"><div>
+<div id="grid" aria-label="Meeting predictions by year"></div>
+<p class="note" style="margin-top:10px">Each row runs from the first meeting to the last. Arrows show predicted moves. A dash means hold. Underlined calls missed. Select a meeting to inspect it.</p>
+<div id="detail" aria-live="polite"></div>
+</div><div>
+<div id="grade"></div><p id="changed"></p>
+<table><thead><tr><th>Forecast</th><th>Correct</th><th>Brier loss</th></tr></thead><tbody id="comparison"></tbody></table>
+<p id="quality"></p>
+<p class="note">Lower Brier loss means more accurate probabilities. The model did not reliably beat the overnight index swap (OIS) benchmark at either lead. The two emergency decisions in March 2020 are excluded.</p>
+</div></div></section>
+<section>
+<div class="row"><h2>Growth of £100,000</h2><div class="options">
+<select id="book" aria-label="Portfolio"><option value="diversified">Diversified</option><option value="bonds">Sterling bonds</option></select>
+<select id="bp" aria-label="Trading cost"><option value="10">10 bp per side</option><option value="20">20 bp per side</option></select>
+</div></div>
+<svg id="chart" role="img" aria-label="Monthly portfolio and benchmark values in pounds"></svg>
+<div id="legend"></div><div class="scroll"><table><thead><tr><th>Portfolio</th><th>End value</th><th>Annualised</th><th>Drawdown</th><th>Fees</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="source"></p><p class="note">Historical simulation from 3 January 2019 through 17 December 2026. Rebalanced every 21 trading days after a one-close delay. Cash earns Bank Rate less 0.25 percentage points. The rule without policy signals uses the same funds and risk controls. Neither portfolio passed the profitability tests.</p>
+</section>
+<footer>Historical replay using later copies of public data. The chosen funds survived the period. Modelled costs omit taxes and do not establish executable prices. No live trades. Sources include the Bank of England, iShares and Yahoo Finance.</footer>
+</main>
+<script>
+const data={{tables|tojson}}, byId=id=>document.getElementById(id);
+const pc=x=>(100*x).toFixed(1)+'%', money=x=>'£'+Math.round(x).toLocaleString('en-GB');
+const date=s=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const tr=cols=>'<tr>'+cols.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function calls(){
+ const lead=byId('lead').value, list=data.decisions.filter(x=>x.lead===lead), scores=data.scores.filter(x=>x.lead===lead), top=scores[0];
+ byId('grade').textContent=top.correct+' of '+top.meetings+' correct';
+ byId('changed').textContent=pc(top.accuracy)+' overall, including '+Math.round(top.move_accuracy*top.moves)+' of '+top.moves+' rate changes.';
+ byId('comparison').innerHTML=scores.map((x,i)=>tr([['Model','OIS proxy','Past frequency','Always hold'][i],x.correct,x.brier.toFixed(3)])).join('');
+ byId('quality').textContent=lead==='week'?'The model got one more call right than the OIS proxy. The proxy had slightly lower probability error.':'The model got one more call right than the OIS proxy. The small improvement in probability error was inconclusive.';
+ const grid=byId('grid');grid.replaceChildren();
+ list.forEach((m,i)=>{
+  if(i%8===0){const year=document.createElement('b');year.textContent=m.target.slice(0,4);grid.append(year)}
+  const cell=document.createElement('button'), miss=m.call!==m.actual;
+  cell.className=miss?'miss':m.call==='hold'?'':'move';cell.textContent={cut:'↓',hold:'–',rise:'↑'}[m.call];
+  cell.setAttribute('aria-label',date(m.target)+', predicted '+m.call+', actual '+m.actual);
+  cell.setAttribute('aria-pressed','false');
+  cell.onclick=()=>{
+    grid.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+    cell.setAttribute('aria-pressed','true');
+    byId('detail').innerHTML='<b>'+date(m.target)+' · '+(miss?'Missed':'Correct')+'</b> &nbsp; Predicted '+m.call+', actual '+m.actual+'<br>Cut '+pc(m.model_cut)+' · Hold '+pc(m.model_hold)+' · Rise '+pc(m.model_rise);
+  };grid.append(cell)
+ });grid.lastChild.click()
+}
+function plot(){
+ const book=byId('book').value, bp=Number(byId('bp').value), matches=x=>x.book===book&&x.bp===bp;
+ const names=['Model','Without policy','Equal weights','Cash'], colors=['#00685c','#4969aa','#9f4c29','#627384'];
+ const rows=data.books.filter(matches), series=['model','control','equal','cash'].map(rule=>[100000,...data.wealth.map(x=>x[rule==='cash'?'cash':book+'_'+rule+'_'+bp])]);
+ const svg=byId('chart'), w=svg.clientWidth,h=svg.clientHeight, all=series.flat(),lo=Math.floor(Math.min(...all)/10000),hi=Math.ceil(Math.max(...all)/10000);
+ const x=i=>50+i*(w-60)/(series[0].length-1),y=v=>14+(hi-v/10000)*(h-44)/(hi-lo);
+ let shapes='';
+ for(let tick=lo;tick<=hi;tick+=hi-lo>6?2:1){
+  shapes+='<path d="M48 '+y(tick*10000)+' H'+(w-8)+'" stroke="#d9e2e8"/><text x="0" y="'+(y(tick*10000)+4)+'">£'+tick*10+'k</text>';
+ }
+ for(let i=0;i<8;i+=w<530?2:1)shapes+='<text x="'+x(12*i)+'" y="'+(h-6)+'">'+(2019+i)+'</text>';
+ series.forEach((line,i)=>{shapes+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===0?3:1.8)+'" stroke-dasharray="'+['none','5 3','none','2 3'][i]+'" points="'+line.map((v,j)=>x(j)+','+y(v)).join(' ')+'"/>'});
+ svg.innerHTML='<g font-size="12" fill="#40586c">'+shapes+'</g>';
+ byId('legend').innerHTML=names.map((s,i)=>'<span><i style="border-color:'+colors[i]+';border-style:'+['solid','dashed','solid','dotted'][i]+';border-width:3px 0 0"></i>'+s+'</span>').join('');
+ byId('results').innerHTML=rows.map((r,i)=>tr([names[i],money(series[i].at(-1)),pc(r.cagr),pc(r.drawdown),money(r.costs)])).join('')+tr(['Cash',money(series[3].at(-1)),pc((1+rows[0].cash)**(252/rows[0].sessions)-1),'—','£0']);
+ const a=data.attribution.find(x=>matches(x)&&x.rule==='model');
+ byId('source').textContent=book==='diversified'?'Global equities and gold contributed '+money(a.SWDA+a.SGLN)+' of the '+money(series[0].at(-1)-100000)+' net gain.':'The bond portfolio finished '+money(series[3].at(-1)-series[0].at(-1))+' behind cash.';
+}
+byId('lead').onchange=calls;byId('book').onchange=byId('bp').onchange=plot;window.addEventListener('resize',plot);calls();plot();
+</script>
+</html>

@@ -185,3 +185,20 @@ def test_first_record_integrity_and_maturity(synthetic, tmp_path):
     path.write_text(json.dumps(records[0]) + "\n")
     with pytest.raises(ValueError, match="integrity"):
         read_ledger(path)
+
+
+def test_paper_account_waits_for_capture_and_exits_if_no_new_signal(synthetic):
+    from policy_gap.sterling import paper_accounts
+
+    first, market = synthetic[0], synthetic[1][0]
+    entry = latest(*first)
+    entry["recorded"] = (
+        pd.Timestamp(entry["fund_close"], tz="UTC") + pd.Timedelta(days=4)
+    ).isoformat()
+    assert paper_accounts([entry], first[0]).empty
+    path = paper_accounts([entry, entry], market)
+    assert path.date.iloc[0] > pd.Timestamp(entry["recorded"]).tz_localize(None)
+    assert path.bonds_20.iloc[0] < path.bonds_10.iloc[0] < path.cash.iloc[0]
+    np.testing.assert_allclose(
+        path.bonds_10.pct_change().iloc[22:], path.cash.pct_change().iloc[22:]
+    )

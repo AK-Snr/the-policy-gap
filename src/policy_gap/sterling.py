@@ -11,7 +11,7 @@ import pandas as pd
 
 from policy_gap.forecast_log import ROOT, git_commit, sha256
 from policy_gap.sterling_data import ASSETS, DAY, FROZEN, RAW, fetch, load, manifest
-from policy_gap.sterling_evaluation import BOOKS, portfolios, scoreboard
+from policy_gap.sterling_evaluation import BOOKS, portfolios, scoreboard, simulate
 from policy_gap.sterling_model import allocation, fund_models, rates
 from policy_gap.term_models import HORIZON
 
@@ -267,6 +267,47 @@ def prospective(records, market):
     )
 
 
+def paper_accounts(records, market):
+    """Trade only stored forecasts, after capture. Hold 21 sessions or wait in cash."""
+    idx = market.returns.index
+    trades = {}
+    due = 0
+    used = set()
+    for record in records:
+        if record["fund_close"] in used:
+            continue
+        used.add(record["fund_close"])
+        capture = (
+            pd.Timestamp(record["recorded"])
+            .tz_convert("UTC")
+            .tz_localize(None)
+            .normalize()
+        )
+        fill = idx.searchsorted(capture, side="right")
+        if fill < due or fill >= len(idx):
+            continue
+        trades[fill] = record["paper_weights"]
+        due = fill + HORIZON
+    if not trades:
+        return pd.DataFrame(columns=["date", "cash"])
+    dates = idx[min(trades) :]
+    cash = market.cash.loc[dates].copy()
+    cash.iloc[0] = 0  # capital is first funded at the fill close
+    accounts = pd.DataFrame({"cash": 100_000 * (1 + cash).cumprod()})
+    for book, names in BOOKS.items():
+        orders = {}
+        for i, prediction in trades.items():
+            orders[idx[i]] = np.array([prediction[book][name] for name in names])
+            if i + HORIZON < len(idx):
+                orders[idx[i + HORIZON]] = np.zeros(len(names))
+        for bp in (10, 20):
+            path = simulate(
+                market.returns.loc[dates, list(names)], cash, orders, bp / 10000
+            )
+            accounts[f"{book}_{bp}"] = path.wealth
+    return accounts.rename_axis("date").reset_index()
+
+
 def record():
     now = pd.Timestamp.now(tz="UTC")
     if now.weekday() < 5 and now.hour < 18:
@@ -281,6 +322,7 @@ def record():
     snapshot = latest(market, forecasts, fund_models(market, forecasts))
     added = log(snapshot, inputs, pd.Timestamp.now(tz="UTC"))
     records = read_ledger()
+    save(paper_accounts(records, market), OUT / "monitor/paper.csv")
     scored = prospective(records, market)
     save(scored, OUT / "monitor/matured.csv")
     status = []

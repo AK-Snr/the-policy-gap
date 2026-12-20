@@ -61,3 +61,29 @@ def test_future_votes_and_fixings_cannot_rewrite_prediction():
 def test_block_test_retains_ties_and_penalises_multiple_tests():
     assert block_test(np.zeros(64)) == 1
     assert block_test(np.ones(64)) == pytest.approx(4 / 10001)
+
+
+def test_scoring_mpc_never_credits_late_or_unknown_call():
+    from policy_gap.mpc_forecast import matured_meetings
+
+    entry = {
+        "target": "2027-02-04",
+        "issue": "2027-01-28",
+        "recorded": "2027-01-28T19:00:00+00:00",
+        "monitor_only": False,
+        "call": "hold",
+    }
+    for rule in ("frequency", "ois", "model"):
+        entry.update({f"{rule}_cut": 0.0, f"{rule}_hold": 1.0, f"{rule}_rise": 0.0})
+    table = pd.DataFrame({"decision": [0]}, index=pd.to_datetime(["2027-02-04"]))
+    assert matured_meetings([entry], table.iloc[:0]).empty
+    early = entry | {
+        "issue": "2027-01-27",
+        "recorded": "2027-01-27T19:00:00+00:00",
+        "monitor_only": True,
+    }
+    rows = matured_meetings([early, entry], table)
+    assert rows.one_week.tolist() == [False, True]
+    assert rows.model_brier.sum() == 0
+    with pytest.raises(ValueError):
+        matured_meetings([entry | {"recorded": "2027-02-04T19:00:00+00:00"}], table)
