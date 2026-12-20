@@ -116,3 +116,7 @@ sonia-record:
 .PHONY: sonia-verify
 sonia-verify:
 	$(PY) -m policy_gap.sonia_monitor --verify
+
+.PHONY: sonia-cost
+sonia-cost:
+	$(PY) -m policy_gap.sonia_cost
