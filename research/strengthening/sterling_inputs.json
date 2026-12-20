@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-20",
+  "files": {
+    "IGLT.html": {
+      "sha256": "d0022c659b9cc9fac7f9c56a5353cf5551a2315e6a06251ff6cc9441eb93b559",
+      "source": "https://www.ishares.com/uk/individual/en/products/251806/IGLT"
+    },
+    "IGLT.json": {
+      "sha256": "b0fa0045329ca1ca291b4cd5e8f8791e1873641766b648f634c30b898ba13a5c",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/IGLT.L?interval=1d&period1=1230768000&period2=1797724800&events=div%2Csplits"
+    },
+    "INXG.html": {
+      "sha256": "3ea67d8c8177a33a05c53aff2462bf7b3757cde2ea2b73387dd80c5b6681b783",
+      "source": "https://www.ishares.com/uk/individual/en/products/251717/INXG"
+    },
+    "INXG.json": {
+      "sha256": "7ae401541184636d0526638e5b21482a5ff1f1677af75400a1d81729846c168c",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/INXG.L?interval=1d&period1=1230768000&period2=1797724800&events=div%2Csplits"
+    },
+    "SGLN.json": {
+      "sha256": "bc95182e5743575aca9371c0216bac31d12e504c1304124f93e2a4a80ac21192",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SGLN.L?interval=1d&period1=1230768000&period2=1797724800&events=div%2Csplits"
+    },
+    "SLXX.html": {
+      "sha256": "ba9dc7f057d8fff5f4e46a3c5ba0547e6d8acbadc3556e60b0ed439ac119cf1f",
+      "source": "https://www.ishares.com/uk/individual/en/products/251839/SLXX"
+    },
+    "SLXX.json": {
+      "sha256": "63acd6027b7138ccda4059aac57b1f398ef0dc448c2d18108e5f3cc8dbe71118",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SLXX.L?interval=1d&period1=1230768000&period2=1797724800&events=div%2Csplits"
+    },
+    "SWDA.json": {
+      "sha256": "762f562af9cff2950462b21ee1d565468e95a648fb4f2332a3600565c29c9ac1",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/SWDA.L?interval=1d&period1=1230768000&period2=1797724800&events=div%2Csplits"
+    },
+    "bank_rate.csv": {
+      "sha256": "c5ea113ebcc6e28d5fb4a14d669a89f2daff7debc961618fc5f61365a3a3c48d",
+      "source": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1997&Dateto=20/Dec/2026&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+    },
+    "latest_curves.zip": {
+      "sha256": "510b8c6748d8e3637d26b8c86d99bc85b96c9f9114f39d7052bde7dc8affddee",
+      "source": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip?la=en"
+    },
+    "ois.zip": {
+      "sha256": "52e78a504c4575053f6e32c03017bc8ed4138f3ad8c954f5eefabacbc5b3a38b",
+      "source": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/oisddata.zip?la=en"
+    }
+  }
+}

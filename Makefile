@@ -69,3 +69,13 @@ forecast-score:
 
 forecast-verify:
 	$(PY) -m policy_gap.forecast_log verify
+
+.PHONY: sterling sterling-record sterling-verify
+sterling:
+	$(PY) -m policy_gap.sterling replay
+
+sterling-record:
+	$(PY) -m policy_gap.sterling record
+
+sterling-verify:
+	$(PY) -m policy_gap.sterling verify
