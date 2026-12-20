@@ -79,3 +79,11 @@ sterling-record:
 
 sterling-verify:
 	$(PY) -m policy_gap.sterling verify
+
+.PHONY: mpc sterling-daily
+mpc:
+	$(PY) -m policy_gap.mpc_forecast replay
+
+sterling-daily: sterling-record
+	$(PY) -m policy_gap.mpc_forecast record
+	$(MAKE) sterling-verify
