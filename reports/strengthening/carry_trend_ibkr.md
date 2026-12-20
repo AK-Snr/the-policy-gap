@@ -16,8 +16,9 @@ The [protocol](../../research/strengthening/CARRY_TREND_EXTENSION.md) and its th
 | SOFR | 2 January 2025 | Dec 2027 to Sep 2029 | 0 |
 | Schatz, Bobl, Bund, Buxl, OAT, BTP | 2 January 2026 | Sep 2026, Dec 2026, Mar 2027 | 47 |
 | Gilt | 2 January 2026 | Sep and Dec 2026 | 62 |
-| JGB | 16 March 2026 | Dec 2026 | 61 |
-| Euribor, SONIA | 2 January 2026 | about two years out | 0 |
+| JGB | 16 March 2026 | Dec 2026 and Mar 2027 | 61 |
+| Euribor | 2 January 2026 | Dec 2027 to Dec 2028 | 0 |
+| SONIA | 2 January 2026 | Dec 2028 to Dec 2029 | 0 |
 
 ## Primary test: six markets, 1 April 2025 to 16 December 2026
 
@@ -50,7 +51,7 @@ Alpha against always-long was −6.4% a year (p 0.82), with a beta of −0.05. C
 | 2026 Q3 | **+8.9%** | **+27.2%** | −11.0% | **−20.9%** |
 | 2026 Q4 to 16 December | −7.3% | −17.9% | +5.2% | +9.0% |
 
-Trend lost in every quarter from April 2025 to March 2026, then made 27% in the third quarter of 2026 as these bonds fell 21%, and gave back 18% when they recovered. It protected the portfolio in the sell-off, as it did in 2022, but did not earn enough to cover a year of steady losses.
+Trend lost in every quarter from April 2025 to March 2026, then made 27% in the third quarter of 2026, when the five bond futures fell between 1% and 10% and the always-long portfolio lost 21% of capital. It gave back 18% when prices recovered. It protected the portfolio in the sell-off, as it did in 2022, but did not earn enough to cover a year of steady losses.
 
 | Market | Combined | Trend | Carry |
 |---|---:|---:|---:|
