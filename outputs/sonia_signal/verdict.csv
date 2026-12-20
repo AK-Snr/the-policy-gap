@@ -1,0 +1,4 @@
+sample,worst_adjusted_p,dsr100,cost_pass,edge_pass,regime_pass,forecast_pass,passed
+proxy,1,0.0449542014568,True,False,False,False,False
+ice25,1,7.14571015908e-13,False,False,False,False,False
+ice26,1,0.00999139640249,False,False,False,False,False
