@@ -53,3 +53,17 @@ against every control with adjusted p below .05, positive net without the best
 month, and at least 20 active days with positive double-spread P&L per policy
 regime. Confirm only with timestamped forward forecasts and previously unseen
 same-contract prices. Keep the existing paper ledger intact.
+
+## Exchange settlement extension
+
+Use the official ICE Clear Europe final financial risk arrays. Type 40 identifies
+SO3 and its price scale, type 50 specifies the named accrual month, and type 60
+contains its settlement input. Test calendar 2022 (tightening), calendar 2024
+(another year of exchange settlements) and 9 November to 18 December 2026
+(extension from the first complete trading week after the broker gap). The
+archived OIS dates still establish the delayed signals. The last exit can use
+the next day's exchange settlement when the forecast already existed. Record
+archive provenance and never interpolate missing prices. Interpret the simulation
+array settlements as marks, with no intraday price and liquidity assumptions.
+Report the symmetric cost sensitivity in all samples. A short extension with
+few matured 21-session outcomes cannot establish significance.
