@@ -104,3 +104,7 @@ sonia-test:
 .PHONY: sonia-accrual
 sonia-accrual:
 	$(PY) -m policy_gap.sonia_accrual
+
+.PHONY: sonia-spread
+sonia-spread:
+	$(PY) -m policy_gap.sonia_spread
