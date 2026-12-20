@@ -1,0 +1,11 @@
+{
+  "source": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1997&Dateto=20/Dec/2026&SeriesCodes=IUDZOS2&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+  "files": {
+    "data/raw/strengthening/history_522330841.json": "3504dd94582fb2fa02271b8d7fa323bcfbf81d1e06620e7940044c1d44d4b710",
+    "data/raw/sterling/2026-12-20/sonia.csv": "f5842849a944b2223c94fa5084cd2bf45d1a605bd738e587948b7edce41f7b7a",
+    "data/raw/sterling/2026-12-20/mpc.xlsx": "230be45d82aeae4568851885af68554a83d763f0a246647eb4a56999191fe7d9",
+    "outputs/completion/tables/official_calendar.csv": "6a69ae1c748d91950d8dd2abd4379eb97faf7bb1b82cacfdea2198967be8f37f",
+    "data/raw/sonia_signal/sonia_index.csv": "986e05ae32e6fc0845ef6a3c4bccfd2c278204b712e862e6d80f9474dc911fe8",
+    "research/strengthening/sonia_signal_inputs.json": "81a86f9c47cb8efc451bd7f1629ef3bfbb0a8a6617dc13f11fb082543551505e"
+  }
+}
