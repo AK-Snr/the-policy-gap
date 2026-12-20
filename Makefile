@@ -120,3 +120,7 @@ sonia-verify:
 .PHONY: sonia-cost
 sonia-cost:
 	$(PY) -m policy_gap.sonia_cost
+
+.PHONY: sonia-settlements
+sonia-settlements:
+	$(PY) -m policy_gap.sonia_settlements
