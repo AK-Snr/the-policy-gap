@@ -100,3 +100,7 @@ paper-daily:
 .PHONY: sonia-test
 sonia-test:
 	$(PY) -m policy_gap.sonia_book
+
+.PHONY: sonia-accrual
+sonia-accrual:
+	$(PY) -m policy_gap.sonia_accrual
