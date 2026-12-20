@@ -96,3 +96,7 @@ sterling-view:
 .PHONY: paper-daily
 paper-daily:
 	$(MAKE) -k sterling-daily forecast-record forecast-verify
+
+.PHONY: sonia-test
+sonia-test:
+	$(PY) -m policy_gap.sonia_book
