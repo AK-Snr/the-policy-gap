@@ -182,9 +182,10 @@ def ledger(path=LEDGER):
     return records
 
 
-def append(frame, hashes, now, path=LEDGER):
+def append(frame, hashes, now, path=LEDGER, *, model_revision=None):
     records = ledger(path)
-    if records and records[-1]["revision"] != revision():
+    model_revision = revision() if model_revision is None else model_revision
+    if records and records[-1]["revision"] != model_revision:
         raise ValueError("New model needs a separate ledger")
     row = frame.iloc[-1]
     age = (now.tz_convert("UTC").tz_localize(None).normalize() - row.name).days
@@ -209,7 +210,7 @@ def append(frame, hashes, now, path=LEDGER):
         start=str(row.start.date()),
         end=str(row.end.date()),
         recorded=now.isoformat(),
-        revision=revision(),
+        revision=model_revision,
         inputs=hashes,
         previous_model_bp=item.pop("previous"),
         previous=records[-1]["sha256"] if records else None,
@@ -380,6 +381,9 @@ def report(records, results, paper, now, *, added):
 
 
 def verify():
+    from policy_gap.sonia_cost_forward import LEDGER as COST_LEDGER
+    from policy_gap.sonia_cost_forward import model_revision
+
     records = ledger()
     if not records or records[-1]["revision"] != revision():
         raise ValueError("Missing records or changed SONIA model")
@@ -389,6 +393,10 @@ def verify():
     ):
         raise ValueError("Changed seed")
     print(f"Verified {len(records)} SONIA-only records and pinned rate seed")
+    candidate = ledger(COST_LEDGER)
+    if not candidate or candidate[-1]["revision"] != model_revision():
+        raise ValueError("Missing or changed lower-turnover forecast ledger")
+    print(f"Verified {len(candidate)} lower-turnover SONIA records")
 
 
 def main():
@@ -412,6 +420,9 @@ def main():
     save(paper.reset_index(), MONITOR / "paper.csv")
     report(records, results, paper, recorded, added=added)
     print(f"SONIA only: added={added}, records={len(records)}, matured={len(results)}")
+    from policy_gap.sonia_cost_forward import update
+
+    update(curves, frame, hashes, recorded)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+reference,block,gain_gbp,adjusted_p,sample
+cash,5,235.5,1,settle26
+long,5,0,1,settle26
+short,5,500,1,settle26
+previous,5,0,1,settle26
+cash,10,235.5,1,settle26
+long,10,0,1,settle26
+short,10,500,1,settle26
+previous,10,0,1,settle26
+cash,20,235.5,1,settle26
+long,20,0,1,settle26
+short,20,500,1,settle26
+previous,20,0,1,settle26

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import io
+import itertools
 import zipfile
 
 import numpy as np
@@ -78,7 +80,7 @@ def calendars(curve_dates):
 def match(frame, cash_prices):
     dates = cash_prices.index
     rows = []
-    for i, (entry, exit_) in enumerate(zip(dates[:-1], dates[1:], strict=True)):
+    for i, (entry, exit_) in enumerate(itertools.pairwise(dates)):
         origin = frame.iloc[frame.index.searchsorted(entry) - DELAY]
         contract = origin.start
         a, b = cash_prices.loc[[entry, exit_], contract]
@@ -112,16 +114,26 @@ def match(frame, cash_prices):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sample", choices=tuple(WINDOWS), action="append")
+    args = parser.parse_args()
     curves, bank, ext = inputs()
     frame = forecasts(curves, bank, ext)
     frame["simple"] = forecast(curves, frame)
     tables = []
     forecast_scores = []
-    expected = dict(
-        (name, digest)
+    expected = {
+        name: digest
         for digest, name in (line.split() for line in MANIFEST.read_text().splitlines())
-    )
+    }
     for sample, dates, mode in calendars(curves.dates):
+        if args.sample and sample not in args.sample:
+            continue
+        if not all(f"{day.date()}-{mode}.zip" in expected for day in dates):
+            if args.sample:
+                raise ValueError(f"Unpinned or incomplete ICE window {sample}")
+            print(f"{sample}: incomplete archive; excluded")
+            continue
         prices = {}
         for day in dates:
             path = RAW / f"{day.date()}-{mode}.zip"
@@ -133,6 +145,9 @@ def main():
         forecast_scores.extend(
             score(sample, panel.horizon, panel.model, panel.revised, panel.local)
         )
+        print(f"{sample}: {len(prices)} settlements, {len(panel)} daily intervals")
+    if not tables:
+        raise ValueError("No complete registered ICE windows")
     save(pd.DataFrame(forecast_scores), OUT / "settlement_forecast.csv")
     for name, rows in zip(
         ("summary", "inference", "regimes"), zip(*tables), strict=True

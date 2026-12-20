@@ -1,6 +1,6 @@
 # SONIA forward test
 
-Last check 20 December 2026 17:05 UTC. Latest recorded curve 2026-12-17. Distinct origins 1. No new curve since the last capture.
+Last check 20 December 2026 17:19 UTC. Latest recorded curve 2026-12-17. Distinct origins 1. No new curve since the last capture.
 
 **Research only. The historical tests failed. No orders or live capital.**
 
@@ -18,3 +18,9 @@ The original horizon is 21 sessions from the curve. The matched horizon starts a
 Waiting for the first complete holding interval after the initial capture.
 
 No duplicate or retrospective signals. The first review requires 252 matured forecasts per target. Actual futures execution still needs independent bid, ask and fill evidence.
+
+## Lower-turnover research candidate
+
+Forecast for the quarter starting 2027-03-17 from curve dated 2026-12-17. The model projects a 1.17 bp rate fall. The weekly strategy uses a 1.08 bp entry threshold.
+
+Distinct forecasts 1. Scored against exact-contract ICE settlements 0 of 0 due.

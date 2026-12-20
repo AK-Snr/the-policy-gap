@@ -1,0 +1,7 @@
+sample,regime,rule,sessions,active,double
+settle26,easing,simple_weekly,0,0,0
+settle26,easing,revised_daily,0,0,0
+settle26,flat,simple_weekly,0,0,0
+settle26,flat,revised_daily,0,0,0
+settle26,tightening,simple_weekly,29,29,223
+settle26,tightening,revised_daily,29,21,223

@@ -1,6 +1,7 @@
 # The Policy Gap — current state
 
 ## DONE
+- Lower-turnover SONIA candidate +£2,219.50 on previously studied ICE marks, −£285 in 2025. Recovered 30 daily settlements, +£235.50, tied long. No validated edge. See reports/strengthening/sonia_cost.md.
 - 20 December 2026, codex/sterling-forecast. See reports/strengthening/sonia_only.md. Rates only, revised vs prior net −£1,224 vs −£2,697 on 2025–4 Nov 2026 ICE marks. Settlement −£90 and spread −£519 separately. No forecast beat market pricing. Reproduce with make sonia-test sonia-accrual sonia-spread. Stop historical selection.
 - See reports/strengthening/sterling.md and sterling.html. Run make sterling mpc sterling-view. MPC one week ahead 58/64 vs OIS 57/64 with better Brier loss. Diversified simulation £161,643 from £100,000, 93.8% of profits from equities and gold. Bonds £108,776 vs cash £120,003. No portfolio passed.
 - Earlier December results under reports/strengthening/. Multi-market carry and trend earned 12.2% a year (Sharpe .62) on 16 futures in 2013–March 2024, failed deflated Sharpe and lost 10% in the later six-market primary IBKR test (inconclusive, p .061). Short full-universe period +4.7%. make carry-trend and make carry-trend-ibkr.
@@ -22,7 +23,7 @@
 - DMO/QuantLib independent conventions and coupon-entitlement checks: 1,375 seasoned quotes,99.56% dirty-price match within £.01/£100 and100% accrual agreement. Exceptions retained.
 - Thirty-month named-gilt2s5s/2s10s/butterfly/front-end benchmarks, both directions/all costs, lagged sizing/universe, cash/coupon/funding/borrow accounting, capital and full-revaluation risk.
 - Ten industrial workspaces, corrected band rendering/sidebar layout and desktop/tablet/mobile checks.22-page paper,5-page guide,two2-page memos,15-slide chart deck/PDF, recalculated workbook, model cards/technical docs, acceptance matrix and internal red-team review.
-- Verification 20 December. 152 tests and Ruff passed. SONIA, sterling and MPC scores reproduced, 25 earlier files verified, Mac agent startup and installed paper-daily passed. HTML exercised at 320/390/1220px. See release evidence below for prior workbook and archive checks.
+- Verification 20 December. 155 tests and Ruff passed. SONIA, sterling and MPC scores reproduced, 25 earlier files verified, Mac agent startup and installed paper-daily passed. HTML exercised at 320/390/1220px. See release evidence below for prior workbook and archive checks.
 - Evidence: reports/completion/release_validation.json, validation_record.md, interface_validation.json, publication_visual_validation.json and workbook_recalculation.json.
 
 ## IN PROGRESS
@@ -31,7 +32,7 @@
 
 ## NEXT
 - Check reports/strengthening/sonia_monitor.md in the installed directory when BoE curves resume on 4 Jan 2027. Check provider continuity. Refresh MPC calendar before 2028.
-- IBKR reauthentication needed for March 2027 contract marks and new carry/trend evidence.
+- March 2027 marks recovered from ICE clearing arrays. Complete 2022 and 2024 windows after the ICE rate limit resets. Continue the observed-settlement forward test.
 - The 2012–18 development regime did not carry into 2019–26. Judge the frozen combination prospectively.
 - Assess the frozen regime protocol on new independent market history. Daily tightening coverage needs at least 11 more active sessions per new rule. Monthly easing coverage also falls short.
 - Use the release. New source/model changes require renewed numerical/visual checks. Restore registered inputs first and run make reproduce. Republishing requires renewed visual review.

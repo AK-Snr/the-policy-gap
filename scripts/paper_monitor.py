@@ -128,6 +128,7 @@ def stage(project, runtime):
         "sterling_ledger",
         "rate_forecast_ledger",
         "sonia_shadow",
+        "sonia_cost_forward",
     ):
         key = "research/strengthening/" + name + ".jsonl"
         if not (runtime / key).exists():

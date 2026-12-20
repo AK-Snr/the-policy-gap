@@ -8,6 +8,11 @@ The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with
 
 ## SONIA-only results · 20 December 2026
 
+The [lower-turnover experiment](reports/strengthening/sonia_cost.md) earned
+£2,219.50 after modeled costs across previously studied ICE marks. It lost money
+in 2025 and matched a long position in the newly recovered November–December
+settlement window. The candidate is in forward testing.
+
 The [revised forecast](reports/strengthening/sonia_only.md) reduced the two-period
 loss from £2,697 to £1,224 after costs on recorded ICE futures marks. It still
 trailed market pricing. Settlement and spread tests also lost money. No equity,

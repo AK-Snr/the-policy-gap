@@ -1,0 +1,8 @@
+rule,active,sides,rolls,gross,costs,net,double,four,without_day,without_month,drawdown,break_even_ticks,sample,fee_only
+revised_daily,21,2,0,250,14.5,235.5,223,198,60.5,-7.25,-125,19.84,settle26,248
+revised_weekly,20,2,0,350,14.5,335.5,323,298,160.5,55.25,-125,27.84,settle26,348
+simple_daily,29,2,0,250,14.5,235.5,223,198,60.5,-369.75,-432.25,19.84,settle26,248
+simple_weekly,29,2,0,250,14.5,235.5,223,198,60.5,-369.75,-432.25,19.84,settle26,248
+long,29,2,0,250,14.5,235.5,223,198,60.5,-369.75,-432.25,19.84,settle26,248
+short,29,2,0,-250,14.5,-264.5,-277,-302,-507.25,-619.75,-682.25,-20.16,settle26,-252
+cash,0,0,0,0,0,0,0,0,0,0,0,,settle26,0
