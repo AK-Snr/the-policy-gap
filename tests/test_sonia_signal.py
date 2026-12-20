@@ -115,3 +115,54 @@ def test_comparison_ties_fail_and_zero_forecast_has_zero_skill():
     obs = pd.Series(np.random.default_rng(0).normal(size=101))
     row = score("x", obs, obs * 0, obs * 0, obs * 0)[0]
     assert row["skill"] == 0 and row["adjusted_p"] == 1
+
+
+def test_shadow_does_not_backdate_trades_or_duplicate_origins(sample, tmp_path):
+    from policy_gap.sonia_monitor import append, ledger, monitoring
+
+    _, curves, _, _, frame = sample
+    path = tmp_path / "forecasts.jsonl"
+    first = frame.iloc[:801]
+    now = first.index[-1].tz_localize("UTC") + pd.Timedelta(days=3, hours=20)
+    assert append(first, {}, now, path)
+    assert not append(first, {}, now + pd.Timedelta(days=1), path)
+    records = ledger(path)
+    scores, account = monitoring(records, curves)
+    assert account.index[0] > now.tz_localize(None)
+    assert account.side.iloc[1:].eq(0).all()
+    assert len(scores) == 2
+    assert scores.query("target=='matched'").outcome.iloc[0] == account.index[21]
+    assert scores.query("target=='original'").outcome.iloc[0] == curves.dates[821]
+    path.write_text(path.read_text().replace('"previous": null', '"previous": "bad"'))
+    with pytest.raises(ValueError, match="Invalid SONIA"):
+        ledger(path)
+
+
+def test_no_entry_on_stale_or_unpublished_curve(sample, tmp_path):
+    from policy_gap.sonia_monitor import append
+
+    frame = sample[-1]
+    path = tmp_path / "ledger.jsonl"
+    today = frame.index[-1].tz_localize("UTC")
+    assert not append(frame, {}, today + pd.Timedelta(days=8), path)
+    with pytest.raises(ValueError):
+        append(frame, {}, today, path)
+    assert not path.exists()
+
+
+def test_same_day_retry_preserves_report_status(sample, tmp_path, monkeypatch):
+    from policy_gap import sonia_monitor as monitor
+
+    _, curves, _, _, frame = sample
+    path = tmp_path / "forecasts.jsonl"
+    target = tmp_path / "report.md"
+    monkeypatch.setattr(monitor, "REPORT", target)
+    now = frame.index[-1].tz_localize("UTC") + pd.Timedelta(days=1, hours=19)
+    for minutes, expected in [(0, "Recorded a new curve"), (10, "No new curve")]:
+        at = now + pd.Timedelta(minutes=minutes)
+        added = monitor.append(frame, {}, at, path)
+        records = monitor.ledger(path)
+        scores, account = monitor.monitoring(records, curves)
+        monitor.report(records, scores, account, at, added=added)
+        assert expected in target.read_text()
+        assert len(records) == 1

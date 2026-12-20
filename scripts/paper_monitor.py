@@ -97,6 +97,10 @@ def stage(project, runtime):
         "outputs/term_models/forecasts.csv",
         "outputs/completion/tables/official_calendar.csv",
         "reports/strengthening/sterling.html",
+        "reports/strengthening/sonia_monitor.md",
+        "data/raw/sonia_signal/initial_rates.csv",
+        "research/strengthening/sonia_signal_inputs.json",
+        "research/strengthening/sonia_seed.sha256",
     ]
     for pattern in (
         "src/policy_gap/*.py",
@@ -119,7 +123,12 @@ def stage(project, runtime):
         if dest.exists() and (item.startswith(("data/raw/", "reports/"))):
             continue
         shutil.copyfile(project / item, dest)
-    for name in ("mpc_ledger", "sterling_ledger", "rate_forecast_ledger"):
+    for name in (
+        "mpc_ledger",
+        "sterling_ledger",
+        "rate_forecast_ledger",
+        "sonia_shadow",
+    ):
         key = "research/strengthening/" + name + ".jsonl"
         if not (runtime / key).exists():
             shutil.copyfile(project / key, runtime / key)
@@ -176,6 +185,7 @@ def run():
                 "/usr/bin/make",
                 "sterling-verify",
                 "forecast-verify",
+                "sonia-verify",
                 "forecast-score",
                 "sterling-view",
             ],

@@ -6,6 +6,14 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
+## SONIA-only results · 20 December 2026
+
+The [revised forecast](reports/strengthening/sonia_only.md) reduced the two-period
+loss from £2,697 to £1,224 after costs on recorded ICE futures marks. It still
+trailed market pricing. Settlement and spread tests also lost money. No equity,
+gold or interest income is included. The [paper monitor](reports/strengthening/sonia_monitor.md)
+started flat and records new forecasts on weekdays.
+
 ## Sterling forecasts and paper results · 20 December 2026
 
 [Open the interactive report](reports/strengthening/sterling.html) or read the
