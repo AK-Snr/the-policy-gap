@@ -1,5 +1,5 @@
 bank,date,scheduled,change_bp,source
-AU,2001-02-07,1,0.0,rba
+AU,2001-02-07,1,-50.0,rba
 AU,2001-03-07,1,-25.0,rba
 AU,2001-04-04,1,-50.0,rba
 AU,2001-05-02,1,0.0,rba
@@ -1449,6 +1449,7 @@ UK,2027-02-04,1,,official 2027 calendar
 UK,2027-03-18,1,,official 2027 calendar
 UK,2027-04-29,1,,official 2027 calendar
 UK,2027-06-17,1,,official 2027 calendar
+US,2001-01-03,0,-50.0,fed
 US,2001-01-31,1,-50.0,fed
 US,2001-03-20,1,-50.0,fed
 US,2001-04-18,0,-50.0,fed

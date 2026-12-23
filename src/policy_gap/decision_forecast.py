@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sys
-from itertools import product
+from itertools import pairwise, product
 
 import numpy as np
 import pandas as pd
@@ -11,6 +11,8 @@ from scipy.special import log_softmax, softmax
 
 from policy_gap import decision_data as dd
 from policy_gap import world_trend as wt
+from policy_gap.daily_futures import bootstrap
+from policy_gap.forecast_log import append, ledger_records, sha256, verify_chain
 
 OUT = dd.ROOT / "outputs/decisions"
 STATES = ("cut", "hold", "rise")
@@ -41,6 +43,10 @@ BANK_PENALTY = 8.0
 FIRST = pd.Timestamp("2001-01-01")
 DEVELOPMENT = (pd.Timestamp("2004-01-01"), pd.Timestamp("2012-12-31"))
 TEST = (pd.Timestamp("2013-01-01"), pd.Timestamp("2026-12-23"))
+LOCKED = {"features": "own_world", "pooling": "by_bank", "window": 183}
+BENCHMARK = {"features": "market", "pooling": "by_bank"}
+RECENT = pd.Timestamp("2024-04-01")
+LEDGER = dd.ROOT / "research/strengthening/decision_ledger.jsonl"
 TICKET_COST = 0.01
 KELLY = 0.25
 
@@ -229,9 +235,23 @@ def log_loss(forecasts) -> np.ndarray:
     return -np.log(p[np.arange(len(p)), forecasts.actual.to_numpy()])
 
 
+def check_levels(calendar, rates) -> None:
+    """The policy rate rebuilt from the calendar must equal the official one."""
+    for bank, start in starting_levels(calendar, rates).items():
+        own = calendar[(calendar.bank == bank) & calendar.change_bp.notna()]
+        rebuilt = start + own.set_index("date").change_bp.cumsum() / 100
+        # Read each level a day before the next announcement.
+        days = own.date.iloc[1:] - DAY
+        official = rates[bank].policy.asof(days).to_numpy()
+        if not np.allclose(rebuilt.to_numpy()[:-1], official, atol=0.011):
+            raise ValueError(f"Calendar and policy rate disagree for {bank}")
+
+
 def load() -> tuple:
     dd.verify()
-    return dd.load_calendar(), dd.load_rates(), economy_scores()
+    calendar, rates = dd.load_calendar(), dd.load_rates()
+    check_levels(calendar, rates)
+    return calendar, rates, economy_scores()
 
 
 # Development.
@@ -277,8 +297,272 @@ def develop() -> pd.DataFrame:
     return out
 
 
+# The test.
+
+
+def past_frequencies(table, forecasts) -> np.ndarray:
+    """Share of cuts, holds and rises among the bank's own earlier decisions."""
+    once = table.drop_duplicates(["bank", "target"])
+    out = []
+    for row in forecasts.itertuples():
+        seen = once[(once.bank == row.bank) & (once.target < row.issue)].actual
+        out.append((1 + np.bincount(seen, minlength=3)) / (3 + len(seen)))
+    return np.array(out)
+
+
+def kelly_tickets(p: np.ndarray, price: np.ndarray) -> np.ndarray:
+    """Wealth shares that maximise expected log growth across exclusive tickets."""
+    order = np.argsort(-p / price)
+    reserve, chosen = 1.0, []
+    for k in order:
+        if p[k] / price[k] <= reserve:
+            break
+        chosen.append(k)
+        reserve = (1 - p[chosen].sum()) / (1 - price[chosen].sum())
+    stake = np.zeros(3)
+    stake[chosen] = p[chosen] - reserve * price[chosen]
+    return stake
+
+
+def growth(p: np.ndarray, q: np.ndarray, actual: np.ndarray) -> np.ndarray:
+    """Log growth of quarter-Kelly paper bets against the benchmark's odds."""
+    out = []
+    for a, b, k in zip(p, q, actual, strict=True):
+        price = b + TICKET_COST
+        stake = KELLY * kelly_tickets(a, price)
+        out.append(np.log(1 - stake.sum() + stake[k] / price[k]))
+    return np.array(out)
+
+
+def chance(values: np.ndarray, dates: pd.Series) -> float:
+    """Largest block-bootstrap p-value for a positive total, doubled for two leads."""
+    monthly = pd.Series(values, pd.PeriodIndex(dates, freq="M")).groupby(level=0).sum()
+    monthly = monthly.reindex(
+        pd.period_range(monthly.index.min(), monthly.index.max(), freq="M"),
+        fill_value=0.0,
+    )
+    frame = monthly.to_frame("x")
+    worst = max(bootstrap(frame, b).adjusted_p.iloc[0] for b in (3, 6, 12))
+    return float(min(1, 2 * worst))
+
+
+def without_best_year(values, dates) -> float:
+    years = pd.Series(np.asarray(values)).groupby(dates.dt.year.to_numpy()).sum()
+    return float(years.sum() - years.max())
+
+
+def compare(table, lead, first, last) -> pd.DataFrame:
+    """Model, market benchmark and past frequencies on the same decisions."""
+    model, market = (
+        walk_forward(table, lead, FEATURES[v["features"]], v["pooling"], first, last)
+        for v in (LOCKED, BENCHMARK)
+    )
+    rows = model.rename(columns={s: f"model_{s}" for s in STATES})
+    rows[[f"market_{s}" for s in STATES]] = market[list(STATES)]
+    rows[[f"frequency_{s}" for s in STATES]] = past_frequencies(table, model)
+    keys = ["bank", "target", "lead"]
+    step = "step_one" if lead == "one_week" else "step_three"
+    rows = rows.merge(table[[*keys, step]], on=keys, validate="one_to_one")
+    rows["priced_bp"] = 25 * rows.pop(step)
+    p, q = (rows[[f"{n}_{s}" for s in STATES]].to_numpy() for n in ("model", "market"))
+    rows["growth"] = growth(p, q, rows.actual.to_numpy())
+    return rows
+
+
+def outcome_losses(rows, name) -> np.ndarray:
+    p = rows[[f"{name}_{s}" for s in STATES]].to_numpy()
+    return -np.log(p[np.arange(len(p)), rows.actual.to_numpy()])
+
+
+def measure(rows) -> dict:
+    actual = rows.actual.to_numpy()
+    moved = actual != 1
+    out = {"decisions": len(rows), "moves": int(moved.sum())}
+    out["hold_accuracy"] = float((~moved).mean())
+    for name in ("model", "market", "frequency"):
+        p = rows[[f"{name}_{s}" for s in STATES]].to_numpy()
+        calls = p.argmax(axis=1)
+        out[f"{name}_correct"] = int((calls == actual).sum())
+        out[f"{name}_accuracy"] = float((calls == actual).mean())
+        out[f"{name}_moves_called"] = int((calls == actual)[moved].sum())
+        out[f"{name}_false_moves"] = int(((calls != 1) & (calls != actual)).sum())
+        out[f"{name}_log_loss"] = float(outcome_losses(rows, name).mean())
+        out[f"{name}_brier"] = float(((p - np.eye(3)[actual]) ** 2).sum(1).mean())
+    live = rows.priced_bp.abs() >= 5
+    out["priced_decisions"] = int(live.sum())
+    for name in ("model", "market"):
+        calls = rows[[f"{name}_{s}" for s in STATES]].to_numpy().argmax(axis=1)
+        out[f"{name}_accuracy_when_priced"] = float((calls == actual)[live].mean())
+    out["growth"] = float(rows.growth.sum())
+    return out
+
+
+def verdict(rows) -> dict:
+    m = measure(rows)
+    gain = outcome_losses(rows, "market") - outcome_losses(rows, "model")
+    over_past = outcome_losses(rows, "frequency") - outcome_losses(rows, "model")
+    by_bank = pd.Series(gain).groupby(rows.bank.to_numpy()).sum()
+    numbers = {
+        "p_past": chance(over_past, rows.target),
+        "p_market": chance(gain, rows.target),
+        "gain_without_best_year": without_best_year(gain, rows.target),
+        "banks_better": int((by_bank > 0).sum()),
+        "p_growth": chance(rows.growth.to_numpy(), rows.target),
+        "growth_without_best_year": without_best_year(rows.growth, rows.target),
+    }
+    predicts = {
+        "beats_always_hold": m["model_accuracy"] > m["hold_accuracy"],
+        "calls_half_of_moves": m["model_moves_called"] >= m["moves"] / 2,
+        "beats_past": over_past.mean() > 0 and numbers["p_past"] < 0.05,
+    }
+    market = {
+        "beats_market": gain.mean() > 0 and numbers["p_market"] < 0.05,
+        "beats_market_without_best_year": numbers["gain_without_best_year"] > 0,
+        "beats_market_at_four_banks": numbers["banks_better"] >= 4,
+    }
+    bets = {
+        "growth_positive": m["growth"] > 0 and numbers["p_growth"] < 0.05,
+        "growth_without_best_year_positive": numbers["growth_without_best_year"] > 0,
+    }
+    groups = {
+        "predicts_decisions": predicts,
+        "beats_the_market": market,
+        "worth_betting_on": bets,
+    }
+    out = dict(numbers)
+    for name, checks in groups.items():
+        out |= {k: bool(v) for k, v in checks.items()} | {name: all(checks.values())}
+    return out
+
+
+def calibration(rows) -> pd.DataFrame:
+    """Stated probabilities beside how often those outcomes happened."""
+    out = []
+    edges = [0, 0.05, 0.2, 0.4, 0.6, 0.8, 0.95, 1.0001]
+    happened = np.eye(3)[rows.actual.to_numpy()].ravel()
+    for name in ("model", "market"):
+        p = rows[[f"{name}_{s}" for s in STATES]].to_numpy().ravel()
+        for low, high in pairwise(edges):
+            inside = (p >= low) & (p < high)
+            out.append(
+                {
+                    "forecast": name,
+                    "from": low,
+                    "to": min(high, 1),
+                    "outcomes": int(inside.sum()),
+                    "mean_probability": p[inside].mean() if inside.any() else np.nan,
+                    "share_happened": happened[inside].mean()
+                    if inside.any()
+                    else np.nan,
+                }
+            )
+    return pd.DataFrame(out)
+
+
+def score(calendar, rates, economy) -> dict[str, pd.DataFrame]:
+    table = build_table(calendar, rates, economy, LOCKED["window"])
+    forecasts = pd.concat(
+        [compare(table, lead, *TEST) for lead in LEADS], ignore_index=True
+    )
+    results, verdicts, calibrations = [], [], []
+    for lead, rows in forecasts.groupby("lead", sort=False):
+        unseen = rows[rows.bank.isin(dd.UNSEEN)].reset_index(drop=True)
+        groups = {"unseen": unseen, "unseen_recent": unseen[unseen.target >= RECENT]}
+        groups |= {b: rows[rows.bank == b] for b in dd.BANKS}
+        groups |= {str(y): g for y, g in unseen.groupby(unseen.target.dt.year)}
+        results += [{"lead": lead, "group": n} | measure(g) for n, g in groups.items()]
+        verdicts.append({"lead": lead} | verdict(unseen))
+        calibrations.append(calibration(unseen).assign(lead=lead))
+    return {
+        "forecasts": forecasts.assign(actual=[STATES[a] for a in forecasts.actual]),
+        "results": pd.DataFrame(results),
+        "verdict": pd.DataFrame(verdicts),
+        "calibration": pd.concat(calibrations, ignore_index=True),
+    }
+
+
+def test() -> dict[str, pd.DataFrame]:
+    tables = score(*load())
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, frame in tables.items():
+        frame.to_csv(OUT / f"{name}.csv", index=False, float_format="%.10g")
+    return tables
+
+
+# Forecasts of coming decisions.
+
+
+def next_forecasts(calendar, rates, economy, today) -> list[dict]:
+    """The locked model and benchmark for every bank's next scheduled decision."""
+    table = build_table(calendar, rates, economy, LOCKED["window"], today)
+    gaps = {b: usual_gaps(r, LOCKED["window"]) for b, r in rates.items()}
+    start = starting_levels(calendar, rates)
+    out = []
+    for bank in dd.BANKS:
+        own = calendar[calendar.bank == bank]
+        coming = own[(own.date > today) & (own.scheduled == 1)]
+        if own[own.date < today].change_bp.isna().any() or coming.empty:
+            print(f"{bank}: update the calendar or wait for the last decision's rate")
+            continue
+        target = coming.date.iloc[0]
+        lead = "one_week" if (target - today).days <= 14 else "four_weeks"
+        inputs = known_inputs(
+            bank, target, today, calendar, rates, gaps, economy, start
+        )
+        step = "step_one" if lead == "one_week" else "step_three"
+        if not np.isfinite([inputs[step], inputs["step_three"]]).all():
+            print(f"{bank}: no recent market rate")
+            continue
+        row = pd.DataFrame([{"bank": bank, **inputs}])
+        past = usable(table, lead)
+        past = past[past.target < today.to_period("M").to_timestamp()]
+        record = {
+            "bank": bank,
+            "target": target.date().isoformat(),
+            "days_ahead": (target - today).days,
+            "model": lead,
+            "counts": (target - today).days in LEADS.values(),
+            "priced_bp": round(25 * inputs[step], 2),
+            "last_decision": int(inputs["own"]),
+            "other_banks": round(inputs["world"], 3),
+        }
+        for name, v in (("forecast", LOCKED), ("market", BENCHMARK)):
+            features = FEATURES[v["features"]]
+            beta = fit(
+                design(past, lead, features, v["pooling"]), past.actual.to_numpy()
+            )
+            p = softmax(design(row, lead, features, v["pooling"])[0] @ beta)
+            record[name] = {s: round(float(x), 4) for s, x in zip(STATES, p)}
+        record["call"] = max(record["forecast"], key=record["forecast"].get)
+        out.append(record)
+    return out
+
+
+def record_forecasts(now: pd.Timestamp | None = None) -> list[dict]:
+    """Download today's rates and add one entry per bank to the ledger."""
+    now = now or pd.Timestamp.now(tz="UTC")
+    today = now.tz_convert("UTC").tz_localize(None).normalize()
+    if LEDGER.exists():
+        verify_chain(LEDGER)
+    signal = today.date().isoformat()
+    done = {(r["signal"], r["bank"]) for r in ledger_records(LEDGER)}
+    folder = dd.fetch(today)
+    rates = dd.load_rates(folder, folder)
+    calendar = dd.complete_calendar(dd.load_calendar(), rates, today)
+    digests = {n: sha256((folder / n).read_bytes()) for n in dd.live_sources(today)}
+    added = []
+    for item in next_forecasts(calendar, rates, economy_scores(), today):
+        if (signal, item["bank"]) in done:
+            continue
+        entry = {"signal": signal, "recorded_at": now.isoformat(), **item}
+        added.append(append(entry | {"inputs_sha256": digests}, LEDGER))
+    return added
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["develop"]:
-        develop()
-    else:
-        raise SystemExit("Use: python -m policy_gap.decision_forecast develop")
+    actions = {"develop": develop, "test": test, "record": record_forecasts}
+    if len(sys.argv) != 2 or sys.argv[1] not in actions:
+        raise SystemExit(
+            "Use: python -m policy_gap.decision_forecast " + "|".join(actions)
+        )
+    actions[sys.argv[1]]()

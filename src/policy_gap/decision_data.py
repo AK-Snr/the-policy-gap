@@ -4,11 +4,20 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
 
-from policy_gap.forecast_log import CURVE_FILES, ROOT, parse_curves, read_bank_rate
+from policy_gap.forecast_log import (
+    BANK_RATE,
+    CURVE_FILES,
+    ROOT,
+    parse_curves,
+    read_bank_rate,
+)
 from policy_gap.term_models import Curves
 
 RAW = ROOT / "data/raw/decisions"
@@ -21,6 +30,67 @@ BANKS = [*UNSEEN, "UK"]
 EFFECTIVE = {"US": 1, "EA": 6, "CA": 1, "AU": 1, "SE": 7, "NO": 1, "CZ": 1, "UK": 0}
 # The ECB's main rate was the refinancing rate until the deposit rate went negative.
 ECB_SWITCH = pd.Timestamp("2014-06-01")
+
+
+ECB = "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR."
+BUNDESBANK = "https://api.statistiken.bundesbank.de/rest/data/BBIG1/D.D0.EUR.MMKT."
+RIKSBANK = "https://api.riksbank.se/swea/v1/Observations/"
+CNB = "https://www.cnb.cz/en/"
+
+
+def live_sources(today: pd.Timestamp) -> dict[str, str]:
+    """Files that change from day to day. Older years come from the saved copy."""
+    day, year = today.date().isoformat(), today.year
+    span = f"1999-01-01/{day}"
+    return {
+        "effr.json": "https://markets.newyorkfed.org/api/rates/unsecured/effr/"
+        f"search.json?startDate=2000-07-03&endDate={day}&type=rate",
+        f"ust_{year}.csv": "https://home.treasury.gov/resource-center/"
+        "data-chart-center/interest-rates/daily-treasury-rates.csv/"
+        f"{year}/all?type=daily_treasury_yield_curve"
+        f"&field_tdr_date_value={year}&page&_format=csv",
+        "ecb_mrr.csv": ECB + "MRR_FR.LEV?format=csvdata",
+        "ecb_dfr.csv": ECB + "DFR.LEV?format=csvdata",
+        "bbk_e1m.csv": BUNDESBANK + "EURIBOR.M01.BID._Z?format=csv&lang=en",
+        "bbk_e3m.csv": BUNDESBANK + "EURIBOR.M03.BID._Z?format=csv&lang=en",
+        "boc_hist.csv": "https://www.bankofcanada.ca/valet/observations/"
+        "V80691342,V80691344,V80691345,V39079,V39078/csv?start_date=1995-01-01",
+        "rba_f1.csv": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv",
+        "rb_pol.json": f"{RIKSBANK}SECBREPOEFF/{span}",
+        "rb_1m.json": f"{RIKSBANK}SETB1MBENCHC/{span}",
+        "rb_3m.json": f"{RIKSBANK}SETB3MBENCH/{span}",
+        "no_3m.json": f"{RIKSBANK}EUDP3MNOK/{span}",
+        "nb_pol.csv": "https://data.norges-bank.no/api/data/IR/B.KPRA.SD.R"
+        "?format=csv&startPeriod=1995-01-01",
+        f"cnb_{year}.txt": f"{CNB}financial-markets/money-market/pribor/"
+        "fixing-of-interest-rates-on-interbank-deposits-pribor/"
+        f"year.txt?year={year}",
+        "cnb_repo.txt": f"{CNB}faq/.galleries/development_of_the_cnb_2w_repo_rate.txt",
+        **CURVE_FILES,
+        "bank_rate.csv": BANK_RATE.format(to=today.strftime("%d/%b/%Y")),
+    }
+
+
+def fetch(today: pd.Timestamp):
+    """Today's folder: the saved history with every changing file downloaded anew."""
+    folder = RAW / "live" / today.date().isoformat()
+    folder.mkdir(parents=True, exist_ok=True)
+
+    def get(item):
+        name, url = item
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "research-client/1.0"}
+        )
+        with urllib.request.urlopen(request, timeout=90) as response:
+            (folder / name).write_bytes(response.read())
+
+    sources = live_sources(today)
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(get, sources.items()))
+    for path in RAW.iterdir():
+        if path.is_file() and path.name not in sources:
+            shutil.copy2(path, folder / path.name)
+    return folder
 
 
 def input_files() -> list[str]:
@@ -170,3 +240,20 @@ def load_rates(folder=RAW, sterling=STERLING) -> dict[str, pd.DataFrame]:
 def load_calendar() -> pd.DataFrame:
     table = pd.read_csv(CALENDAR, parse_dates=["date"])
     return table.sort_values(["date", "bank"], ignore_index=True)
+
+
+def complete_calendar(calendar, rates, today: pd.Timestamp) -> pd.DataFrame:
+    """Fill in decisions made since the calendar was written from official rates.
+
+    A decision stays empty until its new rate has had time to appear in the data.
+    """
+    out = calendar.copy()
+    for i, row in out[out.change_bp.isna() & (out.date < today)].iterrows():
+        policy = rates[row.bank].policy
+        applies = row.date + pd.Timedelta(days=EFFECTIVE[row.bank])
+        own = out[(out.bank == row.bank) & (out.date < row.date)]
+        if applies > policy.index[-1] or applies >= today or own.change_bp.isna().any():
+            continue
+        before = policy.asof(row.date - pd.Timedelta(days=1))
+        out.loc[i, "change_bp"] = round(100 * (policy.asof(applies) - before), 1)
+    return out

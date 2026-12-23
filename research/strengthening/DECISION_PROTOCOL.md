@@ -11,7 +11,7 @@ Will the bank cut, hold or raise at its next scheduled meeting? The forecast is 
 - **Unseen banks (7):** United States, euro area, Canada, Australia, Sweden, Norway and Czechia. No earlier study here forecast their decisions.
 - **United Kingdom:** its decisions from 2019 were scored before. It is used for training and reported on its own.
 - `decision_calendar.csv` lists the decision days and the size of each change. Dates come from the banks' own lists. Canada's website refuses automated access, so its dates come from interestratedecision.com, as do Sweden's for 2012 to 2016. Every change matches the official policy-rate series, and every date since 2009 matches that second list where it has one.
-- **Unscheduled moves** (18, mostly 2001, 2008 and 2020) are not forecast. They still count as the bank's latest move once known.
+- **Unscheduled moves** (19, mostly 2001, 2008 and 2020) are not forecast. They still count as the bank's latest move once known.
 - **Market rates** are official or publicly released 1 and 3-month rates: US Treasury bills, Euribor, Canadian Treasury bills (weekly), Australian bank bills, Swedish Treasury bills, Norwegian 3-month deposits (no 1-month rate is available, so 3 months is used for both), Pribor, and sterling overnight swaps.
 - **The euro area rate** is the refinancing rate until May 2014 and the deposit rate afterwards.
 
@@ -79,3 +79,21 @@ The locked model then issues forecasts for each bank's next decision. They are a
 - The author knows in general how policy rates moved after 2013. The test guards against tuning and not against that.
 - Bills and interbank rates carry credit and scarcity effects that a swap would not. The benchmark is therefore weaker than a trader's screen, most of all in Sweden, Norway and Canada.
 - Decisions at different banks move together, so 787 decisions hold less information than the count suggests.
+
+## Development result and locked version
+
+Written after development on 2004 to 2012 and before any forecast from 2013 on was computed. All 20 results are in `outputs/decisions/development.csv`.
+
+| Version (183-day window, coefficients by bank) | Log loss, one week | Log loss, four weeks | Average |
+|---|---:|---:|---:|
+| Market only (the benchmark) | .573 | .644 | .609 |
+| Plus own history | .538 | .577 | .558 |
+| **Plus own history and world (the model)** | **.522** | **.563** | **.543** |
+| Plus own history and economy | .540 | .577 | .558 |
+| All | .524 | .563 | .544 |
+
+**Locked: market steps, own history and world, with a deviation for each bank and a 183-day window.** The benchmark is the market-only version with the same settings. The economy score added nothing.
+
+In development the model was right 77.3% of the time a week ahead and 75.8% four weeks ahead. Always saying hold was right 73.7%.
+
+One error was found and corrected during development. The first Australian change (February 2001) was missing from the calendar, which shifted the Australian policy rate by 50 bp in every input. The comparison was rerun and chose the same version. The code now stops if the calendar and an official policy rate disagree at any date.

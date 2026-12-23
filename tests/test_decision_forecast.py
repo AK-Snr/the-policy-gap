@@ -94,6 +94,14 @@ def test_inputs_ignore_everything_from_the_issue_day_on():
     assert inputs(calendar, rates) == inputs(other, later)
 
 
+def test_wrong_change_in_the_calendar_is_caught():
+    calendar, rates, _ = world(np.random.default_rng(5))
+    df.check_levels(calendar, rates)
+    calendar.loc[10, "change_bp"] += 25
+    with pytest.raises(ValueError, match="disagree"):
+        df.check_levels(calendar, rates)
+
+
 def test_newton_fit_matches_a_general_optimiser():
     rng = np.random.default_rng(1)
     x = rng.normal(size=(300, 3, 4))
@@ -157,3 +165,88 @@ def test_calendar_is_consistent():
     ]
     assert len(unseen) == 787 and (unseen.change_bp != 0).sum() == 204
     assert calendar[calendar.date > df.TEST[1]].change_bp.isna().all()
+
+
+def test_kelly_tickets_match_a_direct_search():
+    p, price = np.array([0.5, 0.45, 0.05]), np.array([0.31, 0.61, 0.11])
+
+    def loss(x):
+        stake = np.abs(x)
+        if stake.sum() >= 1:
+            return 1e3
+        return -(p * np.log(1 - stake.sum() + stake / price)).sum()
+
+    best = minimize(loss, [0.1, 0.01, 0.01], method="Nelder-Mead", tol=1e-12)
+    stake = df.kelly_tickets(p, price)
+    np.testing.assert_allclose(stake, np.abs(best.x), atol=1e-4)
+    # Agreeing with the market after costs means no bet.
+    assert not df.kelly_tickets(p, p + 0.01).any()
+
+
+def made_up_results(rng, edge, n=700):
+    """The market knows part of the truth. The model knows more when edge is set."""
+    truth = np.clip(rng.dirichlet([0.6, 2.0, 0.6], n), 0.01, None)
+    truth /= truth.sum(1, keepdims=True)
+    market = 0.5 * truth + 0.5 * truth.mean(0)
+    model = truth if edge else market[rng.permutation(n)]
+    actual = np.array([rng.choice(3, p=p) for p in truth])
+    dates = pd.Series(pd.date_range("2013-01-15", periods=n, freq="7D"))
+    rows = pd.DataFrame({"target": dates, "actual": actual, "priced_bp": 10.0})
+    rows["bank"] = np.array(dd.UNSEEN)[np.arange(n) % 7]
+    for name, p in (
+        ("model", model),
+        ("market", market),
+        ("frequency", np.tile(truth.mean(0), (n, 1))),
+    ):
+        rows[[f"{name}_{s}" for s in df.STATES]] = p
+    return rows.assign(growth=df.growth(model, market, actual))
+
+
+def test_verdict_finds_an_edge_only_when_there_is_one():
+    rng = np.random.default_rng(6)
+    good = df.verdict(made_up_results(rng, True))
+    assert good["beats_the_market"] and good["worth_betting_on"]
+    bad = df.verdict(made_up_results(rng, False))
+    assert not bad["beats_the_market"] and not bad["worth_betting_on"]
+
+
+def test_scoring_and_next_forecasts_run_on_made_up_banks(monkeypatch):
+    rng = np.random.default_rng(7)
+    calendar, rates, economy = world(rng, tuple(dd.BANKS), 90)
+    calendar["date"] += pd.Timedelta(days=0)
+    monkeypatch.setattr(df, "TEST", (pd.Timestamp("2010-01-01"), calendar.date.max()))
+    monkeypatch.setattr(df, "RECENT", pd.Timestamp("2012-01-01"))
+    economy = {
+        b: pd.Series(0.0, pd.period_range("2003-01", periods=150, freq="M"))
+        for b in dd.BANKS
+    }
+    tables = df.score(calendar, rates, economy)
+    assert len(tables["verdict"]) == 2
+    # The made-up market knows every move in advance, so there is little to add.
+    assert not tables["verdict"].worth_betting_on.any()
+    first = tables["results"].iloc[0]
+    assert first.model_accuracy > first.hold_accuracy
+
+    today = pd.Timestamp("2012-06-01")
+    open_ = calendar.copy()
+    open_.loc[open_.date >= today, "change_bp"] = np.nan
+    now = {b: r[: today - DAY] for b, r in rates.items()}
+    out = df.next_forecasts(open_, now, economy, today)
+    assert [r["bank"] for r in out] == dd.BANKS
+    for r in out:
+        assert sum(r["forecast"].values()) == pytest.approx(1, abs=2e-4)
+        assert pd.Timestamp(r["target"]) > today
+
+
+def test_new_decisions_are_filled_from_official_rates():
+    index = pd.date_range("2026-12-01", periods=70)
+    policy = pd.Series(2.5, index)
+    policy["2027-01-28":] += 0.25
+    dates = pd.to_datetime(["2026-12-09", "2027-01-27", "2027-03-17"])
+    calendar = pd.DataFrame({"bank": "US", "date": dates, "scheduled": 1})
+    calendar["change_bp"] = [25.0, np.nan, np.nan]
+    rates = {"US": pd.DataFrame({"policy": policy})}
+    done = dd.complete_calendar(calendar, rates, pd.Timestamp("2027-02-05"))
+    assert done.change_bp.iloc[1] == 25 and np.isnan(done.change_bp.iloc[2])
+    early = dd.complete_calendar(calendar, rates, pd.Timestamp("2027-01-28"))
+    assert np.isnan(early.change_bp.iloc[1])
