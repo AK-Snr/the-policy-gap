@@ -1,0 +1,2 @@
+accuracy_above_half,beats_market_error,beats_always_lower,large_moves_above_half,predicts_rates,sharpe_positive,newey_west,bootstrap,deflated_sharpe_10,double_spread_positive,positive_without_best_year,profitable,alpha,third_signal_adds,passes
+True,True,True,True,True,True,True,True,False,True,True,False,True,False,False

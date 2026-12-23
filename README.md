@@ -6,6 +6,14 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
+## Three-signal rates test · 23 December 2026
+
+A [locked test](reports/strengthening/economic_trend.md) of price trend, carry and
+economic trend on 11 untested rate markets earned 7.2% a year after costs in
+2013–March 2024 (Sharpe 0.68) and called rates correctly 53.6% of the time against
+market pricing. It failed the deflated Sharpe test, .77 against a required .95. Half
+the profit came in 2022, and the accuracy result depends on the Italian short bond.
+
 ## SONIA-only results · 20 December 2026
 
 The [lower-turnover experiment](reports/strengthening/sonia_cost.md) earned
