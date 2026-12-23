@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 from itertools import pairwise, product
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -513,6 +514,9 @@ def next_forecasts(calendar, rates, economy, today) -> list[dict]:
         if not np.isfinite([inputs[step], inputs["step_three"]]).all():
             print(f"{bank}: no recent market rate")
             continue
+        # Some sites publish a week late, so say how old the price is.
+        term = "one" if lead == "one_week" and bank != "NO" else "three"
+        priced = rates[bank][term].loc[: today - DAY].dropna().index[-1]
         row = pd.DataFrame([{"bank": bank, **inputs}])
         past = usable(table, lead)
         past = past[past.target < today.to_period("M").to_timestamp()]
@@ -523,6 +527,7 @@ def next_forecasts(calendar, rates, economy, today) -> list[dict]:
             "model": lead,
             "counts": (target - today).days in LEADS.values(),
             "priced_bp": round(25 * inputs[step], 2),
+            "priced_on": priced.date().isoformat(),
             "last_decision": int(inputs["own"]),
             "other_banks": round(inputs["world"], 3),
         }
@@ -538,31 +543,89 @@ def next_forecasts(calendar, rates, economy, today) -> list[dict]:
     return out
 
 
-def record_forecasts(now: pd.Timestamp | None = None) -> list[dict]:
-    """Download today's rates and add one entry per bank to the ledger."""
+def record_forecasts(now: pd.Timestamp | None = None, write=True) -> bool:
+    """Add one entry per bank to the ledger. True when every rate is today's.
+
+    A bank whose download failed waits for the next try. From 22:00 UTC its last
+    good copy is used, which the entry says.
+    """
     now = now or pd.Timestamp.now(tz="UTC")
     today = now.tz_convert("UTC").tz_localize(None).normalize()
+    signal = today.date().isoformat()
     if LEDGER.exists():
         verify_chain(LEDGER)
-    signal = today.date().isoformat()
     done = {(r["signal"], r["bank"]) for r in ledger_records(LEDGER)}
-    folder = dd.fetch(today)
-    rates = dd.load_rates(folder, folder)
+    rates, view, failed = dd.live_rates(today)
     calendar = dd.complete_calendar(dd.load_calendar(), rates, today)
-    digests = {n: sha256((folder / n).read_bytes()) for n in dd.live_sources(today)}
-    added = []
-    for item in next_forecasts(calendar, rates, economy_scores(), today):
-        if (signal, item["bank"]) in done:
+    digests = {
+        n: sha256((view / n).read_bytes())
+        for n in dd.live_sources(today)
+        if (view / n).exists()
+    }
+    code = sha256(Path(__file__).read_bytes() + Path(dd.__file__).read_bytes())
+    # The locked model does not use the economy score.
+    economy = {b: pd.Series(dtype=float) for b in dd.BANKS}
+    for item in next_forecasts(calendar, rates, economy, today):
+        older = sorted(n for n in failed if dd.bank_of(n) == item["bank"])
+        print(item["bank"], item["target"], item["call"], item["forecast"])
+        if not write or (signal, item["bank"]) in done:
+            continue
+        if older and now.hour < 22:
+            print(f"{item['bank']}: waiting for {', '.join(older)}")
             continue
         entry = {"signal": signal, "recorded_at": now.isoformat(), **item}
-        added.append(append(entry | {"inputs_sha256": digests}, LEDGER))
-    return added
+        entry |= {"older_files": older, "code_sha256": code, "inputs_sha256": digests}
+        append(entry, LEDGER)
+    if write:
+        entries = ledger_records(LEDGER)
+        live = live_score(entries, calendar)
+        OUT.mkdir(parents=True, exist_ok=True)
+        live.to_csv(OUT / "live.csv", index=False)
+        print(
+            f"{len(entries)} entries, {sum(e['counts'] for e in entries)} that count, "
+            f"{len(live)} decided, {int(live.correct.sum())} right"
+        )
+        dd.prune(today, {e["signal"] for e in entries if e["counts"]})
+    return not failed
+
+
+def live_score(entries, calendar) -> pd.DataFrame:
+    """Forecasts that count and whose decision is known."""
+    decided = calendar[calendar.change_bp.notna()].set_index(["bank", "date"])
+    rows = []
+    for e in entries:
+        key = (e["bank"], pd.Timestamp(e["target"]))
+        if not e["counts"] or key not in decided.index:
+            continue
+        if e["recorded_at"][:10] != e["signal"] or e["signal"] >= e["target"]:
+            raise ValueError("A forecast was not recorded on its own day")
+        actual = STATES[int(np.sign(decided.loc[key, "change_bp"])) + 1]
+        rows.append(
+            {
+                "bank": e["bank"],
+                "target": e["target"],
+                "model": e["model"],
+                "call": e["call"],
+                "actual": actual,
+                "correct": e["call"] == actual,
+                "log_loss": -np.log(max(e["forecast"][actual], 1e-4)),
+                "market_log_loss": -np.log(max(e["market"][actual], 1e-4)),
+            }
+        )
+    columns = ["bank", "target", "model", "call", "actual", "correct"]
+    return pd.DataFrame(rows, columns=[*columns, "log_loss", "market_log_loss"])
 
 
 if __name__ == "__main__":
-    actions = {"develop": develop, "test": test, "record": record_forecasts}
+    actions = {
+        "develop": develop,
+        "test": test,
+        "record": record_forecasts,
+        "check": lambda: record_forecasts(write=False),
+    }
     if len(sys.argv) != 2 or sys.argv[1] not in actions:
         raise SystemExit(
             "Use: python -m policy_gap.decision_forecast " + "|".join(actions)
         )
-    actions[sys.argv[1]]()
+    if actions[sys.argv[1]]() is False:
+        raise SystemExit("Some rates are not available yet")

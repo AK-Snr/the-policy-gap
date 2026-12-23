@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import time
 import urllib.error
 import urllib.request
@@ -24,6 +25,7 @@ from policy_gap.term_models import Curves
 
 RAW = ROOT / "data/raw/decisions"
 STERLING = ROOT / "data/raw/sterling/2026-12-20"
+LIVE = RAW / "live"
 CALENDAR = ROOT / "research/strengthening/decision_calendar.csv"
 DIGESTS = ROOT / "research/strengthening/decision_inputs.json"
 UNSEEN = ["US", "EA", "CA", "AU", "SE", "NO", "CZ"]
@@ -40,17 +42,42 @@ RIKSBANK = "https://api.riksbank.se/swea/v1/Observations/"
 CNB = "https://www.cnb.cz/en/"
 
 
+OWNERS = {
+    "effr": "US",
+    "ust_": "US",
+    "ecb_": "EA",
+    "bbk_": "EA",
+    "boc_": "CA",
+    "rba_": "AU",
+    "rb_": "SE",
+    "no_": "NO",
+    "nb_": "NO",
+    "cnb_": "CZ",
+}
+
+
+def bank_of(name: str) -> str:
+    return next((b for start, b in OWNERS.items() if name.startswith(start)), "UK")
+
+
 def live_sources(today: pd.Timestamp) -> dict[str, str]:
-    """Files that change from day to day. Older years come from the saved copy."""
-    day, year = today.date().isoformat(), today.year
+    """Files that change from day to day. Years before 2026 come from the saved copy."""
+    day = today.date().isoformat()
     span = f"1999-01-01/{day}"
-    return {
+    yearly = {}
+    for year in range(2026, today.year + 1):
+        yearly[f"ust_{year}.csv"] = (
+            "https://home.treasury.gov/resource-center/data-chart-center/"
+            f"interest-rates/daily-treasury-rates.csv/{year}/all?type="
+            f"daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
+        )
+        yearly[f"cnb_{year}.txt"] = (
+            f"{CNB}financial-markets/money-market/pribor/fixing-of-interest-rates-"
+            f"on-interbank-deposits-pribor/year.txt?year={year}"
+        )
+    return yearly | {
         "effr.json": "https://markets.newyorkfed.org/api/rates/unsecured/effr/"
         f"search.json?startDate=2000-07-03&endDate={day}&type=rate",
-        f"ust_{year}.csv": "https://home.treasury.gov/resource-center/"
-        "data-chart-center/interest-rates/daily-treasury-rates.csv/"
-        f"{year}/all?type=daily_treasury_yield_curve"
-        f"&field_tdr_date_value={year}&page&_format=csv",
         "ecb_mrr.csv": ECB + "MRR_FR.LEV?format=csvdata",
         "ecb_dfr.csv": ECB + "DFR.LEV?format=csvdata",
         "bbk_e1m.csv": BUNDESBANK + "EURIBOR.M01.BID._Z?format=csv&lang=en",
@@ -64,47 +91,90 @@ def live_sources(today: pd.Timestamp) -> dict[str, str]:
         "no_3m.json": f"{RIKSBANK}EUDP3MNOK/{span}",
         "nb_pol.csv": "https://data.norges-bank.no/api/data/IR/B.KPRA.SD.R"
         "?format=csv&startPeriod=1995-01-01",
-        f"cnb_{year}.txt": f"{CNB}financial-markets/money-market/pribor/"
-        "fixing-of-interest-rates-on-interbank-deposits-pribor/"
-        f"year.txt?year={year}",
         "cnb_repo.txt": f"{CNB}faq/.galleries/development_of_the_cnb_2w_repo_rate.txt",
         **CURVE_FILES,
         "bank_rate.csv": BANK_RATE.format(to=today.strftime("%d/%b/%Y")),
     }
 
 
-def fetch(today: pd.Timestamp):
-    """Today's folder: the saved history plus one download of each changing file."""
-    folder = RAW / "live" / today.date().isoformat()
+def download(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "research-client/1.0"})
+    for wait in (20, 60, None):
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            # Slow down when a site asks for it. Any other refusal is final.
+            if error.code != 429 or wait is None:
+                raise
+            time.sleep(wait)
+    raise AssertionError
+
+
+def fetch(today: pd.Timestamp, live=LIVE) -> set[str]:
+    """Download what is still missing for today. Returns the files that failed."""
+    folder = live / today.date().isoformat()
     folder.mkdir(parents=True, exist_ok=True)
+    failed = set()
 
     def get(item):
         name, url = item
         if (folder / name).exists():
             return
-        request = urllib.request.Request(
-            url, headers={"User-Agent": "research-client/1.0"}
-        )
-        for wait in (20, 60, None):
-            try:
-                with urllib.request.urlopen(request, timeout=90) as response:
-                    data = response.read()
-                break
-            except urllib.error.HTTPError as error:
-                # Slow down when a site asks for it. Any other refusal is final.
-                if error.code != 429 or wait is None:
-                    raise
-                time.sleep(wait)
-        (folder / name).write_bytes(data)
+        try:
+            (folder / name).write_bytes(download(url))
+        except OSError as error:
+            # A new year's file may not exist until its first business day.
+            if today.month == 1 and str(today.year) in name:
+                return
+            print(f"{name}: {error}")
+            failed.add(name)
 
-    sources = live_sources(today)
     with ThreadPoolExecutor(6) as pool:
-        list(pool.map(get, sources.items()))
-    for path in RAW.iterdir():
-        copy = folder / path.name
-        if path.is_file() and path.name not in sources and not copy.exists():
-            os.link(path, copy)
-    return folder
+        list(pool.map(get, live_sources(today).items()))
+    return failed
+
+
+def assemble(today: pd.Timestamp, live=LIVE):
+    """One folder with today's files, else the newest earlier copy of each."""
+    view = live / "view"
+    shutil.rmtree(view, ignore_errors=True)
+    view.mkdir(parents=True)
+    day = today.date().isoformat()
+    days = sorted((p for p in live.glob("20*") if p.name <= day), reverse=True)
+    for folder in [*days, RAW, STERLING]:
+        for path in folder.iterdir():
+            if path.is_file() and not (view / path.name).exists():
+                os.link(path, view / path.name)
+    return view
+
+
+def prune(today: pd.Timestamp, keep: set[str], live=LIVE) -> None:
+    """Delete downloads over 30 days old, except for days that count."""
+    oldest = (today - pd.Timedelta(days=30)).date().isoformat()
+    for folder in live.glob("20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]"):
+        if folder.name < oldest and folder.name not in keep:
+            shutil.rmtree(folder)
+
+
+def live_rates(today: pd.Timestamp, live=LIVE) -> tuple:
+    """Rates by bank, the folder they came from and the files that are not today's."""
+    failed = fetch(today, live)
+    view = assemble(today, live)
+    out = {}
+    for bank, reader in READERS.items():
+        try:
+            out[bank] = daily_table(*reader(view))
+        except Exception as error:  # noqa: BLE001
+            # The site answered with something else. Use the last good copy instead.
+            print(f"{bank}: unreadable download ({type(error).__name__})")
+            for name in live_sources(today):
+                if bank_of(name) == bank:
+                    (live / today.date().isoformat() / name).unlink(missing_ok=True)
+                    failed.add(name)
+            view = assemble(today, live)
+            out[bank] = daily_table(*reader(view))
+    return out, view, failed
 
 
 def input_files() -> list[str]:
@@ -227,28 +297,34 @@ def united_kingdom(folder):
     return bank, *(pd.Series(z[:, i], index=curves.dates) for i in (0, 1))
 
 
-def load_rates(folder=RAW, sterling=STERLING) -> dict[str, pd.DataFrame]:
-    """Daily table per bank: effective policy rate and 1 and 3-month rates."""
-    readers = {
-        "US": united_states,
-        "EA": euro_area,
-        "CA": canada,
-        "AU": australia,
-        "SE": sweden,
-        "NO": norway,
-        "CZ": czechia,
+READERS = {
+    "US": united_states,
+    "EA": euro_area,
+    "CA": canada,
+    "AU": australia,
+    "SE": sweden,
+    "NO": norway,
+    "CZ": czechia,
+    "UK": united_kingdom,
+}
+
+
+def daily_table(policy, one, three) -> pd.DataFrame:
+    """Every day's effective policy rate and 1 and 3-month rates."""
+    last = max(policy.index[-1], one.index[-1], three.index[-1])
+    days = pd.date_range(max(policy.index[0], pd.Timestamp("1999-01-04")), last)
+    return pd.DataFrame(
+        {"policy": policy.reindex(days).ffill(), "one": one, "three": three},
+        index=days,
+    )
+
+
+def load_rates() -> dict[str, pd.DataFrame]:
+    """The saved history used for development and the test."""
+    return {
+        bank: daily_table(*reader(STERLING if bank == "UK" else RAW))
+        for bank, reader in READERS.items()
     }
-    raw = {b: f(folder) for b, f in readers.items()}
-    raw["UK"] = united_kingdom(sterling)
-    out = {}
-    for bank, (policy, one, three) in raw.items():
-        last = max(policy.index[-1], one.index[-1], three.index[-1])
-        days = pd.date_range(max(policy.index[0], pd.Timestamp("1999-01-04")), last)
-        out[bank] = pd.DataFrame(
-            {"policy": policy.reindex(days).ffill(), "one": one, "three": three},
-            index=days,
-        )
-    return out
 
 
 def load_calendar() -> pd.DataFrame:

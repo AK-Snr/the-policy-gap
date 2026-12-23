@@ -236,6 +236,7 @@ def test_scoring_and_next_forecasts_run_on_made_up_banks(monkeypatch):
     for r in out:
         assert sum(r["forecast"].values()) == pytest.approx(1, abs=2e-4)
         assert pd.Timestamp(r["target"]) > today
+        assert pd.Timestamp(r["priced_on"]) == today - DAY
 
 
 def test_new_decisions_are_filled_from_official_rates():

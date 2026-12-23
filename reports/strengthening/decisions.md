@@ -68,7 +68,30 @@ Recorded on 23 December 2026 in `decision_ledger.jsonl`, 29 to 48 days ahead. Th
 | United Kingdom | 4 February | 1% | **83%** | 16% |
 | Australia | 9 February | 2% | **86%** | 12% |
 
-`make decision-record` downloads the day's rates and adds one entry per bank. The first days that count are 24 December (Norway) and 30 December (United States and Canada).
+## Weekday recording job
+
+Since 23 December 2026 a job on the author's Mac downloads the public rates at 18:30 UTC each weekday and adds one forecast per bank to the log. It sends, publishes and trades nothing.
+
+| Days that count | Banks |
+|---|---|
+| 24 December | Norway |
+| 30 December | United States, Canada |
+| 6 January | Sweden |
+| 7 January | Euro area, Czechia, United Kingdom |
+| 12 January | Australia |
+| 14, 20, 27 and 28 January, 2 February | The same decisions again, 7 days before |
+
+- **The Mac must be on and logged in** between 18:30 and midnight UTC. A sleeping Mac catches up if it wakes before midnight. A missed day is never filled in later.
+- **A failed download** makes only that bank wait, with a new try every hour. From 22:00 UTC the last good copy is used, and the entry names the older files.
+- **Some sites publish late.** On 23 December the newest Canadian and Czech rates were 7 days old and the UK ones 6. The test assumed rates from the day before, so the live score may be worse. Each new entry gives the date of its price, and a bank whose rates are over 14 days old is skipped.
+- Downloads are deleted after 30 days, except on days that count.
+
+| Command | What it does |
+|---|---|
+| `make decision-job-status` | Shows whether the job is on and its last finished day |
+| `make decision-job-sync` | Copies the job's log into this folder |
+| `make decision-job` | Installs it again, needed after a change to the code or calendar |
+| `make decision-job-remove` | Stops it and keeps its log |
 
 ## Limits
 
@@ -81,4 +104,4 @@ Recorded on 23 December 2026 in `decision_ledger.jsonl`, 29 to 48 days ahead. Th
 
 - Separately written code rebuilt all 3,218 sets of inputs from the rate tables. A general optimiser then refitted the model for six months of the test and matched 140 forecasts to within .0000003.
 - Removing all data after June 2019 left all 874 earlier forecasts unchanged.
-- A second run reproduced every output file byte for byte. All 189 project tests pass.
+- A second run reproduced every output file byte for byte. All 197 project tests pass.
