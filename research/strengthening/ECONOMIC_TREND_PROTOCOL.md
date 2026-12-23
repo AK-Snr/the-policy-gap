@@ -100,3 +100,13 @@ The strategy **passes** only if it predicts rates and is profitable.
 - Full history of the 11 markets.
 
 Score once. No market, signal, weight, cost, window or threshold changes after scoring.
+
+## Implementation notes, added before scoring
+
+Written after the code and its synthetic-data tests, and after a check of real inputs that looked only at signal dates and trading costs. No return was computed.
+
+- The Ultra 10-year has no carry price until late 2018, so its forecasts start in December 2018.
+- Under the cost limit, Switzerland is never traded, Fed funds are traded only in 2019 and 2022–2024, and the Spanish 10-year is not traded in 2019. From 2013 until the Korean markets start in June 2015, the portfolio holds only the Italian short bond, the Canadian 5-year and the US Ultra bond.
+- Every comparison portfolio trades a market only on days when the three-signal forecast exists.
+- The prediction test includes outcomes whose entry price falls on or after 2 January 2013. The last outcome ends in March 2024.
+- Scalars and diversification multipliers are estimated from the markets in the set being tested.

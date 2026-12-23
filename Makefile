@@ -1,5 +1,5 @@
 PY = .venv/bin/python
-.PHONY: carry-trend carry-trend-ibkr forecast-record forecast-score forecast-verify kelly models deferred regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
+.PHONY: carry-trend carry-trend-ibkr economic-trend forecast-record forecast-score forecast-verify kelly models deferred regimes restore setup ingest research extra-data study publish holdout test lint dashboard reproduce verify-release strengthen verify-strengthening
 setup:
 	python3 -m venv .venv
 	$(PY) -m pip install -r requirements-completion.lock
@@ -59,6 +59,9 @@ carry-trend:
 
 carry-trend-ibkr:
 	$(PY) -m policy_gap.carry_trend_ibkr
+
+economic-trend:
+	$(PY) -m policy_gap.economic_trend
 
 forecast-record:
 	$(PY) -m policy_gap.forecast_log record
