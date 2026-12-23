@@ -18,6 +18,7 @@ from scipy.stats import norm
 
 from policy_gap import carry_trend as ct
 from policy_gap import economic_trend as et
+from policy_gap.daily_futures import bootstrap
 from policy_gap.term_models import deflated_sharpe
 
 RAW = ct.ROOT / "data/raw"
@@ -56,6 +57,8 @@ SIGNAL_SETS = {
     "all_three": ("trend", "carry", "economic"),
 }
 SIZINGS = ("separate", "risk_controlled", "joint_kelly")
+LOCKED = ("all_three", "separate")
+UNSEEN_YEARS = pd.Period("2024-04", "M")
 
 
 # Inputs.
@@ -325,8 +328,140 @@ def develop() -> pd.DataFrame:
     return table
 
 
+# The unseen test.
+
+
+def verdict(rates: dict, profit: dict, trust: dict) -> dict:
+    predicts = {
+        "accuracy_above_half": rates["accuracy"] > 0.5 and rates["accuracy_p"] < 0.05,
+        "beats_market_error": rates["r2"] > 0 and rates["clark_west_p"] < 0.05,
+        "beats_always_lower": rates["accuracy"] > rates["always_lower"],
+        "large_moves_above_half": rates["accuracy_large_moves"] > 0.5,
+    }
+    money = {
+        "sharpe_positive": profit["sharpe"] > 0,
+        "newey_west": profit["nw_p"] < 0.05,
+        "bootstrap": all(profit[f"bootstrap_p_{b}"] < 0.05 for b in (3, 6, 12)),
+        "deflated_sharpe_10": profit["deflated_sharpe_10"] >= 0.95,
+        "double_cost_positive": profit["double_cost_return"] > 0,
+        "positive_without_best_year": profit["ex_best_year"] > 0,
+    }
+    trusted = {
+        "no_single_country": trust["worst_accuracy"] > 0.5
+        and trust["worst_accuracy_p"] < 0.05,
+        "no_single_year": profit["best_year_share"] <= 0.25,
+        "both_halves_positive": min(trust["first_half"], trust["second_half"]) > 0,
+        "positive_since_2013": trust["since_2013"] > 0,
+    }
+    out = {**predicts, "predicts_rates": all(predicts.values())}
+    out |= {**money, "profitable": all(money.values())}
+    out |= {**trusted, "trusted": all(trusted.values())}
+    out["passes"] = out["predicts_rates"] and out["profitable"] and out["trusted"]
+    return {k: bool(v) for k, v in out.items()}
+
+
+def score_unseen() -> dict[str, pd.DataFrame]:
+    verify()
+    data = prepare(TEST)
+    main = combine(data["signals"], SIGNAL_SETS[LOCKED[0]])
+    ones = main.where(main.isna(), 1.0)
+    trend = combine(data["signals"], ("trend",))
+    versions = {
+        "locked": (main, LOCKED[1], 1.0),
+        "double_cost": (main, LOCKED[1], 2.0),
+        "risk_controlled": (main, "risk_controlled", 1.0),
+        "trend_only": (trend, LOCKED[1], 1.0),
+        "always_long": (ones, LOCKED[1], 1.0),
+    }
+    runs = {n: trade(data, *v) for n, v in versions.items()}
+    total = {n: r["pnl"].sum(axis=1).loc[START:] for n, r in runs.items()}
+    bench = total["always_long"].to_numpy()
+    windows = {
+        "full": START,
+        "from_2007": SECOND_HALF,
+        "from_2013": SINCE_FAILED_TEST,
+        "from_april_2024": UNSEEN_YEARS,
+    }
+    summary = []
+    for name, series in total.items():
+        for window, start in windows.items():
+            r = series.loc[start:]
+            row = {"version": name, "window": window, **stats(r)}
+            if window == "full":
+                for block in (3, 6, 12):
+                    p = bootstrap(r.to_frame("s"), block).adjusted_p.iloc[0]
+                    row[f"bootstrap_p_{block}"] = float(p)
+                if name != "always_long":
+                    fit = ct.alpha_regression(r.to_numpy(), bench, 3)
+                    row |= fit | {"alpha_annual": fit["alpha_annual"] / 252 * 12}
+            row["costs"] = runs[name]["costs"].sum(axis=1).loc[start:].sum()
+            summary.append(row)
+        before = series[series.index < SECOND_HALF]
+        summary.append({"version": name, "window": "1990_2006", **stats(before)})
+    summary = pd.DataFrame(summary)
+    calls = {
+        name: panel(f, data["returns"], data["vol"])
+        for name, f in (("locked", main), ("trend_only", trend), ("always_long", ones))
+    }
+    for name in ("carry", "economic"):
+        calls[name] = panel(data["signals"][name], data["returns"], data["vol"])
+    calls = {n: c[c.month + 2 >= START] for n, c in calls.items()}
+    prediction = []
+    for name, table in calls.items():
+        for window, start in windows.items():
+            part = table[table.month + 2 >= start]
+            row = {"version": name, "window": window}
+            prediction.append(row | et.accuracy(part, "forecast"))
+    prediction = pd.DataFrame(prediction).drop(columns="signal")
+    countries, removed = [], []
+    pnl = runs["locked"]["pnl"].loc[START:]
+    table = calls["locked"]
+    for c in TEST:
+        own, rest = table[table.country == c], table[table.country != c]
+        without = et.accuracy(rest, "forecast")
+        removed.append((without["accuracy"], without["accuracy_p"]))
+        countries.append(
+            {
+                "country": c,
+                "first_month": str(own.month.min() + 2),
+                "return_contribution": pnl[c].sum(),
+                "sharpe": sharpe(pnl.loc[own.month.min() + 2 :, c]),
+                **et.accuracy(own, "forecast"),
+                "accuracy_without": without["accuracy"],
+                "accuracy_p_without": without["accuracy_p"],
+            }
+        )
+    index = summary.set_index(["version", "window"])
+    profit = index.loc[("locked", "full")].to_dict()
+    profit["double_cost_return"] = index.loc[("double_cost", "full"), "total_return"]
+    rates = prediction.set_index(["version", "window"]).loc[("locked", "full")]
+    trust = {
+        "worst_accuracy": min(a for a, _ in removed),
+        "worst_accuracy_p": max(p for _, p in removed),
+        "first_half": index.loc[("locked", "1990_2006"), "total_return"],
+        "second_half": index.loc[("locked", "from_2007"), "total_return"],
+        "since_2013": index.loc[("locked", "from_2013"), "total_return"],
+    }
+    annual = pd.DataFrame(
+        {n: r.groupby(r.index.year).sum() for n, r in total.items()}
+    ).rename_axis("year")
+    tables = {
+        "summary": summary,
+        "prediction": prediction,
+        "countries": pd.DataFrame(countries).drop(columns="signal"),
+        "annual": annual.reset_index(),
+        "verdict": pd.DataFrame([verdict(rates.to_dict(), profit, trust)]),
+    }
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, frame in tables.items():
+        frame.to_csv(OUT / f"{name}.csv", index=False, float_format="%.10g")
+    return tables
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["develop"]:
         develop()
+    elif sys.argv[1:] == ["test"]:
+        score_unseen()
     else:
-        raise SystemExit("Use: python -m policy_gap.world_trend develop")
+        raise SystemExit("Use: python -m policy_gap.world_trend develop|test")

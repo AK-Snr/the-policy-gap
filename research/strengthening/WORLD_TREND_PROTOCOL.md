@@ -89,3 +89,25 @@ The version **passes** only if it predicts rates, is profitable and can be trust
 - Choosing among 15 candidates on development data does not bias the test, because no test return is seen first.
 
 Score once. No country, signal, size, cost, window or threshold changes after scoring.
+
+## Development result and locked version
+
+Written after development on the 10 used countries, January 1990 to March 2024, and before any return or signal of a test country was computed. Net Sharpe ratios:
+
+| Signals | Separate | Risk-controlled | Joint Kelly |
+|---|---:|---:|---:|
+| Trend | 0.37 | 0.36 | 0.07 |
+| Trend and carry | 0.61 | 0.62 | 0.33 |
+| Trend and economic | 0.51 | 0.43 | 0.11 |
+| Trend and large economic | 0.54 | 0.43 | 0.15 |
+| **All three** | **0.69** | 0.60 | 0.32 |
+
+**Locked version: all three signals, equal weights, separate sizing.** It had the highest Sharpe ratio in its worse half (0.65, against 0.53 for the next best), so the tie rules were not needed. All 15 results are in `outputs/world_trend/development.csv`.
+
+Two of the four proposed repairs failed in development and are not used. Controlling total risk and joint Kelly sizing both lowered the Sharpe ratio, and using only large economic changes did not beat using them all. What remains of the repair is breadth: one rate per country, equal risk and a longer history.
+
+Implementation notes, also written before scoring:
+
+- Short gaps in a yield carry the last value forward for up to six months, so the move is earned when the next value appears. This matters for Mexico, Hungary and Chile, which have scattered missing months.
+- Romania has no economic releases in the archive and uses trend and carry only. Other countries use trend and carry until their first usable edition.
+- The test also reports trend alone, risk-controlled sizing and always-long for comparison. None of them can change the verdict.

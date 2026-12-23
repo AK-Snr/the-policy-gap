@@ -115,3 +115,60 @@ def test_choice_rule_prefers_simpler_within_the_margin():
         }
     )
     assert wt.choose(table).name == 1
+
+
+def test_verdict_needs_prediction_profit_and_trust():
+    rates = {
+        "accuracy": 0.56,
+        "accuracy_p": 0.01,
+        "r2": 0.01,
+        "clark_west_p": 0.01,
+        "always_lower": 0.52,
+        "accuracy_large_moves": 0.6,
+    }
+    profit = {
+        "sharpe": 0.7,
+        "nw_p": 0.01,
+        "bootstrap_p_3": 0.01,
+        "bootstrap_p_6": 0.01,
+        "bootstrap_p_12": 0.01,
+        "deflated_sharpe_10": 0.96,
+        "double_cost_return": 0.5,
+        "ex_best_year": 0.5,
+        "best_year_share": 0.2,
+    }
+    trust = {
+        "worst_accuracy": 0.54,
+        "worst_accuracy_p": 0.03,
+        "first_half": 0.5,
+        "second_half": 0.4,
+        "since_2013": 0.2,
+    }
+    assert wt.verdict(rates, profit, trust)["passes"]
+    for part, key, value in (
+        (rates, "accuracy_large_moves", 0.44),
+        (profit, "deflated_sharpe_10", 0.94),
+        (profit, "best_year_share", 0.3),
+        (trust, "worst_accuracy_p", 0.2),
+        (trust, "since_2013", -0.1),
+    ):
+        kept = part[key]
+        part[key] = value
+        assert not wt.verdict(rates, profit, trust)["passes"]
+        part[key] = kept
+
+
+def test_scoring_runs_end_to_end_on_made_up_countries(tmp_path, monkeypatch):
+    rng = np.random.default_rng(4)
+    long, short = yields(rng, wt.TEST, 442)
+    monkeypatch.setattr(wt, "verify", lambda: None)
+    monkeypatch.setattr(wt, "OUT", tmp_path)
+    monkeypatch.setattr(wt, "load_yields", lambda countries, end=None: (long, short))
+    monkeypatch.setattr(
+        wt, "economic", lambda c: pd.Series(rng.normal(0, 1, 442), long.index)
+    )
+    tables = wt.score_unseen()
+    # Random rates should not pass.
+    assert not tables["verdict"].passes.iloc[0]
+    assert len(tables["countries"]) == len(wt.TEST)
+    assert (tmp_path / "summary.csv").exists()
