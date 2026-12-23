@@ -1,0 +1,3 @@
+lead,p_past,p_market,gain_without_best_year,banks_better,p_growth,growth_without_best_year,beats_always_hold,calls_half_of_moves,beats_past,predicts_decisions,beats_market,beats_market_without_best_year,beats_market_at_four_banks,beats_the_market,growth_positive,growth_without_best_year_positive,worth_betting_on
+one_week,0.0009997500625,0.001999500125,20.93250784,6,0.01649587603,5.072238264,True,False,True,False,True,True,True,True,True,True,True
+four_weeks,0.00399900025,0.009997500625,38.61405128,7,0.01699575106,12.74145752,True,False,True,False,True,True,True,True,True,True,True

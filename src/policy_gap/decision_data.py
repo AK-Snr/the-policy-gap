@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-import shutil
+import os
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -72,24 +74,36 @@ def live_sources(today: pd.Timestamp) -> dict[str, str]:
 
 
 def fetch(today: pd.Timestamp):
-    """Today's folder: the saved history with every changing file downloaded anew."""
+    """Today's folder: the saved history plus one download of each changing file."""
     folder = RAW / "live" / today.date().isoformat()
     folder.mkdir(parents=True, exist_ok=True)
 
     def get(item):
         name, url = item
+        if (folder / name).exists():
+            return
         request = urllib.request.Request(
             url, headers={"User-Agent": "research-client/1.0"}
         )
-        with urllib.request.urlopen(request, timeout=90) as response:
-            (folder / name).write_bytes(response.read())
+        for wait in (20, 60, None):
+            try:
+                with urllib.request.urlopen(request, timeout=90) as response:
+                    data = response.read()
+                break
+            except urllib.error.HTTPError as error:
+                # Slow down when a site asks for it. Any other refusal is final.
+                if error.code != 429 or wait is None:
+                    raise
+                time.sleep(wait)
+        (folder / name).write_bytes(data)
 
     sources = live_sources(today)
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(get, sources.items()))
     for path in RAW.iterdir():
-        if path.is_file() and path.name not in sources:
-            shutil.copy2(path, folder / path.name)
+        copy = folder / path.name
+        if path.is_file() and path.name not in sources and not copy.exists():
+            os.link(path, copy)
     return folder
 
 

@@ -70,6 +70,7 @@ world-trend:
 decision-forecast:
 	$(PY) -m policy_gap.decision_forecast develop
 	$(PY) -m policy_gap.decision_forecast test
+	$(PY) scripts/decision_swap_check.py
 
 decision-record:
 	$(PY) -m policy_gap.decision_forecast record
