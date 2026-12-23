@@ -1,6 +1,7 @@
 # The Policy Gap — current state
 
 ## DONE
+- 23 December 2026, research/world-trend. See reports/strengthening/world_trend.md. 15 repairs compared on 10 used countries, all three signals with separate sizing locked, tested once on 13 unseen countries, 1990–2026. Sharpe .45, accuracy 54.2% vs 55.2% for always lower, deflated Sharpe .86, so failed. Negative since April 2024. No single country matters now. These countries are spent. Do not tune further to reach .95. make world-trend.
 - 23 December 2026, research/economic-trend. See reports/strengthening/economic_trend.md. Price trend, carry and OECD first-release economic trend on 11 untested rate futures, 2013–March 2024. Sharpe .68, accuracy 53.6% (p .026) vs market pricing, deflated Sharpe .77, so failed. Without the Italian short bond accuracy is 51.5% (p .18). Third signal and variable bet size added nothing significant. These markets are now spent. make economic-trend.
 - Lower-turnover SONIA candidate +£2,219.50 on previously studied ICE marks, −£285 in 2025. Recovered 30 daily settlements, +£235.50, tied long. No validated edge. See reports/strengthening/sonia_cost.md.
 - 20 December 2026, codex/sterling-forecast. See reports/strengthening/sonia_only.md. Rates only, revised vs prior net −£1,224 vs −£2,697 on 2025–4 Nov 2026 ICE marks. Settlement −£90 and spread −£519 separately. No forecast beat market pricing. Reproduce with make sonia-test sonia-accrual sonia-spread. Stop historical selection.

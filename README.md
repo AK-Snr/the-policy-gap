@@ -6,6 +6,14 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
+## Repaired model on unseen countries · 23 December 2026
+
+The three-signal model was [repaired on used countries, locked and tested once](reports/strengthening/world_trend.md)
+on 13 countries the project had never used. Over 1990–2026 it earned 2.7% a year
+after assumed costs (Sharpe 0.45) and called direction 54.2% of the time, less than
+the 55.2% from always predicting lower rates than priced. Its deflated Sharpe ratio
+was .86 against a required .95, so it failed. It has lost money since April 2024.
+
 ## Three-signal rates test · 23 December 2026
 
 A [locked test](reports/strengthening/economic_trend.md) of price trend, carry and
