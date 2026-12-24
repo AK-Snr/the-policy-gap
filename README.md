@@ -6,6 +6,24 @@ The expanded study contains **545 checksummed public-source payloads, nine macro
 
 The [local research workstation](http://127.0.0.1:8501/) has ten workspaces with navy title bars, grey panels, square controls and source-linked calculations.
 
+## Decisions at eight central banks · 23 December 2026
+
+One model now [forecasts cut, hold or rise](reports/strengthening/decisions.md) at eight
+central banks. On 787 decisions at seven unseen banks from 2013 to 2026 it was right
+82.3% of the time a week ahead, against 74.1% for always saying hold. It called 46% of
+the actual moves in advance, below the locked target of half. It beat a benchmark made
+from free short rates, but adds nothing where swap prices are available, so it is not
+evidence of a trading edge. A weekday job
+logs forecasts of coming decisions.
+
+## Repaired model on unseen countries · 23 December 2026
+
+The three-signal model was [repaired on used countries, locked and tested once](reports/strengthening/world_trend.md)
+on 13 countries the project had never used. Over 1990–2026 it earned 2.7% a year
+after assumed costs (Sharpe 0.45) and called direction 54.2% of the time, less than
+the 55.2% from always predicting lower rates than priced. Its deflated Sharpe ratio
+was .86 against a required .95, so it failed. It has lost money since April 2024.
+
 ## Three-signal rates test · 23 December 2026
 
 A [locked test](reports/strengthening/economic_trend.md) of price trend, carry and
